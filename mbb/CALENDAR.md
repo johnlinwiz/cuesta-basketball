@@ -22,13 +22,13 @@
 | 8 | 9<br>✅🏠 **L 79-83** [vs Redwoods](https://github.com/johnlinwiz/cuesta-basketball/issues/7) | 10 | 11 | 12 | 13<br>✅🏆 **L 73-78** [vs Feather River](https://github.com/johnlinwiz/cuesta-basketball/issues/29) | 14<br>✅🏆 **W 77-73** [vs Shasta](https://github.com/johnlinwiz/cuesta-basketball/issues/30) |
 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 | 22 | 23 | 24<br>✅🏠 **W 84-81** [vs De Anza](https://github.com/johnlinwiz/cuesta-basketball/issues/9) | 25 | 26 | 27 | 28 |
-| 29 | **30** |   |   |   |   |   |
+| 29 | 30 |   |   |   |   |   |
 
 ## December 2026
 
 | Sun | Mon | Tue | Wed | Thu | Fri | Sat |
 |---|---|---|---|---|---|---|
-|   |   | 1 | 2<br>🚌 6pm [@ Coalinga](https://github.com/johnlinwiz/cuesta-basketball/issues/10) | 3 | 4 | 5 |
+|   |   | **1** | 2<br>🚌 6pm [@ Coalinga](https://github.com/johnlinwiz/cuesta-basketball/issues/10) | 3 | 4 | 5 |
 | 6 | 7 | 8 | 9 | 10 | 11 | 12<br>🏠 3pm [vs Rio Hondo](https://github.com/johnlinwiz/cuesta-basketball/issues/11) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) |
 | 13 | 14 | 15<br>🚌 5:30pm [@ Bakersfield](https://github.com/johnlinwiz/cuesta-basketball/issues/12) [📺](https://www.youtube.com/@gogadesgo/streams) | 16 | 17<br>🏆 3pm [vs Contra Costa](https://github.com/johnlinwiz/cuesta-basketball/issues/60) [📺](https://www.youtube.com/watch?v=FUyurgmtjaI) | 18<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) | 19<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |

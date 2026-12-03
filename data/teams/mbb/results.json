@@ -70,5 +70,13 @@
     "status": "Final",
     "them": 81,
     "us": 84
+  },
+  "2026-12-02-coalinga": {
+    "outcome": "W",
+    "raw": "W, 66-64",
+    "score": "66-64",
+    "status": "Final",
+    "them": 64,
+    "us": 66
   }
 }

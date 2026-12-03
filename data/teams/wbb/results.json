@@ -79,5 +79,15 @@
     "status": "Final",
     "them": 59,
     "us": 37
+  },
+  "wbb-2026-12-02-reedley": {
+    "boxscore": "https://www.cccaasports.org/sports/wbkb/2026-27/boxscores/20261202_e2zv.xml",
+    "ot": "OT",
+    "outcome": "W",
+    "raw": "W, 74-70 (OT)",
+    "score": "74-70",
+    "status": "Final",
+    "them": 70,
+    "us": 74
   }
 }

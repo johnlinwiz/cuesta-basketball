@@ -28,7 +28,7 @@
 
 | Sun | Mon | Tue | Wed | Thu | Fri | Sat |
 |---|---|---|---|---|---|---|
-|   |   | 1 | **2**<br>🚌 **W 66-64** [@ Coalinga](https://github.com/johnlinwiz/cuesta-basketball/issues/10) [📺](https://fan.hudl.com/usa/ca/coalinga/organization/5301/west-hills-college/watch?ib=4752559) | 3 | 4 | 5 |
+|   |   | 1 | 2<br>✅🚌 **W 66-64** [@ Coalinga](https://github.com/johnlinwiz/cuesta-basketball/issues/10) | **3** | 4 | 5 |
 | 6 | 7 | 8 | 9 | 10 | 11 | 12<br>🏠 3pm [vs Rio Hondo](https://github.com/johnlinwiz/cuesta-basketball/issues/11) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) |
 | 13 | 14 | 15<br>🚌 5:30pm [@ Bakersfield](https://github.com/johnlinwiz/cuesta-basketball/issues/12) [📺](https://www.youtube.com/@gogadesgo/streams) | 16 | 17<br>🏆 3pm [vs Contra Costa](https://github.com/johnlinwiz/cuesta-basketball/issues/60) [📺](https://www.youtube.com/watch?v=FUyurgmtjaI) | 18<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) | 19<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |

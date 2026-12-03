@@ -134,6 +134,7 @@
    "gp": 7,
    "gs": 5,
    "mgp": 6,
+   "sgp": 7,
    "min": 176,
    "fgm": 49,
    "fga": 107,
@@ -157,6 +158,7 @@
    "gp": 7,
    "gs": 7,
    "mgp": 6,
+   "sgp": 7,
    "min": 156,
    "fgm": 35,
    "fga": 66,
@@ -180,6 +182,7 @@
    "gp": 7,
    "gs": 7,
    "mgp": 6,
+   "sgp": 7,
    "min": 192,
    "fgm": 30,
    "fga": 62,
@@ -203,6 +206,7 @@
    "gp": 7,
    "gs": 7,
    "mgp": 6,
+   "sgp": 7,
    "min": 155,
    "fgm": 33,
    "fga": 68,
@@ -210,9 +214,9 @@
    "fg3a": 18,
    "ftm": 11,
    "fta": 19,
-   "oreb": 13,
-   "dreb": 24,
-   "reb": 37,
+   "oreb": 17,
+   "dreb": 27,
+   "reb": 44,
    "ast": 8,
    "stl": 7,
    "blk": 4,
@@ -226,6 +230,7 @@
    "gp": 7,
    "gs": 7,
    "mgp": 6,
+   "sgp": 7,
    "min": 131,
    "fgm": 22,
    "fga": 41,
@@ -233,9 +238,9 @@
    "fg3a": 1,
    "ftm": 6,
    "fta": 8,
-   "oreb": 15,
-   "dreb": 21,
-   "reb": 36,
+   "oreb": 17,
+   "dreb": 28,
+   "reb": 45,
    "ast": 1,
    "stl": 1,
    "blk": 0,
@@ -249,6 +254,7 @@
    "gp": 5,
    "gs": 2,
    "mgp": 4,
+   "sgp": 5,
    "min": 75,
    "fgm": 8,
    "fga": 24,
@@ -272,6 +278,7 @@
    "gp": 5,
    "gs": 0,
    "mgp": 5,
+   "sgp": 5,
    "min": 75,
    "fgm": 5,
    "fga": 21,
@@ -295,6 +302,7 @@
    "gp": 6,
    "gs": 0,
    "mgp": 6,
+   "sgp": 6,
    "min": 95,
    "fgm": 3,
    "fga": 10,
@@ -318,6 +326,7 @@
    "gp": 7,
    "gs": 0,
    "mgp": 6,
+   "sgp": 7,
    "min": 88,
    "fgm": 2,
    "fga": 7,
@@ -341,6 +350,7 @@
    "gp": 1,
    "gs": 0,
    "mgp": 1,
+   "sgp": 1,
    "min": 6,
    "fgm": 1,
    "fga": 1,
@@ -364,6 +374,7 @@
    "gp": 1,
    "gs": 0,
    "mgp": 1,
+   "sgp": 1,
    "min": 7,
    "fgm": 1,
    "fga": 1,
@@ -387,6 +398,7 @@
    "gp": 2,
    "gs": 0,
    "mgp": 2,
+   "sgp": 2,
    "min": 11,
    "fgm": 1,
    "fga": 3,
@@ -410,6 +422,7 @@
    "gp": 1,
    "gs": 0,
    "mgp": 1,
+   "sgp": 1,
    "min": 5,
    "fgm": 0,
    "fga": 1,
@@ -678,7 +691,8 @@
      "pts": 2
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   },
   {
    "event": "2026-10-31-sequoias",
@@ -841,7 +855,8 @@
      "pts": 0
     }
    ],
-   "minutes": false
+   "minutes": false,
+   "partial": false
   },
   {
    "event": "2026-11-03-monterey-peninsula",
@@ -1048,7 +1063,8 @@
      "pts": 4
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   },
   {
    "event": "2026-11-07-diablo-valley",
@@ -1134,9 +1150,9 @@
      "fg3a": 0,
      "ftm": 4,
      "fta": 6,
-     "oreb": 0,
-     "dreb": 0,
-     "reb": 0,
+     "oreb": 2,
+     "dreb": 7,
+     "reb": 9,
      "ast": 0,
      "stl": 0,
      "blk": 0,
@@ -1156,9 +1172,9 @@
      "fg3a": 1,
      "ftm": 0,
      "fta": 0,
-     "oreb": 0,
-     "dreb": 0,
-     "reb": 0,
+     "oreb": 4,
+     "dreb": 3,
+     "reb": 7,
      "ast": 0,
      "stl": 0,
      "blk": 0,
@@ -1255,7 +1271,8 @@
      "pts": 0
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   },
   {
    "event": "2026-11-09-redwoods",
@@ -1462,7 +1479,8 @@
      "pts": 0
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   },
   {
    "event": "2026-11-14-shasta",
@@ -1647,7 +1665,8 @@
      "pts": 0
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   },
   {
    "event": "2026-11-24-de-anza",
@@ -1876,7 +1895,8 @@
      "pts": 0
     }
    ],
-   "minutes": true
+   "minutes": true,
+   "partial": false
   }
  ]
 }

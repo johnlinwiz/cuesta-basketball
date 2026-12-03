@@ -1174,7 +1174,7 @@
        "name": "Caiden Wisnieski",
        "no": "23",
        "pts": 14,
-       "reb": 0,
+       "reb": 9,
        "ast": 0
       },
       {
@@ -1188,7 +1188,7 @@
        "name": "Cole Williams",
        "no": "55",
        "pts": 11,
-       "reb": 0,
+       "reb": 7,
        "ast": 0
       }
      ],
@@ -1690,25 +1690,25 @@
     "box": {
      "top": [
       {
-       "name": "Jenn Stambaugh",
-       "no": "12",
-       "pts": 16,
-       "reb": 0,
-       "ast": 0
-      },
-      {
        "name": "Charlotte Hasson",
        "no": "11",
        "pts": 16,
-       "reb": 0,
-       "ast": 0
+       "reb": 5,
+       "ast": 3
+      },
+      {
+       "name": "Jenn Stambaugh",
+       "no": "12",
+       "pts": 16,
+       "reb": 4,
+       "ast": 1
       },
       {
        "name": "Madison Long",
        "no": "4",
        "pts": 13,
-       "reb": 0,
-       "ast": 0
+       "reb": 3,
+       "ast": 2
       }
      ],
      "url": "https://www.cuestaathletics.com/sports/wbkb/2026-27/boxscores/20261118_wz8m.xml"

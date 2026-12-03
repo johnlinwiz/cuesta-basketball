@@ -65,12 +65,14 @@ def result_body(e, games, mentions, record):
     return "\n".join([head, "", *lines, *tail, "", "<!-- result -->"])
 
 
-def stat_line(l):
+def stat_line(l, partial=False):
     if l.get("min") is not None and l["min"] <= 0:
         return "did not play"
     mins = f" · {l['min']} min" if l.get("min") else ""
-    return (f"{l['pts']} pt{'' if l['pts'] == 1 else 's'} · {l['reb']} reb · {l['ast']} ast{mins} "
-            f"(FG {l['fgm']}-{l['fga']}, 3PT {l['fg3m']}-{l['fg3a']}, FT {l['ftm']}-{l['fta']})")
+    shots = f"(FG {l['fgm']}-{l['fga']}, 3PT {l['fg3m']}-{l['fg3a']}, FT {l['ftm']}-{l['fta']})"
+    if partial:   # points-only box score: don't print 0 rebounds/assists that were never entered
+        return f"{l['pts']} pt{'' if l['pts'] == 1 else 's'}{mins} {shots} · rebounds/assists not entered yet"
+    return f"{l['pts']} pt{'' if l['pts'] == 1 else 's'} · {l['reb']} reb · {l['ast']} ast{mins} {shots}"
 
 
 def box_body(e, box, follow, mentions, team):
@@ -81,7 +83,7 @@ def box_body(e, box, follow, mentions, team):
     lines = [f"📈 {' '.join('@' + m for m in mentions)} Box score — Cuesta {e.matchup}{res}", ""]
     for name in follow:
         l = by_name.get(name.lower())
-        lines.append(f"- ⭐ **{l['name'] if l else name}**: {stat_line(l) if l else 'did not play'}")
+        lines.append(f"- ⭐ **{l['name'] if l else name}**: {stat_line(l, box['partial']) if l else 'did not play'}")
     top = sorted((l for l in box["lines"] if l.get("pts")), key=lambda l: -l["pts"])[:3]
     if top:
         lines.append("- 🏀 Top scorers: " + " · ".join(f"{l['name']} {l['pts']}" for l in top))

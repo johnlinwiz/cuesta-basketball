@@ -125,13 +125,22 @@ def normalize_game(g):
     """Presto writes MIN 1 for every player when the stat crew didn't track minutes (the points and
     shooting are still right). Mark those minutes unknown (None) instead of 1, so per-game minutes
     aren't dragged down; such box scores list only the players who appeared."""
-    if "minutes" in g:                                # already normalized
+    if "minutes" in g and "partial" in g:              # already normalized
         return g
     lines = g["lines"]
-    known = not (lines and all(l.get("min", 0) <= 1 for l in lines))
+    known = g["minutes"] if "minutes" in g else not (lines and all(l.get("min", 0) <= 1 for l in lines))
     if not known:
         lines = [{**l, "min": None} for l in lines]
-    return {**g, "lines": lines, "minutes": known}
+    return {**g, "lines": lines, "minutes": known, "partial": is_partial(lines)}
+
+
+# Stats the crew sometimes leaves for later: a box score with points but no rebounds or assists at all
+# (no real game has none) is "partial" - its points and shooting count, these don't (yet).
+PARTIAL_KEYS = ["oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf"]
+
+
+def is_partial(lines):
+    return any(l.get("pts") for l in lines) and not any((l.get("reb") or 0) + (l.get("ast") or 0) for l in lines)
 
 
 def appeared(ln):
@@ -139,20 +148,23 @@ def appeared(ln):
 
 
 def season_totals(games, exclude):
-    """Per player: games played/started, stat totals; `mgp` = games with minutes recorded (MIN/game = min/mgp)."""
+    """Per player: games played/started, stat totals; `mgp` = games with minutes recorded (MIN/game = min/mgp),
+    `sgp` = games with full stats (REB/AST/... per game = total/sgp; partial box scores don't add to those)."""
     tot = {}
     for g in map(normalize_game, games):
         if g["event"] in exclude:
             continue
         for ln in g["lines"]:
             key = ln.get("id") or ln["name"]
-            t = tot.setdefault(key, {"name": ln["name"], "no": ln.get("no", ""), "gp": 0, "gs": 0, "mgp": 0, **{k: 0 for k in TOTALS}})
+            t = tot.setdefault(key, {"name": ln["name"], "no": ln.get("no", ""), "gp": 0, "gs": 0, "mgp": 0, "sgp": 0, **{k: 0 for k in TOTALS}})
             if appeared(ln):
                 t["gp"] += 1
                 t["gs"] += 1 if ln.get("starter") else 0
                 t["mgp"] += 1 if ln.get("min") is not None else 0
+                t["sgp"] += 0 if g["partial"] else 1
             for k in TOTALS:
-                t[k] += ln.get(k) or 0
+                if not (g["partial"] and k in PARTIAL_KEYS):
+                    t[k] += ln.get(k) or 0
     return sorted(tot.values(), key=lambda t: (-t["pts"], t["name"]))
 
 
@@ -170,12 +182,15 @@ def run(team, force=False):
     prev = json.loads(on_disk) if on_disk else {}
     today = today_pt()
     finished = [e for e in events if e.end_date <= today]
-    # Fetched until complete: missing, or saved without minutes (the stat crew often finishes the box
-    # later: rebounds, assists, minutes). Left alone a week after the game (re-run with --force).
+    # Fetched until complete: missing, saved without minutes, or partial (points only - the stat crew often
+    # finishes the box later: rebounds, assists, minutes). Left alone a week after the game (--force re-reads).
     recent = today - RETRY_DAYS
     def provisional(e):
         f = box_dir / f"{e.id}.json"
-        return not f.exists() or not normalize_game(json.loads(f.read_text()))["minutes"]
+        if not f.exists():
+            return True
+        g = normalize_game(json.loads(f.read_text()))
+        return not g["minutes"] or g["partial"]
     missing = [e for e in finished if force or (e.end_date >= recent and provisional(e))]
     stamp = roster_stamp(team)
     roster_age = dt.datetime.now(TZ) - dt.datetime.fromisoformat(stamp.read_text().strip()) if stamp.exists() else None

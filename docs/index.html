@@ -373,7 +373,10 @@ async function loadStats(dir) {
     if (!r.ok) return;
     const d = await r.json(), teams = (d.teams || [d]).map(t => ({ ...t, key: t.key || "" }));   // "" = legacy single team
     const byEvent = {};
-    for (const t of teams) for (const g of t.games || []) byEvent[g.event] = { team: t.key, short: t.short, lines: g.lines };
+    for (const t of teams) {
+      t.games = (t.games || []).map(markPartial);
+      for (const g of t.games) byEvent[g.event] = { team: t.key, short: t.short, lines: g.lines, partial: g.partial };
+    }
     STATS = { teams, byEvent };
     for (const t of teams) {
       const names = [...(t.roster || []).map(r => r.name), ...(t.games || []).flatMap(g => g.lines.map(l => l.name))];
@@ -381,9 +384,19 @@ async function loadStats(dir) {
     }
   } catch { /* stats are optional: the schedule works without them */ }
 }
+// A box score with points but no rebounds/assists at all is points-only (the crew fills the rest in later):
+// its rebounds, assists, ... are unknown (null), not 0 - like minutes that weren't recorded.
+const PARTIAL = new Set(["oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf"]);
+function markPartial(g) {
+  const partial = g.lines.some(l => l.pts) && !g.lines.some(l => (l.reb || 0) + (l.ast || 0));   // from the stats themselves
+  if (!partial) return { ...g, partial: false };
+  return { ...g, partial: true, lines: g.lines.map(l => ({ ...l, ...Object.fromEntries([...PARTIAL].map(k => [k, null])) })) };
+}
+const nv = x => x == null ? "—" : x;
 const lastName = n => n.split(" ").slice(1).join(" ") || n;
 const played = l => l.min == null || l.min > 0;          // null = minutes not recorded for that game (player appeared)
-const statLine = l => played(l) ? `${l.pts} pt${l.pts === 1 ? "" : "s"} · ${l.reb} reb · ${l.ast} ast${l.min ? ` · ${l.min} min` : ""}` : "DNP";
+const statLine = l => !played(l) ? "DNP" : `${l.pts} pt${l.pts === 1 ? "" : "s"}` +
+  (l.reb == null ? "" : ` · ${l.reb} reb · ${l.ast} ast`) + (l.min ? ` · ${l.min} min` : "") + (l.reb == null ? " (reb/ast not entered yet)" : "");
 const minCell = m => m == null ? "—" : m;
 const pct = (m, a) => a ? (100 * m / a).toFixed(1) : "—";
 const shoot = (m, a) => `${m}-${a}`;
@@ -401,14 +414,16 @@ function boxTableHtml(eventId) {
   const tot = k => b.lines.reduce((s, l) => s + (l[k] || 0), 0), noMin = b.lines.every(l => l.min == null);
   const rows = b.lines.map(l => `<tr class="${played(l) ? "" : "dnp"} ${isFollowed(b.team, l.name) ? "fol" : ""}">
     <td class="fv">${starBtn(b.team, l.name)}</td><td class="l pl">${esc(l.no)} ${esc(l.name)}${l.starter ? " <span class=\"muted\">*</span>" : ""}</td>
-    ${played(l) ? `<td>${minCell(l.min)}</td><td><b>${l.pts}</b></td><td>${l.reb}</td><td>${l.ast}</td><td>${shoot(l.fgm, l.fga)}</td><td>${shoot(l.fg3m, l.fg3a)}</td>
-      <td>${shoot(l.ftm, l.fta)}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.to}</td><td>${l.pf}</td>` : `<td class="l" colspan="11">DNP</td>`}</tr>`).join("");
+    ${played(l) ? `<td>${minCell(l.min)}</td><td><b>${l.pts}</b></td><td>${nv(l.reb)}</td><td>${nv(l.ast)}</td><td>${shoot(l.fgm, l.fga)}</td><td>${shoot(l.fg3m, l.fg3a)}</td>
+      <td>${shoot(l.ftm, l.fta)}</td><td>${nv(l.stl)}</td><td>${nv(l.blk)}</td><td>${nv(l.to)}</td><td>${nv(l.pf)}</td>` : `<td class="l" colspan="11">DNP</td>`}</tr>`).join("");
+  const pt = k => b.partial && PARTIAL.has(k) ? "—" : tot(k);
   return `<div class="stw"><table class="st box"><thead><tr><th></th><th class="l pl">Cuesta</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th>
     <th>FG</th><th>3PT</th><th>FT</th><th>Stl</th><th>Blk</th><th>TO</th><th>PF</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td></td><td class="l pl">Team</td><td>${noMin ? "—" : tot("min")}</td><td>${tot("pts")}</td><td>${tot("reb")}</td><td>${tot("ast")}</td>
+    <tfoot><tr><td></td><td class="l pl">Team</td><td>${noMin ? "—" : tot("min")}</td><td>${tot("pts")}</td><td>${pt("reb")}</td><td>${pt("ast")}</td>
     <td>${shoot(tot("fgm"), tot("fga"))}</td><td>${shoot(tot("fg3m"), tot("fg3a"))}</td><td>${shoot(tot("ftm"), tot("fta"))}</td>
-    <td>${tot("stl")}</td><td>${tot("blk")}</td><td>${tot("to")}</td><td>${tot("pf")}</td></tr></tfoot></table>
-    <small class="muted">* starter · ☆ follow a player${noMin ? " · minutes weren't recorded for this game" : ""}</small></div>`;
+    <td>${pt("stl")}</td><td>${pt("blk")}</td><td>${pt("to")}</td><td>${pt("pf")}</td></tr></tfoot></table>
+    <small class="muted">* starter · ☆ follow a player${noMin ? " · minutes weren't recorded for this game" : ""}${
+      b.partial ? " · only points and shooting have been entered so far (rebounds, assists, … to come)" : ""}</small></div>`;
 }
 // ---------- season table: computed here from the box scores, so it can be filtered ----------
 // State lives in the URL (#stats/sort=reb&dir=1&games=conf…) so a link reopens the same view.
@@ -448,12 +463,17 @@ function aggregate(t, st = ST) {
   const games = stGames(t, st), by = {};
   for (const { g } of games) for (const l of g.lines) {
     if ((st.role === "starter" && !l.starter) || (st.role === "bench" && l.starter)) continue;
-    const r = by[l.name] ??= { name: l.name, no: l.no, team: t.key, gp: 0, gs: 0, mgp: 0,
-                              ...Object.fromEntries(SUMS.map(k => [k, 0])), m: { pts: 0, reb: 0, ast: 0 } };
+    const r = by[l.name] ??= { name: l.name, no: l.no, team: t.key, gp: 0, gs: 0, mgp: 0, sgp: 0,
+                              ...Object.fromEntries(SUMS.map(k => [k, 0])), m: { pts: 0, reb: 0, ast: 0, minF: 0 } };
     if (!played(l)) continue;
     r.gp++; r.gs += l.starter ? 1 : 0;
+    const full = l.reb != null;                      // false for a points-only (partial) box score
+    r.sgp += full ? 1 : 0;
     for (const k of SUMS) r[k] += l[k] || 0;
-    if (l.min != null) { r.mgp++; for (const k in r.m) r.m[k] += l[k] || 0; }
+    if (l.min != null) {
+      r.mgp++; r.m.pts += l.pts || 0;
+      if (full) { r.m.reb += l.reb || 0; r.m.ast += l.ast || 0; r.m.minF += l.min; }
+    }
   }
   const rows = Object.values(by), seen = new Set(rows.map(r => r.name.toLowerCase()));
   for (const b of t.roster || []) if (!seen.has(b.name.toLowerCase())) rows.push({ name: b.name, no: b.no, team: t.key, gp: 0 });
@@ -463,14 +483,18 @@ function aggregate(t, st = ST) {
 }
 
 // Columns. v = sort value (null = no value), f = cell text, q = qualifies (shooting % needs a real sample).
-const per = (r, x) => ST.mode === "avg" ? x / r.gp : x;
+// Per-game denominators: rebounds, assists, ... count only games with full stats (sgp).
+const denom = (r, k) => PARTIAL.has(k) ? (r.sgp ?? r.gp) : r.gp;
+const pgv = (r, k) => denom(r, k) ? (r[k] || 0) / denom(r, k) : null;
+const per = (r, x, k) => ST.mode === "avg" ? (denom(r, k) ? x / denom(r, k) : null) : x;
 const dec = x => ST.mode === "avg" ? x.toFixed(1) : String(Math.round(x));
 const att = (n, r) => n >= Math.max(3, r.gp);       // ≥ 1 attempt per game played, and ≥ 3 in all
-const count = (k, h, t) => ({ h, t, v: r => per(r, r[k] || 0), f: r => dec(per(r, r[k] || 0)) });
+const count = (k, h, t) => ({ h, t, v: r => (PARTIAL.has(k) && !r.sgp) ? null : per(r, r[k] || 0, k), f: r => dec(per(r, r[k] || 0, k)) });
 const madeAtt = (m, a, h, t) => ({ h, t, v: r => per(r, r[m]), f: r => `${dec(per(r, r[m]))}-${dec(per(r, r[a]))}` });
 const ratio = (h, t, num, den, q) => ({ h, t, v: r => den(r) ? num(r) / den(r) : null, f: r => (100 * num(r) / den(r)).toFixed(1), q });
 const per40 = (k, h) => ({ h, t: `${h.split("/")[0]} per 40 minutes (games with minutes recorded)`,
-                          v: r => r.min ? r.m[k] / r.min * 40 : null, f: r => (r.m[k] / r.min * 40).toFixed(1), q: r => r.min >= 40 });
+                          v: r => { const m = k === "pts" ? r.min : r.m.minF; return m ? r.m[k] / m * 40 : null; },
+                          f: r => (r.m[k] / (k === "pts" ? r.min : r.m.minF) * 40).toFixed(1), q: r => (k === "pts" ? r.min : r.m.minF) >= 40 });
 const C = {
   gp: { h: "GP", t: "Games played", v: r => r.gp, f: r => String(r.gp) },
   gs: { h: "GS", t: "Games started", v: r => r.gs, f: r => String(r.gs) },
@@ -572,9 +596,9 @@ function leadersHtml(t, rows, n) {
   const need = Math.max(1, Math.ceil(n / 2));          // leaders must have played half the games
   const pool = rows.filter(r => r.gp >= need);
   const card = (k, h) => {
-    const top = [...pool].sort((a, b) => b[k] / b.gp - a[k] / a.gp).slice(0, 3);
+    const top = pool.filter(r => pgv(r, k) != null).sort((a, b) => pgv(b, k) - pgv(a, k)).slice(0, 3);
     return `<div class="ld"><h3>${h}</h3><ol>${top.map(r => `<li><button type="button" class="link" data-team="${esc(t.key)}" data-name="${esc(r.name)}">${esc(lastName(r.name))}</button>
-      <b>${(r[k] / r.gp).toFixed(1)}</b></li>`).join("") || "<li class=muted>—</li>"}</ol></div>`;
+      <b>${pgv(r, k).toFixed(1)}</b></li>`).join("") || "<li class=muted>—</li>"}</ol></div>`;
   };
   return `<div class="leaders" aria-label="Team leaders">${card("pts", "Points")}${card("reb", "Rebounds")}${card("ast", "Assists")}</div>`;
 }
@@ -584,16 +608,16 @@ function spotlightHtml(t, rows) {
   if (!mine.length) return "";
   const players = rows.filter(r => r.gp);
   const rank = (r, k) => {
-    if (!r.gp || players.length < 2) return "";
-    const better = players.filter(o => o[k] / o.gp > r[k] / r.gp).length;
+    if (!r.gp || players.length < 2 || pgv(r, k) == null) return "";
+    const better = players.filter(o => pgv(o, k) > pgv(r, k)).length;
     return `${ordinal(better + 1)} of ${players.length}`;
   };
   const tile = (big, lbl, sub = "") => `<div class="tile"><b>${big}</b><span>${lbl}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
   return `<div class="spots">${mine.map(r => {
     const log = playerLog(t, r.name).filter(x => !isScrim(x.e)), last = log.at(-1), res = last?.p?.results?.[0];
     const bio = [r.bio?.pos, r.bio?.cl, r.bio?.ht, r.bio?.home].filter(Boolean).join(" · ");
-    const tiles = r.gp ? [tile((r.pts / r.gp).toFixed(1), "pts", rank(r, "pts")), tile((r.reb / r.gp).toFixed(1), "reb", rank(r, "reb")),
-                          tile((r.ast / r.gp).toFixed(1), "ast", rank(r, "ast")), tile(r.mgp ? (r.min / r.mgp).toFixed(1) : "—", "min"),
+    const tiles = r.gp ? [tile((r.pts / r.gp).toFixed(1), "pts", rank(r, "pts")), tile(pgv(r, "reb") == null ? "—" : pgv(r, "reb").toFixed(1), "reb", rank(r, "reb")),
+                          tile(pgv(r, "ast") == null ? "—" : pgv(r, "ast").toFixed(1), "ast", rank(r, "ast")), tile(r.mgp ? (r.min / r.mgp).toFixed(1) : "—", "min"),
                           tile(r.fga ? (100 * r.fgm / r.fga).toFixed(0) + "%" : "—", "FG", r.fga ? `${r.fgm}-${r.fga}` : ""),
                           tile(`${r.gp}`, "games", r.gs ? `${r.gs} started` : "")].join("") : "";
     return `<section class="spot" aria-label="Spotlight: ${esc(r.name)}">
@@ -715,7 +739,7 @@ function statChart(log, viewKey) {
   if (!n) return "";
   const real = log.map((x, i) => i).filter(i => !isScrim(log[i].e));
   const last3 = new Set(real.slice(-3));
-  const inView = (x, i) => played(x.l) && (v.role === "bench" ? !x.l.starter : v.span === "3" ? last3.has(i) : true);
+  const inView = (x, i) => played(x.l) && x.l[k] != null && (v.role === "bench" ? !x.l.starter : v.span === "3" ? last3.has(i) : true);
   const vals = log.map(x => played(x.l) ? (x.l[k] || 0) : 0);
   const used = log.map((x, i) => inView(x, i) ? vals[i] : null).filter(x => x != null);
   const avg = used.length ? used.reduce((a, b) => a + b, 0) / used.length : null;
@@ -727,16 +751,18 @@ function statChart(log, viewKey) {
     const h = played(l) ? (val / max) * (base - top) : 0, bx = i * slot + (slot - bw) / 2, y = base - h, r = Math.min(4, bw / 2, h);
     const bar = h > 0 ? `<path class="bar${on ? "" : " off"}" d="M${bx},${base}V${y + r}Q${bx},${y} ${bx + r},${y}H${bx + bw - r}Q${bx + bw},${y} ${bx + bw},${y + r}V${base}Z"/>` : "";
     const lab = on && val === hi && hi > 0 && !labelled ? (labelled = true, `<text class="v" x="${bx + bw / 2}" y="${y - 4}" text-anchor="middle">${val}</text>`) : "";
-    const dnp = played(l) ? (h === 0 && on ? `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">0</text>` : "")
+    const dnp = played(l) && l[k] == null ? `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">n/a</text>`
+              : played(l) ? (h === 0 && on ? `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">0</text>` : "")
                           : `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">DNP</text>`;
     const tick = n <= 12 || i % Math.ceil(n / 12) === 0 ? `<text class="t" x="${bx + bw / 2}" y="${base + 14}" text-anchor="middle">${esc(g.date.slice(5).replace("-", "/").replace(/^0/, ""))}</text>` : "";
-    const why = !played(l) ? "did not play" : `${val} ${val === 1 ? one : many}${on ? "" : v.role === "bench" ? " (started — not in Bench view)" : " (not in this view)"}`;
+    const why = !played(l) ? "did not play" : l[k] == null ? "not entered in the box score yet"
+              : `${val} ${val === 1 ? one : many}${on ? "" : v.role === "bench" ? " (started — not in Bench view)" : " (not in this view)"}`;
     const say = `${p?.dateLabel || g.date} · ${p?.matchup || g.opponent}: ${why}`;
     return `${bar}${lab}${dnp}${tick}<rect class="hit" data-say="${esc(say)}" x="${i * slot}" y="0" width="${slot}" height="${H}" tabindex="0" aria-label="${esc(say)}"/>`;
   }).join("");
   const avgLine = avg ? `<line class="avg" x1="0" x2="${W}" y1="${yOf(avg)}" y2="${yOf(avg)}"/>
     <text class="avg" x="${W - 2}" y="${yOf(avg) - 4}" text-anchor="end">avg ${avg.toFixed(1)}</text>` : "";
-  const greyed = log.some((x, i) => played(x.l) && !inView(x, i));      // only explain grey bars that exist
+  const greyed = log.some((x, i) => played(x.l) && x.l[k] != null && !inView(x, i));      // only explain grey bars that exist
   const scope = !greyed ? "" : v.role === "bench" ? " · grey = started" : v.span === "3" ? " · grey = before the last 3" : "";
   const title = `${label} by game · ${v.i} ${v.h}${scope}`;
   return `<figure class="pchart" data-view="${esc(viewKey || "overview")}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">
@@ -760,15 +786,15 @@ function openPlayer(team, name) {
     $("d-sub").textContent = [season.bio?.pos, season.bio?.cl, season.bio?.ht, season.bio?.home, t.team.replace("College ", "")].filter(Boolean).join(" · ");
     const highs = ["pts", "reb", "ast"].map(k => { const x = high(k); return x && x.l[k] ? `${x.l[k]} ${k} (${esc(x.p?.matchup || x.g.opponent)})` : ""; }).filter(Boolean);
     const isHigh = (k, l) => real.length > 1 && l[k] && high(k)?.l === l;
-    const td = (k, l) => `<td>${isHigh(k, l) ? `<b class="hi" title="Season high">${l[k]}</b>` : l[k]}</td>`;
+    const td = (k, l) => `<td>${isHigh(k, l) ? `<b class="hi" title="Season high">${l[k]}</b>` : nv(l[k])}</td>`;
     const rows = log.map(({ g, l, p }) => {
       const res = p?.results?.[0];
       return `<tr class="${played(l) ? "" : "dnp"}"><td class="l pl">${esc(p?.dateLabel || g.date)} ${esc(p?.matchup || g.opponent)}${isScrim({ extendedProps: p }) ? ' <span class="muted">(scrim.)</span>' : ""}
         ${res ? `<span class="res ${res.outcome}">${esc(res.label)}</span>` : ""}</td>
-        ${played(l) ? `<td>${minCell(l.min)}</td>${td("pts", l)}${td("reb", l)}${td("ast", l)}<td>${l.stl}</td><td>${l.blk}</td><td>${l.to}</td>
+        ${played(l) ? `<td>${minCell(l.min)}</td>${td("pts", l)}${td("reb", l)}${td("ast", l)}<td>${nv(l.stl)}</td><td>${nv(l.blk)}</td><td>${nv(l.to)}</td>
           <td>${shoot(l.fgm, l.fga)}</td><td>${shoot(l.fg3m, l.fg3a)}</td><td>${shoot(l.ftm, l.fta)}</td>` : `<td class="l" colspan="10">DNP</td>`}</tr>`;
     }).join("");
-    $("d-body").innerHTML = (season.gp ? `<p>📈 ${(season.pts / season.gp).toFixed(1)} pts · ${(season.reb / season.gp).toFixed(1)} reb · ${(season.ast / season.gp).toFixed(1)} ast per game
+    $("d-body").innerHTML = (season.gp ? `<p>📈 ${(season.pts / season.gp).toFixed(1)} pts · ${pgv(season, "reb")?.toFixed(1) ?? "—"} reb · ${pgv(season, "ast")?.toFixed(1) ?? "—"} ast per game
         <span class="muted">(${season.gp} GP, FG ${season.fga ? (100 * season.fgm / season.fga).toFixed(1) : "—"}%)</span></p>` : `<p class="muted">No game minutes yet this season.</p>`) +
       (highs.length ? `<p class="muted">Season highs: ${highs.join(" · ")}</p>` : "") +
       statChart(log, season.gp ? bestView(t, name)?.key : null) +
@@ -824,7 +850,7 @@ function statsCsv() {
   const pc = (m, a) => a ? (100 * m / a).toFixed(1) : "";
   const cols = [["Team", (r, t) => t.team], ["#", r => r.no], ["Player", r => r.name], ["Pos", r => r.bio?.pos || ""], ["Class", r => r.bio?.cl || ""],
     ["Ht", r => r.bio?.ht || ""], ["GP", r => r.gp], ["GS", r => r.gs ?? 0], ["MIN", r => r.mgp ? num(ST.mode === "avg" ? r.min / r.mgp : r.min) : ""],
-    ...["pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta"].map(k => [k.toUpperCase().replace("FG3", "3P"), r => r.gp ? num(per(r, r[k])) : ""]),
+    ...["pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta"].map(k => [k.toUpperCase().replace("FG3", "3P"), r => r.gp ? num(per(r, r[k], k)) : ""]),
     ["FG%", r => pc(r.fgm, r.fga)], ["3P%", r => pc(r.fg3m, r.fg3a)], ["FT%", r => pc(r.ftm, r.fta)],
     ["eFG%", r => r.gp && r.fga ? pc(r.fgm + 0.5 * r.fg3m, r.fga) : ""], ["TS%", r => r.gp && (r.fga + r.fta) ? pc(r.pts, 2 * (r.fga + 0.44 * r.fta)) : ""],
     ["PTS/40", r => r.min ? num(r.m.pts / r.min * 40, 1) : ""], ["A/TO", r => r.gp && r.to ? num(r.ast / r.to, 2) : ""]];

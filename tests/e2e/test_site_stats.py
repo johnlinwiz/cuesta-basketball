@@ -365,3 +365,19 @@ def test_bench_view_chart_greys_out_starts(make_page, stats_json):
     expect(chart.locator("path.bar.off")).to_have_count(1)                      # Gavilan: he started
     expect(chart.locator("figcaption")).to_contain_text("grey = started")
     expect(chart.locator("text.avg")).to_have_text("avg 5.0")                   # only the bench game counts
+
+
+def test_points_only_box_score(make_page, stats_json):
+    """A box score with points but no rebounds/assists at all: those count as unknown, not 0."""
+    partial = [{**g, "lines": [{**l, **{k: 0 for k in ("oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf")}} for l in g["lines"]]}
+               if g["event"] == "2026-10-31-sequoias" else g for g in stats_json["games"]]
+    page, _ = make_page(mobile=False, hash="#stats", stats={**stats_json, "games": partial})
+    assert cell(page, "Ann Star", "pts").inner_text() == "25.0"          # points: both games
+    assert cell(page, "Ann Star", "reb").inner_text() == "4.0"           # rebounds: Gavilan only (not (4+0)/2)
+    page.click("#m-tbl")
+    seq = page.locator("#tbl-b tr", has=page.locator("button.link", has_text="Sequoias"))
+    page.evaluate("FOLLOW.add('|Ann Star'); renderSeasonTable()")
+    expect(seq.locator(".box-lines .me")).to_contain_text("30 pts (reb/ast not entered yet)")
+    page.click("#tbl-b button.link:has-text('Sequoias')")
+    expect(page.locator("#dlg")).to_contain_text("only points and shooting have been entered")
+    expect(page.locator("#dlg table.box tbody tr").first.locator("td").nth(4)).to_have_text("—")

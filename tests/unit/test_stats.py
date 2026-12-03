@@ -189,3 +189,29 @@ def test_box_saved_without_minutes_is_rechecked_and_updated(stats_env, monkeypat
     n = len(fetched)
     fetch_stats.run(None)                                                 # complete now: no more box requests
     assert not any("box.example" in u for u in fetched[n:])
+
+
+def test_points_only_box_score_is_partial():
+    """Nov 18 / Dec 2 women: points and minutes entered, rebounds/assists/steals all 0 for the team."""
+    full = parse_box(page("box-gavilan.html"))
+    pts_only = [{**l, **{k: 0 for k in fetch_stats.PARTIAL_KEYS}} for l in full]
+    g = normalize_game({"event": "p", "lines": pts_only})
+    assert g["partial"] is True and g["minutes"] is True
+    assert normalize_game({"event": "f", "lines": full})["partial"] is False
+    a = full[0]["name"]
+    tot = {t["name"]: t for t in season_totals([{"event": "f", "lines": full}, g], set())}
+    assert tot[a]["gp"] == 2 and tot[a]["sgp"] == 1
+    assert tot[a]["reb"] == full[0]["reb"] and tot[a]["pts"] == 2 * full[0]["pts"]   # rebounds only from the full game
+    assert "not entered yet" in daily.stat_line(pts_only[0], partial=True)
+
+
+def test_partial_box_score_is_rechecked(stats_env, monkeypatch):
+    root, e, fetched, _ = stats_env
+    lines = parse_box(page("box-gavilan.html"))
+    (root / "data/box").mkdir(parents=True, exist_ok=True)
+    (root / "data/box" / f"{e.id}.json").write_text(json.dumps(
+        {"event": e.id, "date": e.date.isoformat(), "opponent": e.opponent, "boxscore": "https://box.example/1",
+         "lines": [{**l, **{k: 0 for k in fetch_stats.PARTIAL_KEYS}} for l in lines]}))
+    fetch_stats.run(None)                                                  # re-read: the finished box replaces it
+    g = normalize_game(json.loads((root / "data/box" / f"{e.id}.json").read_text()))
+    assert g["partial"] is False and any("box.example" in u for u in fetched)

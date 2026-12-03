@@ -28,7 +28,7 @@
 
 | Sun | Mon | Tue | Wed | Thu | Fri | Sat |
 |---|---|---|---|---|---|---|
-|   |   | 1 | **2**<br>🏠 5pm [vs Reedley](https://github.com/johnlinwiz/cuesta-basketball/issues/38) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) | 3 | 4 | 5<br>🏆 12pm vs Butte [📺](https://www.youtube.com/c/cosgiant) |
+|   |   | 1 | **2**<br>🏠 5pm [vs Reedley](https://github.com/johnlinwiz/cuesta-basketball/issues/38) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) | 3 | 4 | 5<br>🏆 12pm [vs Butte](https://github.com/johnlinwiz/cuesta-basketball/issues/62) [📺](https://www.youtube.com/c/cosgiant) |
 | 6 | 7 | 8 | 9 | 10 | 11<br>🚌 6pm [@ Santa Ana](https://github.com/johnlinwiz/cuesta-basketball/issues/40) [📺](https://go.flocollege.com/teams/santa-ana-college) | 12<br>🚌 1pm [@ Fullerton](https://github.com/johnlinwiz/cuesta-basketball/issues/41) [📺](https://www.flocollege.com/live/284079) |
 | 13 | 14 | 15 | 16 | 17 | 18 | 19<br>🚌 3pm [@ Chabot](https://github.com/johnlinwiz/cuesta-basketball/issues/42) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |

@@ -44,7 +44,7 @@ games:
   - {date: 2026-11-21, time: "15:00", opponent: Skyline,            site: home, venue: cuesta,       type: tournament, notes: "Hinson's Tire Pros Classic, day 2"}
 
   - {date: 2026-12-02, time: "17:00", opponent: Reedley,            site: home, venue: cuesta,       type: non-conference}
-  - {date: 2026-12-05, opponent: TBA (Tom Gilcrest Tournament),     site: neutral, venue: sequoias,  type: tournament, notes: "College of the Sequoias' 49th Tom Gilcrest Tournament (Dec 3-5); opponent and time not announced yet"}
+  - {date: 2026-12-05, time: "12:00", opponent: Butte,             site: neutral, venue: sequoias,  type: tournament, replaces: [wbb-2026-12-05-tba-tom-gilcrest-tournament], notes: "College of the Sequoias' 49th Tom Gilcrest Tournament (Dec 3-5)"}
   - {date: 2026-12-11, time: "18:00", opponent: Santa Ana,          site: away, venue: santaana,     type: non-conference}
   - {date: 2026-12-12, time: "13:00", opponent: Fullerton,          site: away, venue: fullerton,    type: non-conference, video: "https://www.flocollege.com/live/284079", notes: "Stream is on FloCollege (subscription)"}
   - {date: 2026-12-19, time: "15:00", opponent: Chabot,             site: away, venue: chabot,       type: non-conference}

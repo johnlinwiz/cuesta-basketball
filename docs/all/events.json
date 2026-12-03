@@ -2049,18 +2049,18 @@
    "end": "2026-12-02T20:00:00-08:00"
   },
   {
-   "id": "wbb-2026-12-05-tba-tom-gilcrest-tournament",
-   "allDay": true,
-   "title": "👩 TBA (Tom Gilcrest Tournament)",
+   "id": "wbb-2026-12-05-butte",
+   "allDay": false,
+   "title": "👩 vs Butte",
    "classNames": [
     "tourney",
     "tournament"
    ],
    "extendedProps": {
-    "matchup": "TBA (Tom Gilcrest Tournament)",
+    "matchup": "vs Butte",
     "type": "Tournament",
     "site": "Neutral",
-    "time": "TBA",
+    "time": "12:00 PM",
     "dateLabel": "Sat Dec 5",
     "venue": "College of the Sequoias — Porter Fieldhouse",
     "city": "Visalia, CA",
@@ -2071,7 +2071,7 @@
     "drivePasadena": "3h 28m · 182 mi",
     "driveSlo": "2h 50m · 135 mi",
     "liveStats": false,
-    "notes": "College of the Sequoias' 49th Tom Gilcrest Tournament (Dec 3-5); opponent and time not announced yet",
+    "notes": "College of the Sequoias' 49th Tom Gilcrest Tournament (Dec 3-5)",
     "confirmed": true,
     "results": [],
     "venueKey": "sequoias",
@@ -2080,15 +2080,15 @@
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+TBA+%28Tom+Gilcrest+Tournament%29&dates=20261205%2F20261206&ctz=America%2FLos_Angeles&location=College+of+the+Sequoias+%E2%80%94+Porter+Fieldhouse%2C+915+S.+Mooney+Blvd%2C+Visalia%2C+CA+93277&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+College+of+the+Sequoias+%E2%80%94+Porter+Fieldhouse%2C+915+S.+Mooney+Blvd%2C+Visalia%2C+CA+93277%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DCollege%2Bof%2Bthe%2BSequoias%2B%25E2%2580%2594%2BPorter%2BFieldhouse%252C%2B915%2BS.%2BMooney%2BBlvd%252C%2BVisalia%252C%2BCA%2B93277%0ADrive+from+Pasadena%3A+3h+28m+%C2%B7+182+mi%0ADrive+from+SLO%3A+2h+50m+%C2%B7+135+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+COS+Giants%29%3A+https%3A%2F%2Fwww.youtube.com%2Fc%2Fcosgiant%0ANote%3A+College+of+the+Sequoias%27+49th+Tom+Gilcrest+Tournament+%28Dec+3-5%29%3B+opponent+and+time+not+announced+yet",
-    "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/39",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+vs+Butte&dates=20261205T120000%2F20261205T140000&ctz=America%2FLos_Angeles&location=College+of+the+Sequoias+%E2%80%94+Porter+Fieldhouse%2C+915+S.+Mooney+Blvd%2C+Visalia%2C+CA+93277&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+College+of+the+Sequoias+%E2%80%94+Porter+Fieldhouse%2C+915+S.+Mooney+Blvd%2C+Visalia%2C+CA+93277%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DCollege%2Bof%2Bthe%2BSequoias%2B%25E2%2580%2594%2BPorter%2BFieldhouse%252C%2B915%2BS.%2BMooney%2BBlvd%252C%2BVisalia%252C%2BCA%2B93277%0ADrive+from+Pasadena%3A+3h+28m+%C2%B7+182+mi%0ADrive+from+SLO%3A+2h+50m+%C2%B7+135+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+COS+Giants%29%3A+https%3A%2F%2Fwww.youtube.com%2Fc%2Fcosgiant%0ANote%3A+College+of+the+Sequoias%27+49th+Tom+Gilcrest+Tournament+%28Dec+3-5%29",
+    "issue": null,
     "team": "wbb",
     "teamShort": "WBB",
     "fromPrev": null,
     "box": null
    },
-   "start": "2026-12-05",
-   "end": "2026-12-06"
+   "start": "2026-12-05T12:00:00-08:00",
+   "end": "2026-12-05T14:00:00-08:00"
   },
   {
    "id": "wbb-2026-12-11-santa-ana",

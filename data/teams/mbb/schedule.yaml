@@ -39,7 +39,7 @@ games:
   - {date: 2026-11-14, time: "13:00", opponent: Shasta,             site: neutral, venue: arc,       type: tournament, replaces: [2026-11-13-american-river-college-tournament-arc], notes: "American River College Tournament, day 2"}
   - {date: 2026-11-24, time: "18:00", opponent: De Anza,            site: home, venue: cuesta,      type: non-conference}
 
-  - {date: 2026-12-02, time: "18:00", opponent: Coalinga,           site: away, venue: coalinga,    type: non-conference}
+  - {date: 2026-12-02, time: "18:00", opponent: Coalinga,           site: away, venue: coalinga,    type: non-conference, video: "https://fan.hudl.com/usa/ca/coalinga/organization/5301/west-hills-college/watch?ib=4752559"}
   - {date: 2026-12-12, time: "15:00", opponent: Rio Hondo,          site: home, venue: cuesta,      type: non-conference}
   - {date: 2026-12-15, time: "17:30", opponent: Bakersfield,        site: away, venue: bakersfield, type: non-conference, stats: "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml"}
   - {date: 2026-12-17, time: "15:00", opponent: Contra Costa,       site: neutral, venue: delta,     type: tournament, video: "https://www.youtube.com/watch?v=FUyurgmtjaI", notes: "Tristan Hill Holiday Tournament (San Joaquin Delta), day 1"}

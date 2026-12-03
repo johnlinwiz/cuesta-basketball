@@ -70,6 +70,8 @@ venues:
     address: 300 W Cherry Ln, Coalinga, CA 93210
     lat: 36.1492
     lon: -120.3567
+    stream: https://fan.hudl.com/usa/ca/coalinga/organization/5301/west-hills-college   # Hudl (link from @cuesta_mbb, 2026-12-02)
+    stream_label: "Hudl · Coalinga College"
   bakersfield:
     name: Bakersfield College Gym
     city: Bakersfield, CA

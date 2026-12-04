@@ -1126,25 +1126,25 @@
     "box": {
      "top": [
       {
-       "name": "Jenn Stambaugh",
-       "no": "12",
-       "pts": 19,
-       "reb": 0,
-       "ast": 0
-      },
-      {
        "name": "Kinzie Amer",
        "no": "23",
        "pts": 19,
-       "reb": 0,
-       "ast": 0
+       "reb": 12,
+       "ast": 7
+      },
+      {
+       "name": "Jenn Stambaugh",
+       "no": "12",
+       "pts": 19,
+       "reb": 3,
+       "ast": 4
       },
       {
        "name": "Violet Pace",
        "no": "24",
        "pts": 11,
-       "reb": 0,
-       "ast": 0
+       "reb": 6,
+       "ast": 2
       }
      ],
      "url": "https://www.cuestaathletics.com/sports/wbkb/2026-27/boxscores/20261202_e2zv.xml"

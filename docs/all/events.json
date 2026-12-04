@@ -2001,25 +2001,25 @@
     "box": {
      "top": [
       {
-       "name": "Jenn Stambaugh",
-       "no": "12",
-       "pts": 19,
-       "reb": 0,
-       "ast": 0
-      },
-      {
        "name": "Kinzie Amer",
        "no": "23",
        "pts": 19,
-       "reb": 0,
-       "ast": 0
+       "reb": 12,
+       "ast": 7
+      },
+      {
+       "name": "Jenn Stambaugh",
+       "no": "12",
+       "pts": 19,
+       "reb": 3,
+       "ast": 4
       },
       {
        "name": "Violet Pace",
        "no": "24",
        "pts": 11,
-       "reb": 0,
-       "ast": 0
+       "reb": 6,
+       "ast": 2
       }
      ],
      "url": "https://www.cuestaathletics.com/sports/wbkb/2026-27/boxscores/20261202_e2zv.xml"
@@ -2058,7 +2058,7 @@
       "label": "W 66-64",
       "outcome": "W",
       "opponent": null,
-      "boxscore": null,
+      "boxscore": "https://www.cccaasports.org/sports/mbkb/2026-27/boxscores/20261202_t4xj.xml",
       "recap": null
      }
     ],
@@ -2068,7 +2068,7 @@
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+Coalinga+%E2%80%94+W+66-64&dates=20261202T180000%2F20261202T200000&ctz=America%2FLos_Angeles&location=West+Hills+College+Coalinga+Gym%2C+300+W+Cherry+Ln%2C+Coalinga%2C+CA+93210&details=Non-conference+%E2%80%94+Away%0AVenue%3A+West+Hills+College+Coalinga+Gym%2C+300+W+Cherry+Ln%2C+Coalinga%2C+CA+93210%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DWest%2BHills%2BCollege%2BCoalinga%2BGym%252C%2B300%2BW%2BCherry%2BLn%252C%2BCoalinga%252C%2BCA%2B93210%0ADrive+from+Pasadena%3A+3h+53m+%C2%B7+202+mi%0ADrive+from+SLO%3A+2h+12m+%C2%B7+102+mi%0AWatch+live+%28Game+stream%29%3A+https%3A%2F%2Ffan.hudl.com%2Fusa%2Fca%2Fcoalinga%2Forganization%2F5301%2Fwest-hills-college%2Fwatch%3Fib%3D4752559%0AFinal%3A+W+66-64",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+Coalinga+%E2%80%94+W+66-64&dates=20261202T180000%2F20261202T200000&ctz=America%2FLos_Angeles&location=West+Hills+College+Coalinga+Gym%2C+300+W+Cherry+Ln%2C+Coalinga%2C+CA+93210&details=Non-conference+%E2%80%94+Away%0AVenue%3A+West+Hills+College+Coalinga+Gym%2C+300+W+Cherry+Ln%2C+Coalinga%2C+CA+93210%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DWest%2BHills%2BCollege%2BCoalinga%2BGym%252C%2B300%2BW%2BCherry%2BLn%252C%2BCoalinga%252C%2BCA%2B93210%0ADrive+from+Pasadena%3A+3h+53m+%C2%B7+202+mi%0ADrive+from+SLO%3A+2h+12m+%C2%B7+102+mi%0AWatch+live+%28Game+stream%29%3A+https%3A%2F%2Ffan.hudl.com%2Fusa%2Fca%2Fcoalinga%2Forganization%2F5301%2Fwest-hills-college%2Fwatch%3Fib%3D4752559%0AFinal%3A+W+66-64+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cccaasports.org%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261202_t4xj.xml",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/10",
     "team": "mbb",
     "teamShort": "MBB",

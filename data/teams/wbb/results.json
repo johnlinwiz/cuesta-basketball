@@ -89,5 +89,14 @@
     "status": "Final",
     "them": 70,
     "us": 74
+  },
+  "wbb-2026-12-05-butte": {
+    "boxscore": "https://www.cccaasports.org/sports/wbkb/2026-27/boxscores/20261205_pa2h.xml",
+    "outcome": "L",
+    "raw": "L, 74-50",
+    "score": "50-74",
+    "status": "Final",
+    "them": 74,
+    "us": 50
   }
 }

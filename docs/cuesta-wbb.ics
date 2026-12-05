@@ -393,7 +393,7 @@ UID:wbb-2026-12-05-butte@johnlinwiz.cuesta-basketball
 DTSTAMP:20261205T000000Z
 DTSTART;TZID=America/Los_Angeles:20261205T120000
 DTEND;TZID=America/Los_Angeles:20261205T140000
-SUMMARY:Cuesta WBB vs Butte
+SUMMARY:Cuesta WBB vs Butte — L 50-74
 LOCATION:College of the Sequoias — Porter Fieldhouse\, 915 S. Mooney Blvd
  \, Visalia\, CA 93277
 GEO:36.3203;-119.3157
@@ -402,20 +402,22 @@ DESCRIPTION:Tournament — Neutral\nVenue: College of the Sequoias — Port
  google.com/maps/search/?api=1&query=College+of+the+Sequoias+%E2%80%94+Port
  er+Fieldhouse%2C+915+S.+Mooney+Blvd%2C+Visalia%2C+CA+93277\nDrive from Pas
  adena: 3h 28m · 182 mi\nDrive from SLO: 2h 50m · 135 mi\nWatch live (Hos
- t channel: YouTube · COS Giants): https://www.youtube.com/c/cosgiant\nNot
- e: College of the Sequoias' 49th Tom Gilcrest Tournament (Dec 3-5)\nSeason
-  calendar: https://johnlinwiz.github.io/cuesta-basketball/?team=wbb
+ t channel: YouTube · COS Giants): https://www.youtube.com/c/cosgiant\nFin
+ al: L 50-74 · Box score: https://www.cccaasports.org/sports/wbkb/2026-27/
+ boxscores/20261205_pa2h.xml\nNote: College of the Sequoias' 49th Tom Gilcr
+ est Tournament (Dec 3-5)\nSeason calendar: https://johnlinwiz.github.io/cu
+ esta-basketball/?team=wbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=wbb
 CATEGORIES:Tournament,Neutral
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta WBB vs Butte tomorrow
+DESCRIPTION:Cuesta WBB vs Butte — L 50-74 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta WBB vs Butte in 3 hours
+DESCRIPTION:Cuesta WBB vs Butte — L 50-74 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

@@ -2084,7 +2084,32 @@
      "miles": 109,
      "dir": "https://www.google.com/maps/dir/?api=1&origin=Cuesta+College%2C+Highway+1%2C+San+Luis+Obispo%2C+CA+93405&destination=300+W+Cherry+Ln%2C+Coalinga%2C+CA+93210&travelmode=driving"
     },
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Ahmad Jacquet",
+       "no": "5",
+       "pts": 15,
+       "reb": 5,
+       "ast": 1
+      },
+      {
+       "name": "James Nugent",
+       "no": "3",
+       "pts": 11,
+       "reb": 6,
+       "ast": 4
+      },
+      {
+       "name": "Sean Armstrong",
+       "no": "10",
+       "pts": 11,
+       "reb": 4,
+       "ast": 3
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261202_t4xj.xml"
+    }
    },
    "start": "2026-12-02T18:00:00-08:00",
    "end": "2026-12-02T20:00:00-08:00"

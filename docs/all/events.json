@@ -22,7 +22,7 @@
    "team": "Both teams"
   }
  ],
- "record": "Men 5-4 · Women 6-5",
+ "record": "Men 5-4 · Women 7-5",
  "repo": "johnlinwiz/cuesta-basketball",
  "venues": {
   "taft": {
@@ -2214,14 +2214,22 @@
     "liveStats": false,
     "notes": "",
     "confirmed": true,
-    "results": [],
+    "results": [
+     {
+      "label": "W 48-40",
+      "outcome": "W",
+      "opponent": null,
+      "boxscore": "https://www.cccaasports.org/links/0udx2b",
+      "recap": null
+     }
+    ],
     "venueKey": "santaana",
     "video": "https://go.flocollege.com/teams/santa-ana-college",
     "videoLabel": "Host channel: FloCollege · Santa Ana College (subscription)",
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Santa+Ana&dates=20261211T180000%2F20261211T200000&ctz=America%2FLos_Angeles&location=Santa+Ana+College+%E2%80%94+Bill+Cook+Gymnasium%2C+1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Santa+Ana+College+%E2%80%94+Bill+Cook+Gymnasium%2C+1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSanta%2BAna%2BCollege%2B%25E2%2580%2594%2BBill%2BCook%2BGymnasium%252C%2B1530%2BW.%2B17th%2BStreet%252C%2BSanta%2BAna%252C%2BCA%2B92706%0ADrive+from+Pasadena%3A+52m+%C2%B7+36+mi%0ADrive+from+SLO%3A+4h+31m+%C2%B7+220+mi%0AWatch+live+%28Host+channel%3A+FloCollege+%C2%B7+Santa+Ana+College+%28subscription%29%29%3A+https%3A%2F%2Fgo.flocollege.com%2Fteams%2Fsanta-ana-college",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Santa+Ana+%E2%80%94+W+48-40&dates=20261211T180000%2F20261211T200000&ctz=America%2FLos_Angeles&location=Santa+Ana+College+%E2%80%94+Bill+Cook+Gymnasium%2C+1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Santa+Ana+College+%E2%80%94+Bill+Cook+Gymnasium%2C+1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSanta%2BAna%2BCollege%2B%25E2%2580%2594%2BBill%2BCook%2BGymnasium%252C%2B1530%2BW.%2B17th%2BStreet%252C%2BSanta%2BAna%252C%2BCA%2B92706%0ADrive+from+Pasadena%3A+52m+%C2%B7+36+mi%0ADrive+from+SLO%3A+4h+31m+%C2%B7+220+mi%0AWatch+live+%28Host+channel%3A+FloCollege+%C2%B7+Santa+Ana+College+%28subscription%29%29%3A+https%3A%2F%2Fgo.flocollege.com%2Fteams%2Fsanta-ana-college%0AFinal%3A+W+48-40+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cccaasports.org%2Flinks%2F0udx2b",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/40",
     "team": "wbb",
     "teamShort": "WBB",

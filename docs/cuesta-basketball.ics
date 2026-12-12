@@ -756,7 +756,7 @@ UID:wbb-2026-12-11-santa-ana@johnlinwiz.cuesta-basketball
 DTSTAMP:20261211T000000Z
 DTSTART;TZID=America/Los_Angeles:20261211T180000
 DTEND;TZID=America/Los_Angeles:20261211T200000
-SUMMARY:Cuesta WBB @ Santa Ana
+SUMMARY:Cuesta WBB @ Santa Ana — W 48-40
 LOCATION:Santa Ana College — Bill Cook Gymnasium\, 1530 W. 17th Street\, 
  Santa Ana\, CA 92706
 GEO:33.7576;-117.8888
@@ -766,19 +766,20 @@ DESCRIPTION:Non-conference — Away\nVenue: Santa Ana College — Bill Cook
  Gymnasium%2C+1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706\nDrive from Pasa
  dena: 52m · 36 mi\nDrive from SLO: 4h 31m · 220 mi\nWatch live (Host cha
  nnel: FloCollege · Santa Ana College (subscription)): https://go.flocolle
- ge.com/teams/santa-ana-college\nSeason calendar: https://johnlinwiz.github
- .io/cuesta-basketball/?team=wbb
+ ge.com/teams/santa-ana-college\nFinal: W 48-40 · Box score: https://www.c
+ ccaasports.org/links/0udx2b\nSeason calendar: https://johnlinwiz.github.io
+ /cuesta-basketball/?team=wbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=wbb
 CATEGORIES:Non-conference,Away
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta WBB @ Santa Ana tomorrow
+DESCRIPTION:Cuesta WBB @ Santa Ana — W 48-40 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta WBB @ Santa Ana in 3 hours
+DESCRIPTION:Cuesta WBB @ Santa Ana — W 48-40 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

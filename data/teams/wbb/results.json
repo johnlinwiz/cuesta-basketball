@@ -98,5 +98,14 @@
     "status": "Final",
     "them": 74,
     "us": 50
+  },
+  "wbb-2026-12-11-santa-ana": {
+    "boxscore": "https://www.cccaasports.org/links/0udx2b",
+    "outcome": "W",
+    "raw": "W, 48-40",
+    "score": "48-40",
+    "status": "Final",
+    "them": 40,
+    "us": 48
   }
 }

@@ -79,5 +79,14 @@
     "status": "Final",
     "them": 64,
     "us": 66
+  },
+  "2026-12-12-rio-hondo": {
+    "boxscore": "https://www.cccaasports.org/sports/mbkb/2026-27/boxscores/20261212_429v.xml",
+    "outcome": "L",
+    "raw": "L, 66-62",
+    "score": "62-66",
+    "status": "Final",
+    "them": 66,
+    "us": 62
   }
 }

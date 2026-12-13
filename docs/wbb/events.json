@@ -22,7 +22,7 @@
    "team": "Both teams"
   }
  ],
- "record": "7-5",
+ "record": "8-5",
  "repo": "johnlinwiz/cuesta-basketball",
  "venues": {
   "taft": {
@@ -1303,14 +1303,22 @@
     "liveStats": false,
     "notes": "Stream is on FloCollege (subscription)",
     "confirmed": true,
-    "results": [],
+    "results": [
+     {
+      "label": "W 46-21",
+      "outcome": "W",
+      "opponent": null,
+      "boxscore": "https://www.cccaasports.org/links/t5jd7k",
+      "recap": null
+     }
+    ],
     "venueKey": "fullerton",
     "video": "https://www.flocollege.com/live/284079",
     "videoLabel": "Game stream",
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Fullerton&dates=20261212T130000%2F20261212T150000&ctz=America%2FLos_Angeles&location=Fullerton+College+%E2%80%94+The+Hornets+Nest%2C+321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Fullerton+College+%E2%80%94+The+Hornets+Nest%2C+321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DFullerton%2BCollege%2B%25E2%2580%2594%2BThe%2BHornets%2BNest%252C%2B321%2BE.%2BChapman%2BAve%252C%2BFullerton%252C%2BCA%2B92832%0ADrive+from+Pasadena%3A+45m+%C2%B7+31+mi%0ADrive+from+SLO%3A+4h+24m+%C2%B7+215+mi%0AWatch+live+%28Game+stream%29%3A+https%3A%2F%2Fwww.flocollege.com%2Flive%2F284079%0ANote%3A+Stream+is+on+FloCollege+%28subscription%29",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Fullerton+%E2%80%94+W+46-21&dates=20261212T130000%2F20261212T150000&ctz=America%2FLos_Angeles&location=Fullerton+College+%E2%80%94+The+Hornets+Nest%2C+321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Fullerton+College+%E2%80%94+The+Hornets+Nest%2C+321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DFullerton%2BCollege%2B%25E2%2580%2594%2BThe%2BHornets%2BNest%252C%2B321%2BE.%2BChapman%2BAve%252C%2BFullerton%252C%2BCA%2B92832%0ADrive+from+Pasadena%3A+45m+%C2%B7+31+mi%0ADrive+from+SLO%3A+4h+24m+%C2%B7+215+mi%0AWatch+live+%28Game+stream%29%3A+https%3A%2F%2Fwww.flocollege.com%2Flive%2F284079%0AFinal%3A+W+46-21+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cccaasports.org%2Flinks%2Ft5jd7k%0ANote%3A+Stream+is+on+FloCollege+%28subscription%29",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/41",
     "team": "wbb",
     "teamShort": "WBB",

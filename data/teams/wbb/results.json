@@ -107,5 +107,14 @@
     "status": "Final",
     "them": 40,
     "us": 48
+  },
+  "wbb-2026-12-12-fullerton": {
+    "boxscore": "https://www.cccaasports.org/links/t5jd7k",
+    "outcome": "W",
+    "raw": "W, 46-21",
+    "score": "46-21",
+    "status": "Final",
+    "them": 21,
+    "us": 46
   }
 }

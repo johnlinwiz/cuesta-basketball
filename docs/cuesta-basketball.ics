@@ -787,7 +787,7 @@ UID:wbb-2026-12-12-fullerton@johnlinwiz.cuesta-basketball
 DTSTAMP:20261212T000000Z
 DTSTART;TZID=America/Los_Angeles:20261212T130000
 DTEND;TZID=America/Los_Angeles:20261212T150000
-SUMMARY:Cuesta WBB @ Fullerton
+SUMMARY:Cuesta WBB @ Fullerton — W 46-21
 LOCATION:Fullerton College — The Hornets Nest\, 321 E. Chapman Ave\, Full
  erton\, CA 92832
 GEO:33.8741;-117.9192
@@ -796,20 +796,21 @@ DESCRIPTION:Non-conference — Away\nVenue: Fullerton College — The Horne
  le.com/maps/search/?api=1&query=Fullerton+College+%E2%80%94+The+Hornets+Ne
  st%2C+321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832\nDrive from Pasadena: 45
  m · 31 mi\nDrive from SLO: 4h 24m · 215 mi\nWatch live (Game stream): ht
- tps://www.flocollege.com/live/284079\nNote: Stream is on FloCollege (subsc
- ription)\nSeason calendar: https://johnlinwiz.github.io/cuesta-basketball/
- ?team=wbb
+ tps://www.flocollege.com/live/284079\nFinal: W 46-21 · Box score: https:/
+ /www.cccaasports.org/links/t5jd7k\nNote: Stream is on FloCollege (subscrip
+ tion)\nSeason calendar: https://johnlinwiz.github.io/cuesta-basketball/?te
+ am=wbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=wbb
 CATEGORIES:Non-conference,Away
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta WBB @ Fullerton tomorrow
+DESCRIPTION:Cuesta WBB @ Fullerton — W 46-21 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta WBB @ Fullerton in 3 hours
+DESCRIPTION:Cuesta WBB @ Fullerton — W 46-21 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

@@ -14,7 +14,9 @@ set -eu
 cd "$(dirname "$0")/.."
 echo "== $(date '+%F %T')"
 git pull -q --rebase --autostash      # a run interrupted mid-way may have left changes
-python3 scripts/fetch_stats.py
+# .venv has Playwright + Chromium for the athletics site's bot check (see fetch_stats.fetch)
+PY=python3; [ -x .venv/bin/python ] && PY=.venv/bin/python
+$PY scripts/fetch_stats.py
 git add data/teams/*/box data/teams/*/stats.json 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "no change"; exit 0

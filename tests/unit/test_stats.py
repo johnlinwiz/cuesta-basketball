@@ -215,3 +215,16 @@ def test_partial_box_score_is_rechecked(stats_env, monkeypatch):
     fetch_stats.run(None)                                                  # re-read: the finished box replaces it
     g = normalize_game(json.loads((root / "data/box" / f"{e.id}.json").read_text()))
     assert g["partial"] is False and any("box.example" in u for u in fetched)
+
+
+
+def test_fetch_falls_back_to_a_browser_on_a_bot_check(monkeypatch):
+    calls = []
+    monkeypatch.setattr(fetch_stats, "curl", lambda url: ("202", ""))
+    monkeypatch.setattr(fetch_stats, "browser_fetch", lambda url: calls.append(url) or "<html>real</html>")
+    assert fetch_stats.fetch("https://x.example/schedule") == "<html>real</html>" and calls == ["https://x.example/schedule"]
+    monkeypatch.setattr(fetch_stats, "curl", lambda url: ("200", "<html>direct</html>"))
+    assert fetch_stats.fetch("https://x.example/a") == "<html>direct</html>" and len(calls) == 1   # no browser when not needed
+    monkeypatch.setattr(fetch_stats, "curl", lambda url: ("404", ""))
+    with pytest.raises(RuntimeError, match="404"):
+        fetch_stats.fetch("https://x.example/b")

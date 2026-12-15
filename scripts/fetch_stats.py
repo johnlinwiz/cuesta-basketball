@@ -35,13 +35,50 @@ def text(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
-def fetch(url):
+# Since ~2026-12-07 cuestaathletics.com (and cccaasports.org) answer plain HTTP clients with an empty
+# "202" bot check; a real browser passes it. So: curl first (fast, nothing to install), and on a block
+# fall back to headless Chromium via Playwright - one browser per run, so the check is passed once.
+BLOCKED = {"202", "403", "405", "429"}
+_browser = {}
+
+
+def curl(url):
     r = subprocess.run(["curl", "-sL", "--max-time", "60", "-A", BROWSER_UA, "-w", "\n%{http_code}", url],
                        capture_output=True, text=True)
     body, _, code = r.stdout.rpartition("\n")
-    if code != "200":
-        raise RuntimeError(f"{url} -> HTTP {code or '?'}")
-    return body
+    return code, body
+
+
+def browser_fetch(url):
+    from playwright.sync_api import sync_playwright   # optional dependency (requirements-dev.txt)
+    if not _browser:
+        import atexit
+        _browser["pw"] = sync_playwright().start()
+        _browser["b"] = _browser["pw"].chromium.launch()
+        _browser["ctx"] = _browser["b"].new_context(user_agent=BROWSER_UA, locale="en-US")
+        atexit.register(lambda: (_browser["b"].close(), _browser["pw"].stop()))
+    page = _browser["ctx"].new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        # the bot check reloads into the real page: wait until there is real content
+        page.wait_for_function("document.body && document.body.innerText.length > 500", timeout=45000)
+        return page.content()
+    finally:
+        page.close()
+
+
+def fetch(url):
+    code, body = curl(url)
+    if code == "200":
+        return body
+    if code in BLOCKED:
+        try:
+            return browser_fetch(url)
+        except ImportError:
+            raise RuntimeError(f"{url} -> HTTP {code} (bot check; install playwright + chromium to get past it)")
+        except Exception as err:
+            raise RuntimeError(f"{url} -> HTTP {code}, browser fallback failed: {err}")
+    raise RuntimeError(f"{url} -> HTTP {code or '?'}")
 
 
 def num(s):

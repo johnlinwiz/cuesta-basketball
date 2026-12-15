@@ -1273,7 +1273,32 @@
     "team": "wbb",
     "teamShort": "WBB",
     "fromPrev": null,
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Jenn Stambaugh",
+       "no": "12",
+       "pts": 15,
+       "reb": 12,
+       "ast": 0
+      },
+      {
+       "name": "Violet Pace",
+       "no": "24",
+       "pts": 12,
+       "reb": 7,
+       "ast": 2
+      },
+      {
+       "name": "Genesis Gavilanes",
+       "no": "05",
+       "pts": 6,
+       "reb": 4,
+       "ast": 0
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/wbkb/2026-27/boxscores/20261211_k0bs.xml"
+    }
    },
    "start": "2026-12-11T18:00:00-08:00",
    "end": "2026-12-11T20:00:00-08:00"
@@ -1334,7 +1359,32 @@
      "miles": 12,
      "dir": "https://www.google.com/maps/dir/?api=1&origin=1530+W.+17th+Street%2C+Santa+Ana%2C+CA+92706&destination=321+E.+Chapman+Ave%2C+Fullerton%2C+CA+92832&travelmode=driving"
     },
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Jenn Stambaugh",
+       "no": "12",
+       "pts": 15,
+       "reb": 13,
+       "ast": 0
+      },
+      {
+       "name": "Madison Long",
+       "no": "04",
+       "pts": 10,
+       "reb": 4,
+       "ast": 0
+      },
+      {
+       "name": "AJ Rivera",
+       "no": "00",
+       "pts": 8,
+       "reb": 5,
+       "ast": 1
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/wbkb/2026-27/boxscores/20261212_s6h7.xml"
+    }
    },
    "start": "2026-12-12T13:00:00-08:00",
    "end": "2026-12-12T15:00:00-08:00"

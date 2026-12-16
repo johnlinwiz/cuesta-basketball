@@ -88,5 +88,14 @@
     "status": "Final",
     "them": 66,
     "us": 62
+  },
+  "2026-12-15-bakersfield": {
+    "boxscore": "https://www.cccaasports.org/links/us13ag",
+    "outcome": "L",
+    "raw": "L, 84-69",
+    "score": "69-84",
+    "status": "Final",
+    "them": 84,
+    "us": 69
   }
 }

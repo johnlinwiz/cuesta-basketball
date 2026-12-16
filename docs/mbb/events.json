@@ -22,7 +22,7 @@
    "team": "Both teams"
   }
  ],
- "record": "5-5",
+ "record": "5-6",
  "repo": "johnlinwiz/cuesta-basketball",
  "venues": {
   "reedley": {
@@ -1124,19 +1124,52 @@
     "liveStats": false,
     "notes": "",
     "confirmed": true,
-    "results": [],
+    "results": [
+     {
+      "label": "L 69-84",
+      "outcome": "L",
+      "opponent": null,
+      "boxscore": "https://www.cccaasports.org/links/us13ag",
+      "recap": null
+     }
+    ],
     "venueKey": "bakersfield",
     "video": "https://www.youtube.com/@gogadesgo/streams",
     "videoLabel": "Host channel: YouTube · Bakersfield College Athletics",
     "videoUncertain": false,
     "audio": null,
     "stats": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml",
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+Bakersfield&dates=20261215T173000%2F20261215T193000&ctz=America%2FLos_Angeles&location=Bakersfield+College+Gym%2C+1801+Panorama+Dr%2C+Bakersfield%2C+CA+93305&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Bakersfield+College+Gym%2C+1801+Panorama+Dr%2C+Bakersfield%2C+CA+93305%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DBakersfield%2BCollege%2BGym%252C%2B1801%2BPanorama%2BDr%252C%2BBakersfield%252C%2BCA%2B93305%0ADrive+from+Pasadena%3A+2h+19m+%C2%B7+118+mi%0ADrive+from+SLO%3A+2h+53m+%C2%B7+139+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Bakersfield+College+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40gogadesgo%2Fstreams%0ALive+stats%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261215_z1ox.xml",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+Bakersfield+%E2%80%94+L+69-84&dates=20261215T173000%2F20261215T193000&ctz=America%2FLos_Angeles&location=Bakersfield+College+Gym%2C+1801+Panorama+Dr%2C+Bakersfield%2C+CA+93305&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Bakersfield+College+Gym%2C+1801+Panorama+Dr%2C+Bakersfield%2C+CA+93305%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DBakersfield%2BCollege%2BGym%252C%2B1801%2BPanorama%2BDr%252C%2BBakersfield%252C%2BCA%2B93305%0ADrive+from+Pasadena%3A+2h+19m+%C2%B7+118+mi%0ADrive+from+SLO%3A+2h+53m+%C2%B7+139+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Bakersfield+College+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40gogadesgo%2Fstreams%0ALive+stats%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261215_z1ox.xml%0AFinal%3A+L+69-84+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cccaasports.org%2Flinks%2Fus13ag",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/12",
     "team": "mbb",
     "teamShort": "MBB",
     "fromPrev": null,
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Sean Armstrong",
+       "no": "10",
+       "pts": 15,
+       "reb": 7,
+       "ast": 4
+      },
+      {
+       "name": "James Nugent",
+       "no": "3",
+       "pts": 14,
+       "reb": 8,
+       "ast": 4
+      },
+      {
+       "name": "Ahmad Jacquet",
+       "no": "5",
+       "pts": 13,
+       "reb": 4,
+       "ast": 3
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml"
+    }
    },
    "start": "2026-12-15T17:30:00-08:00",
    "end": "2026-12-15T19:30:00-08:00"

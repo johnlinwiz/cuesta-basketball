@@ -4,7 +4,7 @@
 
 | Team | Record | Next up | Schedule | Live site | Calendar feed | Print |
 |---|---|---|---|---|---|---|
-| **Cuesta College Men's Basketball** | 5-5 | Tue Dec 15 · 5:30 PM · @ Bakersfield | [MBB schedule](mbb/README.md) | [open](https://johnlinwiz.github.io/cuesta-basketball/?team=mbb) | [cuesta-mbb.ics](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb.ics) | [colour](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb-schedule.pdf) · [B&W](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb-schedule-bw.pdf) |
+| **Cuesta College Men's Basketball** | 5-6 | Thu Dec 17 · 3:00 PM · vs Contra Costa | [MBB schedule](mbb/README.md) | [open](https://johnlinwiz.github.io/cuesta-basketball/?team=mbb) | [cuesta-mbb.ics](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb.ics) | [colour](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb-schedule.pdf) · [B&W](https://johnlinwiz.github.io/cuesta-basketball/cuesta-mbb-schedule-bw.pdf) |
 | **Cuesta College Women's Basketball** | 8-5 | Sat Dec 19 · 3:00 PM · @ Chabot | [WBB schedule](wbb/README.md) | [open](https://johnlinwiz.github.io/cuesta-basketball/?team=wbb) | [cuesta-wbb.ics](https://johnlinwiz.github.io/cuesta-basketball/cuesta-wbb.ics) | [colour](https://johnlinwiz.github.io/cuesta-basketball/cuesta-wbb-schedule.pdf) · [B&W](https://johnlinwiz.github.io/cuesta-basketball/cuesta-wbb-schedule-bw.pdf) |
 
 ## How this repo works

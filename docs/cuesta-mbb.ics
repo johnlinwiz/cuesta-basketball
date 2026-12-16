@@ -391,7 +391,7 @@ UID:2026-12-15-bakersfield@johnlinwiz.cuesta-basketball
 DTSTAMP:20261215T000000Z
 DTSTART;TZID=America/Los_Angeles:20261215T173000
 DTEND;TZID=America/Los_Angeles:20261215T193000
-SUMMARY:Cuesta MBB @ Bakersfield
+SUMMARY:Cuesta MBB @ Bakersfield — L 69-84
 LOCATION:Bakersfield College Gym\, 1801 Panorama Dr\, Bakersfield\, CA 9330
  5
 GEO:35.4088;-118.972
@@ -401,19 +401,20 @@ DESCRIPTION:Non-conference — Away\nVenue: Bakersfield College Gym\, 1801
  d%2C+CA+93305\nDrive from Pasadena: 2h 19m · 118 mi\nDrive from SLO: 2h 5
  3m · 139 mi\nWatch live (Host channel: YouTube · Bakersfield College Ath
  letics): https://www.youtube.com/@gogadesgo/streams\nLive stats: https://w
- ww.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml\nSe
- ason calendar: https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
+ ww.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261215_z1ox.xml\nFi
+ nal: L 69-84 · Box score: https://www.cccaasports.org/links/us13ag\nSeaso
+ n calendar: https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 CATEGORIES:Non-conference,Away
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta MBB @ Bakersfield tomorrow
+DESCRIPTION:Cuesta MBB @ Bakersfield — L 69-84 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta MBB @ Bakersfield in 3 hours
+DESCRIPTION:Cuesta MBB @ Bakersfield — L 69-84 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

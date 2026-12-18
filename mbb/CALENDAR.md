@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|---|
 |   |   | 1 | 2<br>✅🚌 **W 66-64** [@ Coalinga](https://github.com/johnlinwiz/cuesta-basketball/issues/10) | 3 | 4 | 5 |
 | 6 | 7 | 8 | 9 | 10 | 11 | 12<br>✅🏠 **L 62-66** [vs Rio Hondo](https://github.com/johnlinwiz/cuesta-basketball/issues/11) |
-| 13 | 14 | 15<br>✅🚌 **L 69-84** [@ Bakersfield](https://github.com/johnlinwiz/cuesta-basketball/issues/12) | 16 | **17**<br>🏆 3pm [vs Contra Costa](https://github.com/johnlinwiz/cuesta-basketball/issues/60) [📺](https://www.youtube.com/watch?v=FUyurgmtjaI) | 18<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) | 19<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) |
+| 13 | 14 | 15<br>✅🚌 **L 69-84** [@ Bakersfield](https://github.com/johnlinwiz/cuesta-basketball/issues/12) | 16 | **17**<br>🏆 **W 68-62** [vs Contra Costa](https://github.com/johnlinwiz/cuesta-basketball/issues/60) [📺](https://www.youtube.com/watch?v=FUyurgmtjaI) | 18<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) | 19<br>🏆  [San Joaquin Delta Tournament](https://github.com/johnlinwiz/cuesta-basketball/issues/13) [📺](https://www.youtube.com/@deltaathletics324) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
 | 27 | 28 | 29<br>🏆 3pm [vs Santa Ana](https://github.com/johnlinwiz/cuesta-basketball/issues/14) [📺](https://www.team1sports.com/college/?S=allanhancockcollege) | 30<br>🏆 1pm [vs Palo Verde](https://github.com/johnlinwiz/cuesta-basketball/issues/15) [📺](https://www.team1sports.com/college/?S=allanhancockcollege) | 31 |   |   |
 

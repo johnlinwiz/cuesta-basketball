@@ -105,5 +105,13 @@
     "status": "Final",
     "them": 62,
     "us": 68
+  },
+  "2026-12-18-san-francisco": {
+    "outcome": "L",
+    "raw": "L, 95-50",
+    "score": "50-95",
+    "status": "Final",
+    "them": 95,
+    "us": 50
   }
 }

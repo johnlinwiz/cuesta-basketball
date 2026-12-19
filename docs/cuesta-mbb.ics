@@ -452,7 +452,7 @@ UID:2026-12-18-san-francisco@johnlinwiz.cuesta-basketball
 DTSTAMP:20261218T000000Z
 DTSTART;TZID=America/Los_Angeles:20261218T170000
 DTEND;TZID=America/Los_Angeles:20261218T190000
-SUMMARY:Cuesta MBB vs San Francisco
+SUMMARY:Cuesta MBB vs San Francisco — L 50-95
 LOCATION:San Joaquin Delta College Gym\, 5151 Pacific Ave\, Stockton\, CA 9
  5207
 GEO:37.9953;-121.3193
@@ -461,20 +461,20 @@ DESCRIPTION:Tournament — Neutral\nVenue: San Joaquin Delta College Gym\,
  earch/?api=1&query=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+St
  ockton%2C+CA+95207\nDrive from Pasadena: 6h 18m · 341 mi\nDrive from SLO:
   4h 47m · 247 mi\nWatch live (Host channel: YouTube · Delta Athletics): 
- https://www.youtube.com/@deltaathletics324\nNote: Tristan Hill Holiday Tou
- rnament (San Joaquin Delta)\, day 2\nSeason calendar: https://johnlinwiz.g
- ithub.io/cuesta-basketball/?team=mbb
+ https://www.youtube.com/@deltaathletics324\nFinal: L 50-95\nNote: Tristan 
+ Hill Holiday Tournament (San Joaquin Delta)\, day 2\nSeason calendar: http
+ s://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 CATEGORIES:Tournament,Neutral
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta MBB vs San Francisco tomorrow
+DESCRIPTION:Cuesta MBB vs San Francisco — L 50-95 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta MBB vs San Francisco in 3 hours
+DESCRIPTION:Cuesta MBB vs San Francisco — L 50-95 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

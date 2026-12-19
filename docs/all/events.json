@@ -2623,18 +2623,18 @@
    "end": "2026-12-18T19:00:00-08:00"
   },
   {
-   "id": "2026-12-19-san-joaquin-delta-tournament",
-   "allDay": true,
-   "title": "👨 San Joaquin Delta Tournament",
+   "id": "2026-12-19-san-joaquin-delta",
+   "allDay": false,
+   "title": "👨 @ San Joaquin Delta",
    "classNames": [
     "tourney",
     "tournament"
    ],
    "extendedProps": {
-    "matchup": "San Joaquin Delta Tournament",
+    "matchup": "@ San Joaquin Delta",
     "type": "Tournament",
-    "site": "Neutral",
-    "time": "TBA",
+    "site": "Away",
+    "time": "2:00 PM",
     "dateLabel": "Sat Dec 19",
     "venue": "San Joaquin Delta College Gym",
     "city": "Stockton, CA",
@@ -2645,7 +2645,7 @@
     "drivePasadena": "6h 18m · 341 mi",
     "driveSlo": "4h 47m · 247 mi",
     "liveStats": false,
-    "notes": "Tristan Hill Holiday Tournament, day 3: opponent and time TBA (bracket)",
+    "notes": "Tristan Hill Holiday Tournament (at San Joaquin Delta), day 3",
     "confirmed": true,
     "results": [],
     "venueKey": "delta",
@@ -2654,8 +2654,8 @@
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+San+Joaquin+Delta+Tournament&dates=20261219%2F20261220&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0ANote%3A+Tristan+Hill+Holiday+Tournament%2C+day+3%3A+opponent+and+time+TBA+%28bracket%29",
-    "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/65",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+San+Joaquin+Delta&dates=20261219T140000%2F20261219T160000&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Away%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0ANote%3A+Tristan+Hill+Holiday+Tournament+%28at+San+Joaquin+Delta%29%2C+day+3",
+    "issue": null,
     "team": "mbb",
     "teamShort": "MBB",
     "fromPrev": {
@@ -2672,8 +2672,8 @@
     },
     "box": null
    },
-   "start": "2026-12-19",
-   "end": "2026-12-20"
+   "start": "2026-12-19T14:00:00-08:00",
+   "end": "2026-12-19T16:00:00-08:00"
   },
   {
    "id": "wbb-2026-12-19-chabot",
@@ -2712,9 +2712,9 @@
     "team": "wbb",
     "teamShort": "WBB",
     "fromPrev": {
-     "title": "👨 San Joaquin Delta Tournament",
+     "title": "👨 @ San Joaquin Delta",
      "dateLabel": "Sat Dec 19",
-     "time": "TBA",
+     "time": "2:00 PM",
      "venue": "San Joaquin Delta College Gym",
      "city": "Stockton, CA",
      "same": false,

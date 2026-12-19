@@ -936,33 +936,33 @@ DESCRIPTION:Cuesta MBB vs San Francisco — L 50-95 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-19-san-joaquin-delta-tournament@johnlinwiz.cuesta-basketball
+UID:2026-12-19-san-joaquin-delta@johnlinwiz.cuesta-basketball
 DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-SUMMARY:Cuesta MBB San Joaquin Delta Tournament
+DTSTART;TZID=America/Los_Angeles:20261219T140000
+DTEND;TZID=America/Los_Angeles:20261219T160000
+SUMMARY:Cuesta MBB @ San Joaquin Delta
 LOCATION:San Joaquin Delta College Gym\, 5151 Pacific Ave\, Stockton\, CA 9
  5207
 GEO:37.9953;-121.3193
-DESCRIPTION:Tournament — Neutral\nVenue: San Joaquin Delta College Gym\, 
- 5151 Pacific Ave\, Stockton\, CA 95207\nMap: https://www.google.com/maps/s
- earch/?api=1&query=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+St
- ockton%2C+CA+95207\nDrive from Pasadena: 6h 18m · 341 mi\nDrive from SLO:
-  4h 47m · 247 mi\nWatch live (Host channel: YouTube · Delta Athletics): 
- https://www.youtube.com/@deltaathletics324\nNote: Tristan Hill Holiday Tou
- rnament\, day 3: opponent and time TBA (bracket)\nSeason calendar: https:/
- /johnlinwiz.github.io/cuesta-basketball/?team=mbb
+DESCRIPTION:Tournament — Away\nVenue: San Joaquin Delta College Gym\, 515
+ 1 Pacific Ave\, Stockton\, CA 95207\nMap: https://www.google.com/maps/sear
+ ch/?api=1&query=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stock
+ ton%2C+CA+95207\nDrive from Pasadena: 6h 18m · 341 mi\nDrive from SLO: 4h
+  47m · 247 mi\nWatch live (Host channel: YouTube · Delta Athletics): htt
+ ps://www.youtube.com/@deltaathletics324\nNote: Tristan Hill Holiday Tourna
+ ment (at San Joaquin Delta)\, day 3\nSeason calendar: https://johnlinwiz.g
+ ithub.io/cuesta-basketball/?team=mbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
-CATEGORIES:Tournament,Neutral
+CATEGORIES:Tournament,Away
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta MBB San Joaquin Delta Tournament tomorrow
+DESCRIPTION:Cuesta MBB @ San Joaquin Delta tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta MBB San Joaquin Delta Tournament in 3 hours
+DESCRIPTION:Cuesta MBB @ San Joaquin Delta in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

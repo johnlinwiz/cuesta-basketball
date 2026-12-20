@@ -113,5 +113,13 @@
     "status": "Final",
     "them": 95,
     "us": 50
+  },
+  "2026-12-19-san-joaquin-delta": {
+    "outcome": "W",
+    "raw": "W, 70-67",
+    "score": "70-67",
+    "status": "Final",
+    "them": 67,
+    "us": 70
   }
 }

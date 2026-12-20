@@ -116,5 +116,13 @@
     "status": "Final",
     "them": 21,
     "us": 46
+  },
+  "wbb-2026-12-19-chabot": {
+    "outcome": "W",
+    "raw": "W, 51-28",
+    "score": "51-28",
+    "status": "Final",
+    "them": 28,
+    "us": 51
   }
 }

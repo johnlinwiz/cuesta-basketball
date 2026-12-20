@@ -22,7 +22,7 @@
    "team": "Both teams"
   }
  ],
- "record": "Men 7-7 · Women 8-5",
+ "record": "Men 7-7 · Women 9-5",
  "repo": "johnlinwiz/cuesta-basketball",
  "venues": {
   "taft": {
@@ -2708,14 +2708,22 @@
     "liveStats": false,
     "notes": "",
     "confirmed": true,
-    "results": [],
+    "results": [
+     {
+      "label": "W 51-28",
+      "outcome": "W",
+      "opponent": null,
+      "boxscore": null,
+      "recap": null
+     }
+    ],
     "venueKey": "chabot",
     "video": null,
     "videoLabel": "Game stream",
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Chabot&dates=20261219T150000%2F20261219T170000&ctz=America%2FLos_Angeles&location=Chabot+College+Main+Gym%2C+25555+Hesperian+Blvd%2C+Hayward%2C+CA+94545&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Chabot+College+Main+Gym%2C+25555+Hesperian+Blvd%2C+Hayward%2C+CA+94545%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DChabot%2BCollege%2BMain%2BGym%252C%2B25555%2BHesperian%2BBlvd%252C%2BHayward%252C%2BCA%2B94545%0ADrive+from+Pasadena%3A+6h+42m+%C2%B7+361+mi%0ADrive+from+SLO%3A+4h+04m+%C2%B7+210+mi",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+WBB+%40+Chabot+%E2%80%94+W+51-28&dates=20261219T150000%2F20261219T170000&ctz=America%2FLos_Angeles&location=Chabot+College+Main+Gym%2C+25555+Hesperian+Blvd%2C+Hayward%2C+CA+94545&details=Non-conference+%E2%80%94+Away%0AVenue%3A+Chabot+College+Main+Gym%2C+25555+Hesperian+Blvd%2C+Hayward%2C+CA+94545%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DChabot%2BCollege%2BMain%2BGym%252C%2B25555%2BHesperian%2BBlvd%252C%2BHayward%252C%2BCA%2B94545%0ADrive+from+Pasadena%3A+6h+42m+%C2%B7+361+mi%0ADrive+from+SLO%3A+4h+04m+%C2%B7+210+mi%0AFinal%3A+W+51-28",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/42",
     "team": "wbb",
     "teamShort": "WBB",

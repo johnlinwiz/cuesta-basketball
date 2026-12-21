@@ -109,14 +109,16 @@
     "us": 68
   },
   "2026-12-18-san-francisco": {
+    "boxscore": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261218_muan.xml",
     "outcome": "L",
-    "raw": "L, 95-50",
-    "score": "50-95",
+    "raw": "L, 95-49",
+    "score": "49-95",
     "status": "Final",
     "them": 95,
-    "us": 50
+    "us": 49
   },
   "2026-12-19-san-joaquin-delta": {
+    "boxscore": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261219_gysz.xml",
     "outcome": "W",
     "raw": "W, 70-67",
     "score": "70-67",

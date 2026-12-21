@@ -1251,10 +1251,10 @@
     "confirmed": true,
     "results": [
      {
-      "label": "L 50-95",
+      "label": "L 49-95",
       "outcome": "L",
       "opponent": null,
-      "boxscore": null,
+      "boxscore": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261218_muan.xml",
       "recap": null
      }
     ],
@@ -1264,7 +1264,7 @@
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+vs+San+Francisco+%E2%80%94+L+50-95&dates=20261218T170000%2F20261218T190000&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0AFinal%3A+L+50-95%0ANote%3A+Tristan+Hill+Holiday+Tournament+%28San+Joaquin+Delta%29%2C+day+2",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+vs+San+Francisco+%E2%80%94+L+49-95&dates=20261218T170000%2F20261218T190000&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0AFinal%3A+L+49-95+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261218_muan.xml%0ANote%3A+Tristan+Hill+Holiday+Tournament+%28San+Joaquin+Delta%29%2C+day+2",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/64",
     "team": "mbb",
     "teamShort": "MBB",
@@ -1315,7 +1315,7 @@
       "label": "W 70-67",
       "outcome": "W",
       "opponent": null,
-      "boxscore": null,
+      "boxscore": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261219_gysz.xml",
       "recap": null
      }
     ],
@@ -1325,7 +1325,7 @@
     "videoUncertain": false,
     "audio": null,
     "stats": null,
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+San+Joaquin+Delta+%E2%80%94+W+70-67&dates=20261219T140000%2F20261219T160000&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Away%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0AFinal%3A+W+70-67%0ANote%3A+Tristan+Hill+Holiday+Tournament+%28at+San+Joaquin+Delta%29%2C+day+3",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+%40+San+Joaquin+Delta+%E2%80%94+W+70-67&dates=20261219T140000%2F20261219T160000&ctz=America%2FLos_Angeles&location=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207&details=Tournament+%E2%80%94+Away%0AVenue%3A+San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stockton%2C+CA+95207%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSan%2BJoaquin%2BDelta%2BCollege%2BGym%252C%2B5151%2BPacific%2BAve%252C%2BStockton%252C%2BCA%2B95207%0ADrive+from+Pasadena%3A+6h+18m+%C2%B7+341+mi%0ADrive+from+SLO%3A+4h+47m+%C2%B7+247+mi%0AWatch+live+%28Host+channel%3A+YouTube+%C2%B7+Delta+Athletics%29%3A+https%3A%2F%2Fwww.youtube.com%2F%40deltaathletics324%0AFinal%3A+W+70-67+%C2%B7+Box+score%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261219_gysz.xml%0ANote%3A+Tristan+Hill+Holiday+Tournament+%28at+San+Joaquin+Delta%29%2C+day+3",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/66",
     "team": "mbb",
     "teamShort": "MBB",

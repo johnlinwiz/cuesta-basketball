@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-10-17-reedley@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261017T140000
 DTEND;TZID=America/Los_Angeles:20261017T160000
 SUMMARY:Cuesta MBB @ Reedley (scrimmage)
@@ -54,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-23-west-valley@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261023T140000
 DTEND;TZID=America/Los_Angeles:20261023T160000
 SUMMARY:Cuesta MBB @ West Valley (scrimmage)
@@ -82,7 +82,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-29-gavilan@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261029T180000
 DTEND;TZID=America/Los_Angeles:20261029T200000
 SUMMARY:Cuesta MBB @ Gavilan — W 93-53
@@ -110,7 +110,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-31-sequoias@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261031T130000
 DTEND;TZID=America/Los_Angeles:20261031T150000
 SUMMARY:Cuesta MBB vs Sequoias — L 82-87
@@ -141,7 +141,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-03-monterey-peninsula@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261103T150000
 DTEND;TZID=America/Los_Angeles:20261103T170000
 SUMMARY:Cuesta MBB @ Monterey Peninsula — L 58-72
@@ -172,7 +172,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-07-diablo-valley@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261107T150000
 DTEND;TZID=America/Los_Angeles:20261107T170000
 SUMMARY:Cuesta MBB vs Diablo Valley — W 72-65
@@ -203,7 +203,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-09-redwoods@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261109T130000
 DTEND;TZID=America/Los_Angeles:20261109T150000
 SUMMARY:Cuesta MBB vs Redwoods — L 79-83
@@ -234,7 +234,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-13-feather-river@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261113T173000
 DTEND;TZID=America/Los_Angeles:20261113T193000
 SUMMARY:Cuesta MBB vs Feather River — L 73-78
@@ -265,7 +265,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-14-shasta@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261114T130000
 DTEND;TZID=America/Los_Angeles:20261114T150000
 SUMMARY:Cuesta MBB vs Shasta — W 77-73
@@ -296,7 +296,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-24-de-anza@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261124T180000
 DTEND;TZID=America/Los_Angeles:20261124T200000
 SUMMARY:Cuesta MBB vs De Anza — W 84-81
@@ -327,7 +327,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-02-coalinga@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261202T180000
 DTEND;TZID=America/Los_Angeles:20261202T200000
 SUMMARY:Cuesta MBB @ Coalinga — W 66-64
@@ -358,7 +358,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-12-rio-hondo@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261212T150000
 DTEND;TZID=America/Los_Angeles:20261212T170000
 SUMMARY:Cuesta MBB vs Rio Hondo — L 62-66
@@ -389,7 +389,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15-bakersfield@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261215T173000
 DTEND;TZID=America/Los_Angeles:20261215T193000
 SUMMARY:Cuesta MBB @ Bakersfield — L 69-84
@@ -421,7 +421,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17-contra-costa@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261217T150000
 DTEND;TZID=America/Los_Angeles:20261217T170000
 SUMMARY:Cuesta MBB vs Contra Costa — W 68-62
@@ -451,10 +451,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18-san-francisco@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261218T170000
 DTEND;TZID=America/Los_Angeles:20261218T190000
-SUMMARY:Cuesta MBB vs San Francisco — L 50-95
+SUMMARY:Cuesta MBB vs San Francisco — L 49-95
 LOCATION:San Joaquin Delta College Gym\, 5151 Pacific Ave\, Stockton\, CA 9
  5207
 GEO:37.9953;-121.3193
@@ -463,25 +463,26 @@ DESCRIPTION:Tournament — Neutral\nVenue: San Joaquin Delta College Gym\,
  earch/?api=1&query=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+St
  ockton%2C+CA+95207\nDrive from Pasadena: 6h 18m · 341 mi\nDrive from SLO:
   4h 47m · 247 mi\nWatch live (Host channel: YouTube · Delta Athletics): 
- https://www.youtube.com/@deltaathletics324\nFinal: L 50-95\nNote: Tristan 
- Hill Holiday Tournament (San Joaquin Delta)\, day 2\nSeason calendar: http
- s://johnlinwiz.github.io/cuesta-basketball/?team=mbb
+ https://www.youtube.com/@deltaathletics324\nFinal: L 49-95 · Box score: h
+ ttps://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261218_muan
+ .xml\nNote: Tristan Hill Holiday Tournament (San Joaquin Delta)\, day 2\nS
+ eason calendar: https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 CATEGORIES:Tournament,Neutral
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Cuesta MBB vs San Francisco — L 50-95 tomorrow
+DESCRIPTION:Cuesta MBB vs San Francisco — L 49-95 tomorrow
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT3H
-DESCRIPTION:Cuesta MBB vs San Francisco — L 50-95 in 3 hours
+DESCRIPTION:Cuesta MBB vs San Francisco — L 49-95 in 3 hours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-san-joaquin-delta@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261219T140000
 DTEND;TZID=America/Los_Angeles:20261219T160000
 SUMMARY:Cuesta MBB @ San Joaquin Delta — W 70-67
@@ -493,9 +494,10 @@ DESCRIPTION:Tournament — Away\nVenue: San Joaquin Delta College Gym\, 515
  ch/?api=1&query=San+Joaquin+Delta+College+Gym%2C+5151+Pacific+Ave%2C+Stock
  ton%2C+CA+95207\nDrive from Pasadena: 6h 18m · 341 mi\nDrive from SLO: 4h
   47m · 247 mi\nWatch live (Host channel: YouTube · Delta Athletics): htt
- ps://www.youtube.com/@deltaathletics324\nFinal: W 70-67\nNote: Tristan Hil
- l Holiday Tournament (at San Joaquin Delta)\, day 3\nSeason calendar: http
- s://johnlinwiz.github.io/cuesta-basketball/?team=mbb
+ ps://www.youtube.com/@deltaathletics324\nFinal: W 70-67 · Box score: http
+ s://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261219_gysz.xm
+ l\nNote: Tristan Hill Holiday Tournament (at San Joaquin Delta)\, day 3\nS
+ eason calendar: https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 URL:https://johnlinwiz.github.io/cuesta-basketball/?team=mbb
 CATEGORIES:Tournament,Away
 BEGIN:VALARM
@@ -511,7 +513,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-29-santa-ana@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261229T150000
 DTEND;TZID=America/Los_Angeles:20261229T170000
 SUMMARY:Cuesta MBB vs Santa Ana
@@ -542,7 +544,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-30-palo-verde@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20261230T130000
 DTEND;TZID=America/Los_Angeles:20261230T150000
 SUMMARY:Cuesta MBB vs Palo Verde
@@ -573,7 +575,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-06-ventura@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270106T190000
 DTEND;TZID=America/Los_Angeles:20270106T210000
 SUMMARY:Cuesta MBB @ Ventura
@@ -602,7 +604,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-09-santa-barbara@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270109T150000
 DTEND;TZID=America/Los_Angeles:20270109T170000
 SUMMARY:Cuesta MBB vs Santa Barbara
@@ -632,7 +634,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-moorpark@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270113T190000
 DTEND;TZID=America/Los_Angeles:20270113T210000
 SUMMARY:Cuesta MBB vs Moorpark
@@ -662,7 +664,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-16-oxnard@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270116T150000
 DTEND;TZID=America/Los_Angeles:20270116T170000
 SUMMARY:Cuesta MBB @ Oxnard
@@ -690,7 +692,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-23-la-pierce@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270123T150000
 DTEND;TZID=America/Los_Angeles:20270123T170000
 SUMMARY:Cuesta MBB @ LA Pierce
@@ -720,7 +722,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-27-allan-hancock@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270127T190000
 DTEND;TZID=America/Los_Angeles:20270127T210000
 SUMMARY:Cuesta MBB @ Allan Hancock
@@ -750,7 +752,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-29-ventura@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270129T190000
 DTEND;TZID=America/Los_Angeles:20270129T210000
 SUMMARY:Cuesta MBB vs Ventura
@@ -780,7 +782,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-03-santa-barbara@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270203T190000
 DTEND;TZID=America/Los_Angeles:20270203T210000
 SUMMARY:Cuesta MBB @ Santa Barbara
@@ -812,7 +814,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-05-moorpark@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270205T190000
 DTEND;TZID=America/Los_Angeles:20270205T210000
 SUMMARY:Cuesta MBB @ Moorpark
@@ -840,7 +842,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-10-oxnard@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270210T190000
 DTEND;TZID=America/Los_Angeles:20270210T210000
 SUMMARY:Cuesta MBB vs Oxnard
@@ -870,7 +872,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-17-la-pierce@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270217T190000
 DTEND;TZID=America/Los_Angeles:20270217T210000
 SUMMARY:Cuesta MBB vs LA Pierce
@@ -900,7 +902,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-19-allan-hancock@johnlinwiz.cuesta-basketball
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Los_Angeles:20270219T190000
 DTEND;TZID=America/Los_Angeles:20270219T210000
 SUMMARY:Cuesta MBB vs Allan Hancock

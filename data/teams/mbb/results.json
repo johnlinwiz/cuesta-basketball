@@ -99,8 +99,10 @@
     "us": 69
   },
   "2026-12-17-contra-costa": {
+    "boxscore": "https://www.cccaasports.org/sports/mbkb/2026-27/boxscores/20261217_psfl.xml",
+    "ot": "OT",
     "outcome": "W",
-    "raw": "W, 68-62",
+    "raw": "W, 68-62 (OT)",
     "score": "68-62",
     "status": "Final",
     "them": 62,

@@ -28,7 +28,8 @@ COLS = ["min", "fg", "fg3", "ft", "oreb", "dreb", "reb", "ast", "stl", "blk", "t
 SPLIT = {"fg": ("fgm", "fga"), "fg3": ("fg3m", "fg3a"), "ft": ("ftm", "fta")}
 TOTALS = ["min", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf", "pts"]
 ROSTER_MAX_AGE = dt.timedelta(hours=24)
-RETRY_DAYS = dt.timedelta(days=7)
+SCRIMMAGE_RETRY_DAYS = dt.timedelta(days=7)   # rarely scored: don't keep asking
+RETRY_DAYS = dt.timedelta(days=21)      # tournament hosts can take weeks to enter a box score (Dec 2026)
 
 
 def text(fragment):
@@ -220,15 +221,18 @@ def run(team, force=False):
     today = today_pt()
     finished = [e for e in events if e.end_date <= today]
     # Fetched until complete: missing, saved without minutes, or partial (points only - the stat crew often
-    # finishes the box later: rebounds, assists, minutes). Left alone a week after the game (--force re-reads).
-    recent = today - RETRY_DAYS
+    # finishes the box later: rebounds, assists, minutes). Left alone RETRY_DAYS after the game (--force re-reads).
+    def retrying(e):
+        if (e.result or {}).get("forfeit"):
+            return False                              # not played: there will never be a box score
+        return e.end_date >= today - (SCRIMMAGE_RETRY_DAYS if e.type == "scrimmage" else RETRY_DAYS)
     def provisional(e):
         f = box_dir / f"{e.id}.json"
         if not f.exists():
             return True
         g = normalize_game(json.loads(f.read_text()))
         return not g["minutes"] or g["partial"]
-    missing = [e for e in finished if force or (e.end_date >= recent and provisional(e))]
+    missing = [e for e in finished if force or (retrying(e) and provisional(e))]
     stamp = roster_stamp(team)
     roster_age = dt.datetime.now(TZ) - dt.datetime.fromisoformat(stamp.read_text().strip()) if stamp.exists() else None
     need_roster = force or not prev.get("roster") or roster_age is None or roster_age > ROSTER_MAX_AGE

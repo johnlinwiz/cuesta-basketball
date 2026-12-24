@@ -7,7 +7,7 @@
 # workflow's own commits.
 #
 # fetch_stats.py is polite: it only requests a game's box score until it has a complete one (up to
-# a week after the game), and the roster once a day, so most runs make no requests at all.
+# 3 weeks after the game), and the roster once a day, so most runs make no requests at all.
 #
 #   */30 * * * * $HOME/cuesta-basketball/scripts/pi_stats_job.sh >> $HOME/.cache/cuesta-stats.log 2>&1
 set -eu

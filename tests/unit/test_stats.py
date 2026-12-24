@@ -116,14 +116,17 @@ def test_run_does_not_cache_a_box_score_that_disagrees_with_the_final(stats_env)
     assert not (root / "data/box" / f"{e.id}.json").exists()      # retried on later runs
 
 
-def test_run_stops_retrying_after_a_week(stats_env, monkeypatch):
+def test_run_stops_retrying_after_the_retry_window(stats_env, monkeypatch):
     root, e, fetched, last = stats_env
     (root / "data/stats.json").write_text(json.dumps({"roster": [{"name": "X"}]}))
     fetch_stats.roster_stamp(None).parent.mkdir()
     fetch_stats.roster_stamp(None).write_text(dt.datetime.now(common.TZ).isoformat())
-    monkeypatch.setattr(fetch_stats, "today_pt", lambda: last + dt.timedelta(days=8))
+    monkeypatch.setattr(fetch_stats, "today_pt", lambda: last + fetch_stats.RETRY_DAYS + dt.timedelta(days=1))
     fetch_stats.run(None)
-    assert fetched == []                                          # every game's box is > a week old
+    assert fetched == []                                          # every game is past the window
+    monkeypatch.setattr(fetch_stats, "today_pt", lambda: last + fetch_stats.RETRY_DAYS)
+    fetch_stats.run(None)
+    assert fetched                                                # last day of the window: still trying
 
 
 # ---------- opt-in box-score comment (daily.py) ----------
@@ -171,7 +174,7 @@ def test_box_comment_is_opt_in_and_not_backfilled(followed_game, monkeypatch):
 
 
 def test_box_saved_without_minutes_is_rechecked_and_updated(stats_env, monkeypatch):
-    """Presto often finishes a box score later: one saved without minutes is re-read (for a week)."""
+    """Presto often finishes a box score later: one saved without minutes is re-read (within RETRY_DAYS)."""
     root, e, fetched, _ = stats_env
     pages = {"box": "box-sequoias.html"}                                  # first: no minutes (MIN 1 placeholders)
     real_fetch = fetch_stats.fetch
@@ -228,3 +231,15 @@ def test_fetch_falls_back_to_a_browser_on_a_bot_check(monkeypatch):
     monkeypatch.setattr(fetch_stats, "curl", lambda url: ("404", ""))
     with pytest.raises(RuntimeError, match="404"):
         fetch_stats.fetch("https://x.example/b")
+
+
+def test_no_requests_for_a_forfeit(stats_env):
+    """A forfeit never gets a box score, so it must not keep the job polling."""
+    root, e, fetched, _ = stats_env
+    (root / "data/results.json").write_text(json.dumps({e.id: {
+        "outcome": "W", "us": 2, "them": 0, "score": "2-0", "raw": "W, 2-0", "status": "Final", "forfeit": True}}))
+    (root / "data/stats.json").write_text(json.dumps({"roster": [{"name": "X"}]}))
+    fetch_stats.roster_stamp(None).parent.mkdir()
+    fetch_stats.roster_stamp(None).write_text(dt.datetime.now(common.TZ).isoformat())
+    fetch_stats.run(None)
+    assert fetched == []

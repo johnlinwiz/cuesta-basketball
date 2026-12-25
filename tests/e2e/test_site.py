@@ -456,9 +456,11 @@ def test_view_buttons_jump_to_the_view(make_page, mobile):
         page.evaluate("window.scrollTo(0, 0); window.__y = undefined")
         page.click(btn)
         # wait until scrolling has settled (same scrollY for ~600 ms; the page re-jumps at 350 ms)
-        page.wait_for_function("""() => { const y = scrollY, t = performance.now();
-            if (window.__y !== y) { window.__y = y; window.__t = t; return false; } return t - window.__t > 600; }""",
-            polling=50, timeout=10000)
+        # (not wait_for_function: it needs eval, which the page's security policy blocks)
+        page.evaluate("""() => new Promise(done => { let y = scrollY, t = performance.now(); const t0 = t;
+            const id = setInterval(() => { const now = performance.now();
+                if (scrollY !== y) { y = scrollY; t = now; }
+                if (now - t > 600 || now - t0 > 10000) { clearInterval(id); done(); } }, 50); })""")
         m = page.evaluate(f"""() => ({{ top: document.querySelector('{view}').getBoundingClientRect().top, y: scrollY,
             atBottom: document.documentElement.scrollHeight - innerHeight - scrollY < 2 }})""")
         assert m["y"] > 0 or m["atBottom"], f"{btn}: page did not scroll ({m})"   # (or it already fits on screen)

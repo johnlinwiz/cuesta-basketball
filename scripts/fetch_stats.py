@@ -28,6 +28,7 @@ COLS = ["min", "fg", "fg3", "ft", "oreb", "dreb", "reb", "ast", "stl", "blk", "t
 SPLIT = {"fg": ("fgm", "fga"), "fg3": ("fg3m", "fg3a"), "ft": ("ftm", "fta")}
 TOTALS = ["min", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf", "pts"]
 ROSTER_MAX_AGE = dt.timedelta(hours=24)
+MIN_ROSTER = 5
 SCRIMMAGE_RETRY_DAYS = dt.timedelta(days=7)   # rarely scored: don't keep asking
 RETRY_DAYS = dt.timedelta(days=21)      # tournament hosts can take weeks to enter a box score (Dec 2026)
 
@@ -144,11 +145,13 @@ def parse_roster(page):
     return uniq
 
 
-def box_is_complete(lines, e):
+def box_is_complete(lines, e, over=True):
     """Only cache a box score once it is final: players' points must add up to Cuesta's score.
 
     Presto sometimes publishes a box score before the stats are entered (all zeros, or template
-    placeholders); caching that would freeze wrong numbers forever, since box scores aren't refetched.
+    placeholders); caching that would freeze wrong numbers, since complete box scores aren't refetched.
+    With no final score recorded yet, a box is only trusted once the game day is over (`over`): during the
+    game Presto serves a live box that looks complete.
     """
     if not lines:
         return False, "no Cuesta player table"
@@ -156,6 +159,8 @@ def box_is_complete(lines, e):
     us = (e.result or {}).get("us") if e.result and "outcome" in e.result else None
     if us is not None and not (e.result or {}).get("forfeit"):
         return (pts == us, f"player points {pts} vs final score {us}")
+    if not over:
+        return False, f"player points {pts}, no final score yet"
     return (pts > 0, f"player points {pts}")
 
 
@@ -231,7 +236,7 @@ def run(team, force=False):
         if not f.exists():
             return True
         g = normalize_game(json.loads(f.read_text()))
-        return not g["minutes"] or g["partial"]
+        return not g["minutes"] or g["partial"] or not box_is_complete(g["lines"], e)[0]   # or the final disagrees
     missing = [e for e in finished if force or (retrying(e) and provisional(e))]
     stamp = roster_stamp(team)
     roster_age = dt.datetime.now(TZ) - dt.datetime.fromisoformat(stamp.read_text().strip()) if stamp.exists() else None
@@ -245,8 +250,12 @@ def run(team, force=False):
             url = box_of.get((e.date, norm(e.opponent, aliases)))
             if not url:
                 continue                              # scrimmage / not posted yet: try again next run
-            lines = parse_box(fetch(url))
-            ok, why = box_is_complete(lines, e)
+            try:
+                lines = parse_box(fetch(url))
+            except Exception as err:                  # one bad page never blocks the other games or the roster
+                print(f"::warning::{team}: box score {e.id} skipped: {err}")
+                continue
+            ok, why = box_is_complete(lines, e, over=e.end_date < today)
             if not ok:
                 print(f"{team}: box score {e.id} not final yet ({why}); will retry")
                 continue
@@ -261,6 +270,8 @@ def run(team, force=False):
             roster_url = re.sub(r"/schedule.*$", "/roster", sched["source_url"])
             try:
                 roster = parse_roster(fetch(roster_url))
+                if len(roster) < MIN_ROSTER:          # changed markup or an error page: keep the saved roster
+                    raise RuntimeError(f"only {len(roster)} players found")
                 prev["roster"] = roster
                 stamp.parent.mkdir(exist_ok=True)
                 stamp.write_text(dt.datetime.now(TZ).isoformat(timespec="seconds") + "\n")

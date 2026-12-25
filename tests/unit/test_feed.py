@@ -123,10 +123,12 @@ def test_feed_matches_team_site_scores():
 
 
 @pytest.mark.parametrize("status, desc, expected", [
-    ("", "Men's Basketball: Cuesta at Ventura\\, Postponed", "CANCELLED"),   # only said in the description
+    ("", "Men's Basketball: Cuesta at Ventura\\, Postponed", "POSTPONED"),   # only said in the description
     ("", "Men's Basketball: Cuesta at Ventura\\, Cancelled", "CANCELLED"),
     ("CANCELLED", "Men's Basketball: Cuesta at Ventura", "CANCELLED"),
     ("CONFIRMED", "Men's Basketball: Cuesta at Ventura", "CONFIRMED"),
+    ("CONFIRMED", "Men's Basketball: Cuesta at Ventura\\, Postponed", "POSTPONED"),    # how the league really sends it
+    ("TENTATIVE", "Men's Basketball: Cuesta at Ventura\\, Cancelled", "CANCELLED"),
 ])
 def test_feed_cancelled_or_postponed(status, desc, expected):
     (row,) = parse_feed(cal(vevent("20261229T230000Z", "(Men's Basketball) Cuesta at Ventura", desc, status=status)))

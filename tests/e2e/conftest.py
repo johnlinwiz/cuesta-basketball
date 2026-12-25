@@ -187,7 +187,7 @@ def make_page(browser, site_url, events_json, stats_json):
         if frozen:
             page.clock.set_fixed_time(now or FROZEN_NOW)
         page.goto(site_url + hash)
-        page.wait_for_function("document.querySelector('#next') && !/Loading/.test(document.querySelector('#next').textContent)")
+        page.locator("#next:not(:has-text('Loading'))").wait_for()
         return page, net
 
     yield make

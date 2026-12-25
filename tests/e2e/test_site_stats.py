@@ -176,7 +176,7 @@ def test_follow_a_player(make_page):
     seq = page.locator("#tbl-b tr", has=page.locator("button.link", has_text="Sequoias"))
     expect(seq.locator(".box-lines .me")).to_have_text("⭐ Cy Guard: 5 pts · 9 reb · 0 ast")   # no minutes recorded
     page.reload()                                                        # remembered on this device
-    page.wait_for_function("!/Loading/.test(document.querySelector('#next').textContent)")
+    page.locator("#next:not(:has-text('Loading'))").wait_for()
     expect(page.locator("#tbl-b .box-lines .me").first).to_contain_text("Cy Guard")
     page.click("#tbl-b button.link:has-text('Gavilan')")                 # unfollow from the game pop-up
     expect(page.locator("#dlg table.box tr.fol")).to_contain_text("Cy Guard")
@@ -271,7 +271,7 @@ def test_own_follows_add_to_featured(make_page, stats_json):
     page.click(".spot:has-text('Ann Star') button.star")
     expect(page.locator(".spot")).to_have_count(1)
     page.reload()
-    page.wait_for_function("!/Loading/.test(document.querySelector('#next').textContent)")
+    page.locator("#next:not(:has-text('Loading'))").wait_for()
     expect(page.locator(".spot")).to_contain_text("Cy Guard")
     expect(page.locator(".spot")).to_have_count(1)
 
@@ -295,7 +295,7 @@ def test_stat_views(make_page):
     expect(page.locator("#st-views button.on")).to_have_text("✎ Custom")
     expect(page.locator("#st-role")).to_have_value("bench")                # ...starting from what was shown
     page.reload()
-    page.wait_for_function("!/Loading/.test(document.querySelector('#next').textContent)")
+    page.locator("#next:not(:has-text('Loading'))").wait_for()
     expect(page.locator("table.season th.on")).to_have_text("Ast")         # the link reopens it
 
 
@@ -341,7 +341,7 @@ def test_team_switch_opens_stats_on_the_default_view(make_page, events_json, sta
     net.events_json = two_team(events_json, "wbb")
     page.locator("#teams button").nth(1).click()
     page.wait_for_url(re.compile(r"\?team=wbb#stats$"))
-    page.wait_for_function("!/Loading/.test(document.querySelector('#next').textContent)")
+    page.locator("#next:not(:has-text('Loading'))").wait_for()
     expect(page.locator("#st-views button.on")).to_have_text("⭐ Best for Cy")
 
 

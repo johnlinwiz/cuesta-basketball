@@ -70,14 +70,15 @@ def parse_feed(text, team="Cuesta", sport="Men's Basketball"):
             d, t = local.date(), local.strftime("%H:%M")
         status = field("STATUS").upper()
         desc = field("DESCRIPTION").replace("\\,", ",").replace("\\n", " ")
-        if re.search(r"\b(postponed|cancel+ed)\b", desc, re.I):
-            status = status or "CANCELLED"
+        off = re.search(r"\b(postponed|cancel+ed)\b", desc, re.I)
+        if off and status not in ("CANCELLED", "POSTPONED"):   # the league often leaves STATUS at CONFIRMED/TENTATIVE
+            status = "POSTPONED" if off.group(1).lower() == "postponed" else "CANCELLED"
         row = {"date": d, "time": t, "opponent": opp, "site": site, "status": status, "title": title}
         if score:
             a, b = int(score.group(1)), int(score.group(2))
             us, them = (a, b) if title.startswith(team) else (b, a)
             ot = re.search(r"\bFinal\s*-\s*(\d?OT)\b", desc, re.I)   # "…\, Final - OT\, 61-70"
-            row.update(us=us, them=them, final="Final" in desc, forfeit="Forfeit" in desc,
+            row.update(us=us, them=them, final=bool(re.search(r"(?:^|, )Final(?=,|$|\s*-|Forfeit)", desc)), forfeit="Forfeit" in desc,
                        ot=ot.group(1).upper() if ot else None)
             if field("URL"):
                 row["boxscore"] = field("URL")
@@ -98,11 +99,12 @@ def diff(sched, events, feed, today):
         d = e.date
         while d <= e.end_date:
             covered.add(key(d, e.opponent)); d += dt.timedelta(days=1)
-    theirs = {}
+    theirs, listed = {}, set()   # listed: every feed day incl. past ones (day 1 of a tournament in progress)
     for f in feed:
+        k = key(f["date"], f["opponent"])
+        listed.add(k)
         if f["date"] < today:
             continue
-        k = key(f["date"], f["opponent"])
         if f"{k[0]} {f['opponent']}" in ignore:
             continue
         theirs[k] = f
@@ -120,7 +122,8 @@ def diff(sched, events, feed, today):
         elif f["time"] and not e.all_day and f["time"] != e.start.strftime("%H:%M"):
             rows.append(f"🕑 **Time changed:** {e.title()} → feed says {when}")
     for k, e in sorted(ours.items()):
-        if k not in theirs:
+        span = [key(e.date + dt.timedelta(days=i), e.opponent) for i in range((e.end_date - e.date).days + 1)]
+        if k not in theirs and not (len(span) > 1 and any(s in listed for s in span)):
             rows.append(f"➖ **Missing from feed** (cancelled or moved?): {e.title()}")
     return rows
 

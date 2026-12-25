@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: https://tile.openstreetmap.org https://unpkg.com; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://router.project-osrm.org https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Cuesta MBB Schedule</title>
 <script>try{var t=localStorage.getItem("cuesta-mbb-textsize"),o={s:90,m:100,l:115,xl:130};t=o[t]||parseFloat(t);if(t>=80&&t<=160&&t!==100)document.documentElement.style.fontSize=t+"%"}catch(e){}</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -333,6 +334,8 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// URLs from the data files: http(s) only, escaped for an attribute ("#" for anything else).
+const url = u => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
 const TZ = "America/Los_Angeles", BUFFER_MIN = 30, STORE = "cuesta-mbb-origin";
 const fmtDur = m => m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m` : `${m}m`;
 const fmtClock = d => d.toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
@@ -821,7 +824,7 @@ function openCompare(want = []) {
   const draw = () => {
     const ps = picks.map(k => pool.find(r => r.k === k)).filter(Boolean);
     $("d-title").textContent = "Compare players";
-    $("d-sub").textContent = `${ST.mode === "avg" ? "Per game" : "Totals"}${stFiltered() ? " · Stats filters applied" : ""} · best in bold`;
+    $("d-sub").textContent = `${ST.mode === "avg" ? "Per game" : "Totals"}${stFiltered() ? " · Stats filters applied" : " · full season"} · best in bold`;
     const sel = i => `<select data-i="${i}" aria-label="Player ${i + 1}"><option value="">${i < 2 ? "Pick a player" : "— add a player —"}</option>${
       pool.map(r => `<option value="${esc(r.k)}"${picks[i] === r.k ? " selected" : ""}>${esc(r.lbl)}</option>`).join("")}</select>`;
     const rows = CMP_ROWS.map(c => {
@@ -855,12 +858,15 @@ function statsCsv() {
     ["eFG%", r => r.gp && r.fga ? pc(r.fgm + 0.5 * r.fg3m, r.fga) : ""], ["TS%", r => r.gp && (r.fga + r.fta) ? pc(r.pts, 2 * (r.fga + 0.44 * r.fta)) : ""],
     ["PTS/40", r => r.min ? num(r.m.pts / r.min * 40, 1) : ""], ["A/TO", r => r.gp && r.to ? num(r.ast / r.to, 2) : ""]];
   const lines = [cols.map(c => c[0]).join(",")];
-  for (const t of viewTeams()) for (const r of sortRows(aggregate(t).rows)) lines.push(cols.map(c => csvCell(c[1](r, t) ?? "")).join(","));
+  for (const t of viewTeams()) withST(stFor(t), () => {      // same games and order as this team's table on screen
+    for (const r of sortRows(aggregate(t).rows)) lines.push(cols.map(c => csvCell(c[1](r, t) ?? "")).join(","));
+  });
   return lines.join("\n") + "\n";
 }
 function downloadCsv() {
-  const key = DATA.teamKey || "team", tag = [ST.mode === "tot" ? "totals" : "per-game", ...["games", "site", "role"].filter(k => ST[k] !== "all").map(k => ST[k]),
-               ...(+ST.span ? [`last${ST.span}`] : [])].join("-");
+  const tagOf = () => [ST.mode === "tot" ? "totals" : "per-game", ...["games", "site", "role"].filter(k => ST[k] !== "all").map(k => ST[k]),
+                       ...(+ST.span ? [`last${ST.span}`] : [])].join("-");
+  const key = DATA.teamKey || "team", tags = [...new Set(viewTeams().map(t => withST(stFor(t), tagOf)))], tag = tags.length === 1 ? tags[0] : "best-views";
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([statsCsv()], { type: "text/csv" })),
                                                          download: `cuesta-${key}-stats-${tag}.csv` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -961,7 +967,7 @@ function resultChips(p, { links = true } = {}) {
   if (!rs.length) return "";
   return rs.map(r => {
     const who = r.opponent ? `vs ${esc(r.opponent)} ` : "";
-    const l = links ? [r.boxscore && `<a href="${r.boxscore}" target="_blank">box</a>`, r.recap && `<a href="${r.recap}" target="_blank">recap</a>`]
+    const l = links ? [r.boxscore && `<a href="${url(r.boxscore)}" target="_blank">box</a>`, r.recap && `<a href="${url(r.recap)}" target="_blank">recap</a>`]
                        .filter(Boolean).join("") : "";
     return `<span class="res ${r.outcome}">${who}${esc(r.label)}</span>${l ? `<span class="res-links">${l}</span>` : ""}`;
   }).join("");
@@ -996,9 +1002,9 @@ function whenLabel(e, now = new Date()) {
   return days === 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`;
 }
 function watchLinks(p) {
-  return [p.video && `<a href="${p.video}" target="_blank" rel="noopener">📺 ${esc(p.videoLabel || "Watch live")}</a>`,
-          p.audio && `<a href="${p.audio}" target="_blank" rel="noopener">🎙️ Listen</a>`,
-          p.stats ? `<a href="${p.stats}" target="_blank" rel="noopener">📊 Live stats</a>` : p.liveStats ? "📊 Live stats on game day" : ""]
+  return [p.video && `<a href="${url(p.video)}" target="_blank" rel="noopener">📺 ${esc(p.videoLabel || "Watch live")}</a>`,
+          p.audio && `<a href="${url(p.audio)}" target="_blank" rel="noopener">🎙️ Listen</a>`,
+          p.stats ? `<a href="${url(p.stats)}" target="_blank" rel="noopener">📊 Live stats</a>` : p.liveStats ? "📊 Live stats on game day" : ""]
     .filter(Boolean).join(" · ");
 }
 function nextLine(e, state) {
@@ -1006,7 +1012,7 @@ function nextLine(e, state) {
   const badge = state === "now" ? `<span class="nx-live">🔴 Now</span>` : state === "final" ? `<span class="nx-tag">Final</span>`
               : `<span class="nx-tag">${whenLabel(e)}</span>`;
   return `<div class="nx" data-id="${esc(e.id)}">${badge} <b>${esc(e.title)}</b> ${rc}
-    <div class="nx-meta">${esc(p.dateLabel)} · ${esc(p.time)} · <a href="${p.map}" target="_blank" rel="noopener">${esc(p.venue)}</a>, ${esc(p.city)}${p.notes ? ` · ${esc(p.notes)}` : ""}</div>
+    <div class="nx-meta">${esc(p.dateLabel)} · ${esc(p.time)} · <a href="${url(p.map)}" target="_blank" rel="noopener">${esc(p.venue)}</a>, ${esc(p.city)}${p.notes ? ` · ${esc(p.notes)}` : ""}</div>
     ${w ? `<div class="nx-watch">${w}</div>` : ""}${dh && state !== "final" ? `<div class="nx-drive">${dh}</div>` : ""}${boxLinesHtml(e)}
     <div class="nx-btns"><button type="button" data-nx="open">Details</button><button type="button" data-nx="jump">Show in table</button></div></div>`;
 }
@@ -1043,7 +1049,7 @@ function renderTrips() {
     const drive = d === null ? "no route" : d ? `<a href="${dirUrl(origin, p.address)}" target="_blank">${fmtDur(d.min)}</a> <span class="sub">${d.mi} mi</span>` : "—";
     return `<tr><td class="num c-head">${esc(p.dateLabel)} <span class="sub">${esc(p.time)}</span></td>
       <td class="c-game">${esc(e.title)} <span class="sub">${esc(p.site)}</span></td>
-      <td data-label="Venue"><a href="${p.map}" target="_blank">${esc(p.venue)}</a> <span class="sub">${esc(p.city)}</span></td>
+      <td data-label="Venue"><a href="${url(p.map)}" target="_blank">${esc(p.venue)}</a> <span class="sub">${esc(p.city)}</span></td>
       <td class="num" data-label="Drive">${drive}${legHtml(p, { short: true })}</td><td class="num" data-label="Leave by">${leaveBy(e, d) || "—"}</td></tr>`;
   });
   $("trips-h").textContent = `Upcoming games — drive from ${origin.label}`;
@@ -1078,7 +1084,7 @@ function renderSeasonTable() {
     const row = past(e) ? "past" : (e.classNames.includes("home") ? "row-home"
                                  : e.classNames.includes("tourney") ? "row-tourney" : "");
     const chips = resultChips(p, { links: false });
-    const game = `${iconFor(e)} <button class="link" data-id="${e.id}">${esc(e.title)}</button>` + (chips ? `<br>${chips}` : "")
+    const game = `${iconFor(e)} <button class="link" data-id="${esc(e.id)}">${esc(e.title)}</button>` + (chips ? `<br>${chips}` : "")
                + (p.notes ? `<br><span class="sub">${esc(p.notes)}</span>` : "") + boxLinesHtml(e);
     let driveCell;
     if (originSet) {
@@ -1090,15 +1096,15 @@ function renderSeasonTable() {
       driveCell = presets.map(o => `<div><span class="sub">${esc(o.label)}:</span> ${fixedDriveCell(e, o)}</div>`).join("");
     }
     const r0 = (p.results || []).find(r => r.boxscore || r.recap);
-    const watch = past(e) ? [r0?.boxscore && `<a href="${r0.boxscore}" target="_blank">box</a>`, r0?.recap && `<a href="${r0.recap}" target="_blank">recap</a>`].filter(Boolean).join(" ") :
+    const watch = past(e) ? [r0?.boxscore && `<a href="${url(r0.boxscore)}" target="_blank">box</a>`, r0?.recap && `<a href="${url(r0.recap)}" target="_blank">recap</a>`].filter(Boolean).join(" ") :
                   [p.video && (p.videoUncertain
-                     ? `<a href="${p.video}" target="_blank" title="${esc(p.videoLabel)}">📺?</a>`
-                     : `<a href="${p.video}" target="_blank">📺</a>`),
-                   p.stats ? `<a href="${p.stats}" target="_blank">📊</a>` : p.liveStats ? "📊" : ""]
+                     ? `<a href="${url(p.video)}" target="_blank" title="${esc(p.videoLabel)}">📺?</a>`
+                     : `<a href="${url(p.video)}" target="_blank">📺</a>`),
+                   p.stats ? `<a href="${url(p.stats)}" target="_blank">📊</a>` : p.liveStats ? "📊" : ""]
                   .filter(Boolean).join(" ");
     return `<tr class="${row}" data-id="${esc(e.id)}"><td class="num c-head">${esc(p.dateLabel)}<span class="m-only"> · ${esc(p.time)} · ${esc(p.site)}</span></td>
       <td class="num d-only">${esc(p.time)}</td><td class="c-game">${game}</td><td class="d-only">${esc(p.site)}</td>
-      <td data-label="Venue"><a href="${p.map}" target="_blank">${esc(p.venue)}</a><br class="d-only"><span class="sub"> ${esc(p.city)}</span></td>
+      <td data-label="Venue"><a href="${url(p.map)}" target="_blank">${esc(p.venue)}</a><br class="d-only"><span class="sub"> ${esc(p.city)}</span></td>
       <td class="num" data-label="Drive">${driveCell}${legHtml(p, { short: true })}</td><td class="num" data-label="Watch">${watch || "—"}</td></tr>`;
   });
   $("tbl-b").innerHTML = rows.join("");
@@ -1117,23 +1123,23 @@ function openEvent(fcEvent) {
   const rc = resultChips(p);
   const box = boxTableHtml(fcEvent.id);
   $("d-body").innerHTML = (rc ? `<p>🏁 ${rc}</p>` : "") + box + `
-    <p>📍 <a href="${p.map}" target="_blank">${esc(p.venue)}</a><br><small>${esc(p.address)}</small></p>
+    <p>📍 <a href="${url(p.map)}" target="_blank">${esc(p.venue)}</a><br><small>${esc(p.address)}</small></p>
     <p>${mine ? mine + "<br>" : ""}
-       <span class="muted">${mine ? "Also: " : "🚗 "}Pasadena <a href="${p.dirPasadena}" target="_blank">${esc(p.drivePasadena)}</a> ·
-       SLO <a href="${p.dirSlo}" target="_blank">${esc(p.driveSlo)}</a></span><br>
+       <span class="muted">${mine ? "Also: " : "🚗 "}Pasadena <a href="${url(p.dirPasadena)}" target="_blank">${esc(p.drivePasadena)}</a> ·
+       SLO <a href="${url(p.dirSlo)}" target="_blank">${esc(p.driveSlo)}</a></span><br>
        <small class="muted">${origin ? "" : "Set “Drive from” above for times from your location. "}Estimates without traffic; links open live Google directions.</small></p>
     ${legHtml(p)}
     ${(p.video || p.audio || p.stats || p.liveStats) ? `<p>${
-        [p.video && `📺 <a href="${p.video}" target="_blank">${esc(p.videoLabel)}</a>`,
-         p.audio && `🎙️ <a href="${p.audio}" target="_blank">Listen</a>`,
-         p.stats ? `📊 <a href="${p.stats}" target="_blank">Live stats</a>` : p.liveStats ? "📊 Live stats available" : ""
+        [p.video && `📺 <a href="${url(p.video)}" target="_blank">${esc(p.videoLabel)}</a>`,
+         p.audio && `🎙️ <a href="${url(p.audio)}" target="_blank">Listen</a>`,
+         p.stats ? `📊 <a href="${url(p.stats)}" target="_blank">Live stats</a>` : p.liveStats ? "📊 Live stats available" : ""
         ].filter(Boolean).join(" · ")}</p>` : ""}
     ${p.notes ? `<p>📝 ${esc(p.notes)}</p>` : ""}
     ${p.confirmed ? "" : `<p class="warn">⚠️ Home/away inferred (no @/Vs on poster) — confirm before traveling.</p>`}`;
   $("d-foot").innerHTML = `
-    <a href="${p.gcal}" target="_blank">➕ Google Calendar</a>
-    ${p.video ? `<a href="${p.video}" target="_blank">📺 Watch</a>` : ""}
-    ${p.issue ? `<a href="${p.issue}" target="_blank">🔔 Reminder issue</a>` : ""}
+    <a href="${url(p.gcal)}" target="_blank">➕ Google Calendar</a>
+    ${p.video ? `<a href="${url(p.video)}" target="_blank">📺 Watch</a>` : ""}
+    ${p.issue ? `<a href="${url(p.issue)}" target="_blank">🔔 Reminder issue</a>` : ""}
     <button id="d-from-here" type="button" title="Use this gym as your starting point">🚗 Drive from here</button>
     <button onclick="dlg.close()">Close</button>`;
   $("d-from-here").onclick = () => { $("dlg").close(); setOrigin(venueOrigin(p.venueKey)); };
@@ -1158,7 +1164,7 @@ function venuePopup(key) {
   const games = venueGames(key).map(e => {
     const p = e.extendedProps;
     const rc = resultChips(p, { links: false });
-    return `<li class="${new Date(e.end) < now ? "past" : ""}"><span class="gl" data-id="${e.id}">${esc(p.dateLabel)} · ${esc(p.time)} · ${esc(e.title)}</span>${rc ? " " + rc : ""}</li>`;
+    return `<li class="${new Date(e.end) < now ? "past" : ""}"><span class="gl" data-id="${esc(e.id)}">${esc(p.dateLabel)} · ${esc(p.time)} · ${esc(e.title)}</span>${rc ? " " + rc : ""}</li>`;
   }).join("");
   let drive;
   if (origin) {
@@ -1173,7 +1179,7 @@ function venuePopup(key) {
   }
   const routeBtns = origin
     ? `<button data-route="me">Show route from ${esc(origin.label)}</button>`
-    : Object.entries(DATA.origins).map(([k, o]) => `<button data-route="${k}">Route from ${esc(o.label)}</button>`).join("");
+    : Object.entries(DATA.origins).map(([k, o]) => `<button data-route="${esc(k)}">Route from ${esc(o.label)}</button>`).join("");
   return `<b>${esc(v.name)}</b><br><span style="opacity:.75">${esc(v.address)}</span>
     <ul>${games}</ul>${drive}<br>
     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ", " + v.address)}" target="_blank">Open in Google Maps</a><br>
@@ -1253,7 +1259,7 @@ function renderMap() {
               .filter(Boolean).join(" · ");
     }
     const nextG = up[0]?.extendedProps;
-    return { key, first: (up[0] || g[0]).start, html: `<div class="v" data-key="${key}">
+    return { key, first: (up[0] || g[0]).start, html: `<div class="v" data-key="${esc(key)}">
       <span class="dot" style="background:${COLOR[venueKind(key)]}"></span><b>${esc(v.name)}</b>
       <div class="sub">${g.length} game${g.length > 1 ? "s" : ""}${nextG ? ` · next ${esc(nextG.dateLabel)}` : " · done"}</div>
       <div class="sub">🚗 ${esc(drive)}</div></div>` };
@@ -1370,7 +1376,7 @@ function openCombo(q) {
   let html = "", group = null;
   for (const c of FROM_CHOICES.filter(hit)) {
     if (c.group !== group) { group = c.group; if (group) html += `<li class="grp" role="presentation">${esc(group)}</li>`; }
-    html += `<li role="option" data-v="${c.v}" aria-selected="false">${esc(c.label)}${c.city ? ` <span class="sub">· ${esc(c.city)}</span>` : ""}</li>`;
+    html += `<li role="option" data-v="${esc(c.v)}" aria-selected="false">${esc(c.label)}${c.city ? ` <span class="sub">· ${esc(c.city)}</span>` : ""}</li>`;
   }
   if (shown) html += `<li role="option" class="lookup" data-v="lookup" aria-selected="false">🔎 Look up “${esc($("i-addr").value.trim())}”</li>`;
   $("from-list").innerHTML = html;
@@ -1399,7 +1405,7 @@ function legHtml(p, { short = false } = {}) {
   if (!f) return "";
   const when = f.sameDay ? "earlier today" : f.dateLabel.split(" ")[0];
   if (f.same) return `<div class="leg">🔁 Same gym as <b>${esc(f.title)}</b> (${esc(when)})</div>`;
-  const leg = `<a href="${f.dir}" target="_blank">${fmtDur(f.minutes)}</a> · ${f.miles} mi`;
+  const leg = `<a href="${url(f.dir)}" target="_blank">${fmtDur(f.minutes)}</a> · ${f.miles} mi`;
   return short
     ? `<div class="leg">🔁 ${leg} from <b>${esc(f.title)}</b> (${esc(when)})</div>`
     : `<p>🔁 <b>Back-to-back:</b> ${leg} from the previous game, <b>${esc(f.title)}</b> at ${esc(f.venue)}, ${esc(f.city)} (${esc(f.dateLabel)} · ${esc(f.time)}).</p>`;
@@ -1413,7 +1419,9 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty("--hdr-h"
 // Team: ?team=<key> (shareable) > last choice on this device > men's. Falls back to the legacy
 // single-team docs/events.json so old deployments and the test fixtures keep working.
 // A bare link always opens Men's; other teams are reached with the switch or a ?team= link.
-const wantedTeam = new URLSearchParams(location.search).get("team") || "mbb";
+// Only a plain team key may become part of the path: "//host" or "../" would load someone else's data.
+const askedTeam = new URLSearchParams(location.search).get("team") || "";
+const wantedTeam = /^[a-z0-9-]{1,20}$/.test(askedTeam) ? askedTeam : "mbb";
 async function loadTeamData() {
   for (const dir of [`${wantedTeam}/`, "mbb/", ""]) {
     const r = await fetch(`${dir}events.json`);
@@ -1421,43 +1429,8 @@ async function loadTeamData() {
   }
   throw new Error("no schedule data found");
 }
-loadTeamData().then(data => {
-  DATA = data;
-  const events = data.events, gh = `https://github.com/${data.repo}`;
-  document.title = `${data.team} ${data.season}`;
-  $("h1").title = `${data.team} ${data.season}`;
-  $("h1").querySelector(".hname").textContent = data.team.replace("College ", "");
-  $("h1").querySelector(".hseason").textContent = data.season.replace("-", "–");
-  if (data.teamKey && data.teamKey !== "all") {
-    $("l-pdf").href = `cuesta-${data.teamKey}-schedule.pdf`;
-    $("l-pdf-bw").href = `cuesta-${data.teamKey}-schedule-bw.pdf`;
-  } else { $("l-pdf").hidden = true; $("l-pdf-bw").hidden = true; }
-  $("l-ics").href = data.ics;
-  $("l-readme").href = `${gh}#readme`;
-  $("l-ig").outerHTML = (data.teams || []).filter(t => t.instagram && (data.teamKey === "all" || t.key === data.teamKey))
-    .map(t => `<a href="https://www.instagram.com/${esc(t.instagram)}/" target="_blank" rel="noopener">📷 Instagram @${esc(t.instagram)}</a>`).join("");
-  $("l-issues").href = data.teamKey && data.teamKey !== "all" ? `${gh}/issues?q=is%3Aissue+label%3A${data.teamKey}` : `${gh}/issues`;
-  if (data.teamKey) {
-    if (new URLSearchParams(location.search).get("team") !== data.teamKey)   // keep the URL shareable
-      history.replaceState(null, "", `?team=${data.teamKey}${location.hash}`);
-  }
-  if ((data.teams || []).length > 1) {
-    const LBL = { MBB: ["👨", "Men"], WBB: ["👩", "Women"], ALL: ["👥", "Both"] };
-    const label = t => LBL[t.short] ? `<span class="ti">${LBL[t.short][0]} </span><span class="tl">${LBL[t.short][1]}</span>` : esc(t.short);
-    $("teams").innerHTML = data.teams.map(t =>
-      `<button type="button" role="tab" data-team="${t.key}" class="${t.key === data.teamKey ? "on" : ""}" title="${esc(t.team)}">${label(t)}</button>`).join("");
-    $("teams").hidden = false;
-    $("teams").querySelectorAll("button").forEach(b => b.onclick = () => {
-      if (b.dataset.team === data.teamKey) return;
-      // same view (table/calendar/map/stats), other team; Stats opens on that team's default view
-      location.href = `?team=${b.dataset.team}${location.hash.startsWith("#stats") ? "#stats" : location.hash}`;
-    });
-  }
-
-  fillFromPicker();
-
-
-
+// The calendar is built last and guarded: if its library is blocked, the rest of the site still works.
+function initCalendar(events) {
   // Season range = first of the first game's month .. first of the month after the last game
   const first = events[0].start.slice(0, 7), lastD = new Date(events.at(-1).end);
   const range = { start: `${first}-01`,
@@ -1487,6 +1460,41 @@ loadTeamData().then(data => {
   });
   CAL.render();
   darkMq.addEventListener("change", ev => CAL.setOption("colorScheme", ev.matches ? "dark" : "light"));
+}
+loadTeamData().then(data => {
+  DATA = data;
+  const events = data.events, gh = `https://github.com/${data.repo}`;
+  document.title = `${data.team} ${data.season}`;
+  $("h1").title = `${data.team} ${data.season}`;
+  $("h1").querySelector(".hname").textContent = data.team.replace("College ", "");
+  $("h1").querySelector(".hseason").textContent = data.season.replace("-", "–");
+  if (data.teamKey && data.teamKey !== "all") {
+    $("l-pdf").href = `cuesta-${data.teamKey}-schedule.pdf`;
+    $("l-pdf-bw").href = `cuesta-${data.teamKey}-schedule-bw.pdf`;
+  } else { $("l-pdf").hidden = true; $("l-pdf-bw").hidden = true; }
+  $("l-ics").href = data.ics;
+  $("l-readme").href = `${gh}#readme`;
+  $("l-ig").outerHTML = (data.teams || []).filter(t => t.instagram && (data.teamKey === "all" || t.key === data.teamKey))
+    .map(t => `<a href="https://www.instagram.com/${esc(t.instagram)}/" target="_blank" rel="noopener">📷 Instagram @${esc(t.instagram)}</a>`).join("");
+  $("l-issues").href = data.teamKey && data.teamKey !== "all" ? `${gh}/issues?q=is%3Aissue+label%3A${data.teamKey}` : `${gh}/issues`;
+  if (data.teamKey) {
+    if (new URLSearchParams(location.search).get("team") !== data.teamKey)   // keep the URL shareable
+      history.replaceState(null, "", `?team=${data.teamKey}${location.hash}`);
+  }
+  if ((data.teams || []).length > 1) {
+    const LBL = { MBB: ["👨", "Men"], WBB: ["👩", "Women"], ALL: ["👥", "Both"] };
+    const label = t => LBL[t.short] ? `<span class="ti">${LBL[t.short][0]} </span><span class="tl">${LBL[t.short][1]}</span>` : esc(t.short);
+    $("teams").innerHTML = data.teams.map(t =>
+      `<button type="button" role="tab" data-team="${esc(t.key)}" class="${t.key === data.teamKey ? "on" : ""}" title="${esc(t.team)}">${label(t)}</button>`).join("");
+    $("teams").hidden = false;
+    $("teams").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if (b.dataset.team === data.teamKey) return;
+      // same view (table/calendar/map/stats), other team; Stats opens on that team's default view
+      location.href = `?team=${b.dataset.team}${location.hash.startsWith("#stats") ? "#stats" : location.hash}`;
+    });
+  }
+
+  fillFromPicker();
 
   // Mode switch: calendar <-> all-games table, synced to URL hash so it's bookmarkable.
   const MODES = { cal: "view-cal", table: "view-tbl", map: "view-map", stats: "view-stats" };
@@ -1495,7 +1503,9 @@ loadTeamData().then(data => {
   const setMode = (m, { jump = false } = {}) => {
     for (const k in MODES) { $(MODES[k]).hidden = k !== m; $(BTN[k]).classList.toggle("on", k === m); }
     history.replaceState(null, "", location.pathname + location.search + (m === "table" ? "" : m === "stats" ? stHash() : `#${m === "cal" ? "calendar" : m}`));
-    if (m === "map") showMap();
+    if (m === "map") {
+      try { showMap(); } catch (err) { console.warn(err); $("map").textContent = "The map couldn't load (its library may be blocked on this network)."; }
+    }
     if (m === "cal" && CAL?.updateSize) setTimeout(() => CAL.updateSize(), 0);   // v6 needed this after being hidden; v7 resizes itself
     if (jump) {
       // Jump now, and again once the newly shown view has laid out (the calendar/map render
@@ -1524,8 +1534,13 @@ loadTeamData().then(data => {
   addEventListener("hashchange", () => { ST = stFromHash(); setMode(modeFromHash()); renderStats(); });
 
   renderAll(); wireStatsControls(); renderStats();
+  try { initCalendar(events); }
+  catch (err) { console.warn(err); $("cal").textContent = "The calendar couldn't load (its library may be blocked on this network). The table has every game."; }
   const saved = localStorage.getItem(STORE);
   if (saved) { try { setOrigin(JSON.parse(saved), { save: false }); } catch { localStorage.removeItem(STORE); } }
+}).catch(err => {
+  console.error(err);
+  if (!DATA) $("next").textContent = "The schedule couldn't load. Check your connection and reload the page.";
 });
 $("dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close(); });
 </script>

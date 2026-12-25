@@ -18,12 +18,13 @@ git pull -q --rebase --autostash      # a run interrupted mid-way may have left 
 PY=python3; [ -x .venv/bin/python ] && PY=.venv/bin/python
 $PY scripts/fetch_stats.py
 git add data/teams/*/box data/teams/*/stats.json 2>/dev/null || true
-if git diff --cached --quiet; then
+git diff --cached --quiet || git commit -q -m "chore: box scores and roster (pi)"
+# also covers a commit an earlier run could not push
+if [ "$(git rev-list --count '@{u}..HEAD')" = 0 ]; then
   echo "no change"; exit 0
 fi
-git commit -q -m "chore: box scores and roster (pi)"
 for try in 1 2 3; do
   if git push -q; then echo "pushed"; exit 0; fi
-  sleep $((try * 15)); git pull -q --rebase --autostash      # the workflow pushed meanwhile: replay on top
+  sleep $((try * 15)); git pull -q --rebase --autostash || true      # the workflow pushed meanwhile: replay on top
 done
 echo "push failed" >&2; exit 1

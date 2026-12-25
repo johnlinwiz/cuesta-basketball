@@ -115,18 +115,26 @@ def team_of(body, default):
     return body.split("<!-- team: ", 1)[1].split(" -->", 1)[0] if "<!-- team: " in body else default
 
 
+def up_to_date(iss, want):
+    labels = {l["name"] if isinstance(l, dict) else l for l in iss.get("labels") or []}
+    ms = iss.get("milestone")
+    return (iss.get("title") == want["title"] and set(want["labels"]) <= labels
+            and (iss.get("body") or "").replace("\r\n", "\n").strip() == want["body"].strip()
+            and (ms.get("number") if isinstance(ms, dict) else ms) == want["milestone"])
+
+
 def sync_team(key, all_issues, default_team):
     sched, _, _, events = load(key)
     ensure_labels(sched)
     milestones = ensure_milestones(events)
-    existing = {}
+    existing, current = {}, {}
     for iss in all_issues:
         body = iss.get("body") or ""
         if "<!-- event-id: " in body and "pull_request" not in iss:
             if key and team_of(body, default_team) != key:
                 continue                              # another team's issue: never touch it
             eid = body.split("<!-- event-id: ", 1)[1].split(" -->", 1)[0]
-            existing[eid] = iss["number"]
+            existing[eid] = iss["number"]; current[iss["number"]] = iss
 
     issue_map = {}
     for e in events:
@@ -135,8 +143,9 @@ def sync_team(key, all_issues, default_team):
                    "milestone": milestones[(e.date.year, e.date.month)]}
         if e.id in existing:
             n = existing[e.id]
-            gh.api(f"issues/{n}", "PATCH", payload)
-            print(f"updated #{n} {payload['title']}")
+            if not up_to_date(current[n], payload):    # runs on every active job: only touch what changed
+                gh.api(f"issues/{n}", "PATCH", payload)
+                print(f"updated #{n} {payload['title']}")
         elif e.end_date < today_pt():
             continue                       # already played when first imported: no reminder issue to open+close
         else:

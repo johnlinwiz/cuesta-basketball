@@ -69,7 +69,7 @@ def test_cancelled_from_real_feed_text():
             "SUMMARY:(Men's Basketball) Cuesta at Coalinga\r\nDESCRIPTION:Men's Basketball\\, Postponed\r\n"
             "END:VEVENT\r\nEND:VCALENDAR\r\n")
     (row,) = run([ev("2026-12-02", "Coalinga", "18:00")], parse_feed(text))
-    assert row.startswith("❌ **Cancelled")
+    assert row.startswith("❌ **Postponed")
 
 
 def test_multi_day_tournament_covers_every_day():

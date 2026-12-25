@@ -6,9 +6,11 @@ from common import REPO
 
 
 def api(path, method="GET", fields=None, paginate=False):
-    # paginate kept for call-site readability; every list here fits in one per_page=100 page.
+    """paginate=True follows every page of a list and returns one flat list."""
     cmd = ["gh", "api", "-X", method, "-H", "Accept: application/vnd.github+json"]
     cmd.append(path if path.startswith("/") else f"/repos/{REPO}/{path}")
+    if paginate:
+        cmd += ["--paginate", "--slurp"]              # -> [[page 1...], [page 2...]]
     payload = None
     if fields is not None:
         cmd += ["--input", "-"]
@@ -18,5 +20,6 @@ def api(path, method="GET", fields=None, paginate=False):
         raise RuntimeError(f"gh api {method} {path} failed: {r.stderr.strip() or r.stdout.strip()}")
     out = r.stdout.strip()
     if not out:
-        return None
-    return json.loads(out)
+        return [] if paginate else None
+    data = json.loads(out)
+    return [x for page in data for x in page] if paginate else data

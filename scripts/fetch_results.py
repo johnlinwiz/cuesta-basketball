@@ -21,7 +21,7 @@ import sys
 from urllib.parse import urljoin
 
 from check_feed import fetch_feed, norm, parse_feed
-from common import ROOT, load, team_file, teams  # noqa: F401 (ROOT: tests patch it)
+from common import ROOT, load, team_file, teams, today_pt  # noqa: F401 (ROOT: tests patch it)
 
 UA = "Mozilla/5.0 (compatible; cuesta-mbb-schedule; +https://github.com/johnlinwiz/cuesta-mbb)"
 
@@ -110,7 +110,7 @@ def feed_rows(sched):
     host = re.match(r"https?://[^/]+", url).group(0)
     rows = []
     for f in parse_feed(fetch_feed(url), sport=sched.get("feed_sport", "Men's Basketball")):
-        if "us" not in f:
+        if "us" not in f or not f["final"]:            # no score, a score in progress, or a cancelled game's "0-2"
             continue
         us, them = f["us"], f["them"]
         o = "W" if us > them else "L" if us < them else "T"
@@ -128,6 +128,8 @@ def get_rows(sched):
     errors = []
     try:
         rows = feed_rows(sched)
+        if not rows:                                   # season not started - or an empty/changed feed: ask the others
+            raise RuntimeError("league iCal has no final scores for this team")
         try:   # best-effort enrichment: recap links only exist on the team site (often blocked in CI)
             html_rows = parse_page(fetch(sched["source_url"]), sched["source_url"])
             extra = {(r["date"], r["opponent"]): r for r in html_rows}
@@ -235,8 +237,15 @@ def run(team):
                     results[e.id] = {"games": games}
             elif (r := by_key.get((e.date, norm(e.opponent, aliases)))) and (res := to_result(r)):
                 results[e.id] = res
-    else:
-        results = {k: v for k, v in prev.items() if not v.get("manual")}
+    # Never lose a recorded score because a source came back short: keep it for games already over
+    # (all of them if there was no usable source at all).
+    today, none = today_pt(), not results
+    for e in events:
+        old = prev.get(e.id)
+        if old and not old.get("manual") and e.id not in results and (none or e.end_date < today):
+            results[e.id] = old
+            if rows is not None:
+                print(f"::warning::{e.id}: no score in the source any more; keeping the recorded one")
 
     # Manual overrides from schedule.yaml (e.g. scrimmages)
     for e in events:

@@ -6,6 +6,7 @@ carries a hidden marker so it is posted at most once per issue.
 """
 import datetime as dt
 import json
+import re
 import sys
 
 import gh
@@ -98,55 +99,68 @@ def load_box(team, e):
 
 
 def main():
+    failed = 0
     for key in teams():
         if key:
             print(f"== {key}")
-        run(key)
-    return 0
+        failed += run(key)
+    return 1 if failed else 0      # red run, but only after every other game was handled
 
 
 def run(team):
+    """Handle every game; returns how many failed (a deleted issue is only a warning)."""
     sched, _, _, events = load(team)
     issues = load_issue_map(team)
     mentions = sched.get("notify", [])
     today = today_pt()
+    failed = 0
     for e in events:
         n = issues.get(e.id)
         if not n:
             continue
-        days = (e.date - today).days
-        if days in sched["reminder_days_before"]:
-            marker = f"<!-- reminder:{days}d -->"
+        try:
+            handle(team, sched, e, n, events, mentions, today)
+        except Exception as err:
+            gone = re.search(r"HTTP (404|410)\b", str(err))
+            print(f"::{'warning' if gone else 'error'}::#{n} {e.id}: {err}")
+            failed += 0 if gone else 1
+    return failed
+
+
+def handle(team, sched, e, n, events, mentions, today):
+    days = (e.date - today).days
+    if days in sched["reminder_days_before"]:
+        marker = f"<!-- reminder:{days}d -->"
+        comments = gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
+        if not any(marker in (c.get("body") or "") for c in comments):
+            gh.api(f"issues/{n}/comments", "POST", {"body": reminder_body(e, days, mentions)})
+            print(f"#{n}: posted {days}d reminder")
+    # Finished: the day has passed, or (single-day games) a final score is already in tonight.
+    # Multi-day tournaments wait for the day after, so day-1 scores don't close them early.
+    same_day_final = e.date == e.end_date == today and bool(result_games(e))
+    if e.end_date < today or same_day_final:
+        games = result_games(e)
+        iss = gh.api(f"issues/{n}")
+        comments = None
+        if games:   # post the final score once (scores often land after the issue already closed)
             comments = gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
-            if not any(marker in (c.get("body") or "") for c in comments):
-                gh.api(f"issues/{n}/comments", "POST", {"body": reminder_body(e, days, mentions)})
-                print(f"#{n}: posted {days}d reminder")
-        # Finished: the day has passed, or (single-day games) a final score is already in tonight.
-        # Multi-day tournaments wait for the day after, so day-1 scores don't close them early.
-        same_day_final = e.date == e.end_date == today and bool(result_games(e))
-        if e.end_date < today or same_day_final:
-            games = result_games(e)
-            iss = gh.api(f"issues/{n}")
-            comments = None
-            if games:   # post the final score once (scores often land after the issue already closed)
-                comments = gh.api(f"issues/{n}/comments?per_page=100")
-                if not any("<!-- result -->" in (c.get("body") or "") for c in comments):
-                    gh.api(f"issues/{n}/comments", "POST", {"body": result_body(e, games, mentions, record_label(events))})
-                    print(f"#{n}: posted result")
-            follow = sched.get("follow") or []
-            box = load_box(team, e) if follow and (today - e.end_date).days <= BOX_COMMENT_DAYS else None
-            if box:     # opt-in (`follow:` in schedule.yaml): one comment with the followed players' lines
-                comments = comments if comments is not None else gh.api(f"issues/{n}/comments?per_page=100")
-                if not any("<!-- box -->" in (c.get("body") or "") for c in comments):
-                    gh.api(f"issues/{n}/comments", "POST", {"body": box_body(e, box, follow, mentions, team)})
-                    print(f"#{n}: posted box score")
-            if iss["state"] == "open":
-                if not games:
-                    gh.api(f"issues/{n}/comments", "POST", {"body":
-                           "🏁 Game day has passed — closing. The final score will be added here once it's posted "
-                           "(scrimmages usually aren't scored; add `result: \"W 70-62\"` in schedule.yaml if you know it)."})
-                gh.api(f"issues/{n}", "PATCH", {"state": "closed", "state_reason": "completed"})
-                print(f"#{n}: closed")
+            if not any("<!-- result -->" in (c.get("body") or "") for c in comments):
+                gh.api(f"issues/{n}/comments", "POST", {"body": result_body(e, games, mentions, record_label(events))})
+                print(f"#{n}: posted result")
+        follow = sched.get("follow") or []
+        box = load_box(team, e) if follow and (today - e.end_date).days <= BOX_COMMENT_DAYS else None
+        if box:     # opt-in (`follow:` in schedule.yaml): one comment with the followed players' lines
+            comments = comments if comments is not None else gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
+            if not any("<!-- box -->" in (c.get("body") or "") for c in comments):
+                gh.api(f"issues/{n}/comments", "POST", {"body": box_body(e, box, follow, mentions, team)})
+                print(f"#{n}: posted box score")
+        if iss["state"] == "open":
+            if not games:
+                gh.api(f"issues/{n}/comments", "POST", {"body":
+                       "🏁 Game day has passed — closing. The final score will be added here once it's posted "
+                       "(scrimmages usually aren't scored; add `result: \"W 70-62\"` in schedule.yaml if you know it)."})
+            gh.api(f"issues/{n}", "PATCH", {"state": "closed", "state_reason": "completed"})
+            print(f"#{n}: closed")
 
 
 if __name__ == "__main__":

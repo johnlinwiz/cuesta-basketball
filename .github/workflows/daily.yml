@@ -45,16 +45,19 @@ jobs:
         if: steps.gate.outputs.active == 'true'
         run: pip install -r requirements-dev.txt
       - name: Unit tests
+        id: tests
         # Parsers/generators must pass against last season's saved pages before this job
         # fetches anything, comments on issues, or commits to the Pages site.
         if: steps.gate.outputs.active == 'true'
         run: python -m pytest tests/unit -q
-      - name: Sync issues (on schedule edits)
-        if: steps.gate.outputs.active == 'true' && github.event_name == 'push'
+      - name: Sync issues with the schedules
+        # Every active run, not only pushes: a push run waiting in the concurrency group is dropped when
+        # another run queues up behind it. Only issues that differ are touched.
+        if: steps.gate.outputs.active == 'true'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python scripts/sync_issues.py
       - name: Fetch final scores (league iCal feed)
-        if: steps.gate.outputs.active == 'true'
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         continue-on-error: true
         run: python scripts/fetch_results.py
       - name: Check official schedule feed for changes
@@ -65,25 +68,30 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python scripts/check_feed.py --issue
       - name: Post reminders / results, close finished games
-        if: steps.gate.outputs.active == 'true'
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python scripts/daily.py
       - name: Route any new back-to-back venue pairs (OSRM; cached in data/drive_pairs.json)
-        if: steps.gate.outputs.active == 'true'
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         continue-on-error: true
         run: python scripts/drive_times.py --pairs
+      # From here on: also when posting to an issue failed above (the run still ends red).
       - name: Rebuild docs
-        if: steps.gate.outputs.active == 'true'
+        id: build
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         run: python scripts/build.py
       - name: Regenerate printable PDFs when scores or schedules changed
-        if: steps.gate.outputs.active == 'true'
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         run: |
-          if git diff --quiet HEAD -- data/teams; then echo "no data change: PDFs unchanged"; exit 0; fi
+          # Compare with the inputs the published PDFs were made from (a pushed edit is already in HEAD).
+          sum=$(cat data/teams/*/schedule.yaml data/teams/*/results.json data/venues.yaml scripts/poster.py | sha256sum | cut -d' ' -f1)
+          if [ "$sum" = "$(cat data/poster_inputs.sha256 2>/dev/null)" ]; then echo "PDFs are current"; exit 0; fi
           python -m playwright install --with-deps chromium
           cd scripts
-          for t in $(ls ../data/teams); do python poster.py "$t" && python poster.py "$t" --bw; done
+          for t in $(ls ../data/teams); do python poster.py "$t" && python poster.py "$t" --bw || exit 1; done
+          echo "$sum" > ../data/poster_inputs.sha256
       - name: Commit if changed
-        if: steps.gate.outputs.active == 'true'
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
@@ -94,4 +102,17 @@ jobs:
           git add -A README.md venues.geojson docs data $teams
           msg="chore: daily schedule refresh"
           case "$EVENT_SCHEDULE" in 7,22,37,52*) msg="chore: game-day refresh";; esac
-          git diff --cached --quiet || { git commit -m "$msg"; git push; }
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "$msg"
+          for try in 1 2 3; do
+            git push && exit 0
+            # Someone pushed meanwhile: replay on top (this run's version wins in generated files), rebuild from the merge.
+            sleep $((try * 5)); git fetch -q origin main && git rebase -X theirs origin/main || { git rebase --abort || true; continue; }
+            python scripts/build.py
+            git add -A README.md venues.geojson docs data $teams
+            if ! git diff --cached --quiet; then
+              # nothing of ours left after the rebase? then add a commit instead of amending someone else's
+              if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then git commit -m "$msg"; else git commit --amend --no-edit; fi
+            fi
+          done
+          echo "::error::could not push the refresh"; exit 1

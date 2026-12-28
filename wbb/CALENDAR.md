@@ -32,7 +32,7 @@
 | 6 | 7 | 8 | 9 | 10 | 11<br>✅🚌 **W 48-40** [@ Santa Ana](https://github.com/johnlinwiz/cuesta-basketball/issues/40) | 12<br>✅🚌 **W 46-21** [@ Fullerton](https://github.com/johnlinwiz/cuesta-basketball/issues/41) |
 | 13 | 14 | 15 | 16 | 17 | 18 | 19<br>✅🚌 **W 51-28** [@ Chabot](https://github.com/johnlinwiz/cuesta-basketball/issues/42) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
-| **27** | 28 | 29 | 30 | 31 |   |   |
+| 27 | **28** | 29 | 30 | 31 |   |   |
 
 ## January 2027
 

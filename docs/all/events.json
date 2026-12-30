@@ -2789,7 +2789,32 @@
     "team": "mbb",
     "teamShort": "MBB",
     "fromPrev": null,
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Ahmad Jacquet",
+       "no": "5",
+       "pts": 20,
+       "reb": 3,
+       "ast": 3
+      },
+      {
+       "name": "Cole Williams",
+       "no": "55",
+       "pts": 13,
+       "reb": 5,
+       "ast": 3
+      },
+      {
+       "name": "Luke Jacobson",
+       "no": "22",
+       "pts": 12,
+       "reb": 2,
+       "ast": 0
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261229_do4v.xml"
+    }
    },
    "start": "2026-12-29T15:00:00-08:00",
    "end": "2026-12-29T17:00:00-08:00"

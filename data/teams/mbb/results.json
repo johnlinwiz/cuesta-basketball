@@ -134,5 +134,14 @@
     "status": "Final",
     "them": 78,
     "us": 71
+  },
+  "2026-12-30-palo-verde": {
+    "boxscore": "https://prestolivestats.com/zoz3n31iviyaip1a/d1nctpp3onvtpk26",
+    "outcome": "L",
+    "raw": "L, 72-66",
+    "score": "66-72",
+    "status": "Final",
+    "them": 72,
+    "us": 66
   }
 }

@@ -22,7 +22,7 @@
    "team": "Both teams"
   }
  ],
- "record": "7-8",
+ "record": "7-9",
  "repo": "johnlinwiz/cuesta-basketball",
  "venues": {
   "reedley": {
@@ -1446,14 +1446,22 @@
     "liveStats": false,
     "notes": "AHC Holiday Classic, day 2",
     "confirmed": true,
-    "results": [],
+    "results": [
+     {
+      "label": "L 66-72",
+      "outcome": "L",
+      "opponent": null,
+      "boxscore": "https://prestolivestats.com/zoz3n31iviyaip1a/d1nctpp3onvtpk26",
+      "recap": null
+     }
+    ],
     "venueKey": "hancock",
     "video": "https://www.team1sports.com/college/?S=allanhancockcollege",
     "videoLabel": "Host channel: Team1Sports / BlueFrame",
     "videoUncertain": false,
     "audio": null,
     "stats": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261230_d1nc.xml",
-    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+vs+Palo+Verde&dates=20261230T130000%2F20261230T150000&ctz=America%2FLos_Angeles&location=Allan+Hancock+College+Gym%2C+800+S+College+Dr%2C+Santa+Maria%2C+CA+93454&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+Allan+Hancock+College+Gym%2C+800+S+College+Dr%2C+Santa+Maria%2C+CA+93454%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DAllan%2BHancock%2BCollege%2BGym%252C%2B800%2BS%2BCollege%2BDr%252C%2BSanta%2BMaria%252C%2BCA%2B93454%0ADrive+from+Pasadena%3A+3h+18m+%C2%B7+160+mi%0ADrive+from+SLO%3A+42m+%C2%B7+33+mi%0AWatch+live+%28Host+channel%3A+Team1Sports+%2F+BlueFrame%29%3A+https%3A%2F%2Fwww.team1sports.com%2Fcollege%2F%3FS%3Dallanhancockcollege%0ALive+stats%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261230_d1nc.xml%0ANote%3A+AHC+Holiday+Classic%2C+day+2",
+    "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cuesta+MBB+vs+Palo+Verde+%E2%80%94+L+66-72&dates=20261230T130000%2F20261230T150000&ctz=America%2FLos_Angeles&location=Allan+Hancock+College+Gym%2C+800+S+College+Dr%2C+Santa+Maria%2C+CA+93454&details=Tournament+%E2%80%94+Neutral%0AVenue%3A+Allan+Hancock+College+Gym%2C+800+S+College+Dr%2C+Santa+Maria%2C+CA+93454%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DAllan%2BHancock%2BCollege%2BGym%252C%2B800%2BS%2BCollege%2BDr%252C%2BSanta%2BMaria%252C%2BCA%2B93454%0ADrive+from+Pasadena%3A+3h+18m+%C2%B7+160+mi%0ADrive+from+SLO%3A+42m+%C2%B7+33+mi%0AWatch+live+%28Host+channel%3A+Team1Sports+%2F+BlueFrame%29%3A+https%3A%2F%2Fwww.team1sports.com%2Fcollege%2F%3FS%3Dallanhancockcollege%0ALive+stats%3A+https%3A%2F%2Fwww.cuestaathletics.com%2Fsports%2Fmbkb%2F2026-27%2Fboxscores%2F20261230_d1nc.xml%0AFinal%3A+L+66-72+%C2%B7+Box+score%3A+https%3A%2F%2Fprestolivestats.com%2Fzoz3n31iviyaip1a%2Fd1nctpp3onvtpk26%0ANote%3A+AHC+Holiday+Classic%2C+day+2",
     "issue": "https://github.com/johnlinwiz/cuesta-basketball/issues/15",
     "team": "mbb",
     "teamShort": "MBB",
@@ -1469,7 +1477,32 @@
      "miles": 0,
      "dir": "https://www.google.com/maps/dir/?api=1&origin=800+S+College+Dr%2C+Santa+Maria%2C+CA+93454&destination=800+S+College+Dr%2C+Santa+Maria%2C+CA+93454&travelmode=driving"
     },
-    "box": null
+    "box": {
+     "top": [
+      {
+       "name": "Ahmad Jacquet",
+       "no": "5",
+       "pts": 21,
+       "reb": 5,
+       "ast": 1
+      },
+      {
+       "name": "Cole Williams",
+       "no": "55",
+       "pts": 17,
+       "reb": 7,
+       "ast": 2
+      },
+      {
+       "name": "James Nugent",
+       "no": "3",
+       "pts": 14,
+       "reb": 3,
+       "ast": 3
+      }
+     ],
+     "url": "https://www.cuestaathletics.com/sports/mbkb/2026-27/boxscores/20261230_d1nc.xml"
+    }
    },
    "start": "2026-12-30T13:00:00-08:00",
    "end": "2026-12-30T15:00:00-08:00"

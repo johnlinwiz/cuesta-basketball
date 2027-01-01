@@ -190,3 +190,23 @@ def test_pi_job_never_publishes_a_half_merged_file(repos):  # noqa: F811
     for _ in range(2):                                                     # and it keeps working afterwards
         assert "no change" in sh(a, "sh", "scripts/pi_stats_job.sh").stdout
     assert (a / stats).read_text() == "b2\n"
+
+
+def test_links_do_not_flip_when_the_team_site_is_unreachable(season_root, offline_sources, monkeypatch):
+    """Team site up: direct links. Next run it is blocked: the league's short links must not replace them."""
+    import fetch_results
+    import json
+    out = season_root / "data/results.json"
+    fetch_results.run(None); first = out.read_text()
+    assert "cuestaathletics.com" in first
+
+    def blocked(url, must_contain="event-row"):
+        raise RuntimeError("blocked")
+    monkeypatch.setattr(fetch_results, "fetch", blocked)
+    fetch_results.run(None)
+    assert out.read_text() == first
+    wrong = json.loads(first)                                     # a corrected score does not keep the old links
+    eid = next(k for k, r in wrong.items() if "cuestaathletics.com" in r.get("boxscore", ""))
+    wrong[eid]["us"] += 1; out.write_text(json.dumps(wrong))
+    fetch_results.run(None)
+    assert "cuestaathletics.com" not in json.loads(out.read_text())[eid].get("boxscore", "")

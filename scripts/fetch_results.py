@@ -245,6 +245,19 @@ def run(team):
             have = {key(g) for g in new["games"]}
             new["games"] = sorted(new["games"] + [g for g in old["games"] if key(g) not in have], key=lambda g: g["date"])
 
+    # The team site (direct box-score and recap links) answers only some of the time. Without this the links flip
+    # between it and the league's short links, and every flip rewrites each finished game's issue and the site data.
+    home = urljoin(sched["source_url"], "/")
+    for eid, new in results.items():
+        old = prev.get(eid, {})
+        was = {(g["date"], norm(g["opponent"], aliases)): g for g in old.get("games", [])}
+        for g, o in [(g, was.get((g["date"], norm(g["opponent"], aliases)), {})) for g in new["games"]] if "games" in new else [(new, old)]:
+            if (g["us"], g["them"]) != (o.get("us"), o.get("them")):
+                continue
+            for k in ("boxscore", "recap"):
+                if o.get(k, "").startswith(home) and not g.get(k, "").startswith(home):
+                    g[k] = o[k]
+
     # Never lose a recorded score because a source came back short: keep it for games up to today
     # (all of them if there was no usable source at all).
     today, none = today_pt(), not results

@@ -32,13 +32,13 @@
 | 6 | 7 | 8 | 9 | 10 | 11 | 12<br>✅🏠 **L 62-66** [vs Rio Hondo](https://github.com/johnlinwiz/cuesta-basketball/issues/11) |
 | 13 | 14 | 15<br>✅🚌 **L 69-84** [@ Bakersfield](https://github.com/johnlinwiz/cuesta-basketball/issues/12) | 16 | 17<br>✅🏆 **W 68-62 (OT)** [vs Contra Costa](https://github.com/johnlinwiz/cuesta-basketball/issues/60) | 18<br>✅🏆 **L 49-95** [vs San Francisco](https://github.com/johnlinwiz/cuesta-basketball/issues/64) | 19<br>✅🏆 **W 70-67** [@ San Joaquin Delta](https://github.com/johnlinwiz/cuesta-basketball/issues/66) |
 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
-| 27 | 28 | 29<br>✅🏆 **L 71-78** [vs Santa Ana](https://github.com/johnlinwiz/cuesta-basketball/issues/14) | 30<br>✅🏆 **L 66-72** [vs Palo Verde](https://github.com/johnlinwiz/cuesta-basketball/issues/15) | **31** |   |   |
+| 27 | 28 | 29<br>✅🏆 **L 71-78** [vs Santa Ana](https://github.com/johnlinwiz/cuesta-basketball/issues/14) | 30<br>✅🏆 **L 66-72** [vs Palo Verde](https://github.com/johnlinwiz/cuesta-basketball/issues/15) | 31 |   |   |
 
 ## January 2027
 
 | Sun | Mon | Tue | Wed | Thu | Fri | Sat |
 |---|---|---|---|---|---|---|
-|   |   |   |   |   | 1 | 2 |
+|   |   |   |   |   | **1** | 2 |
 | 3 | 4 | 5 | 6<br>🚌 7pm [@ Ventura*](https://github.com/johnlinwiz/cuesta-basketball/issues/16) [📺](https://www.youtube.com/watch?v=tJxXeSN3fwE) | 7 | 8 | 9<br>🏠 3pm [vs Santa Barbara*](https://github.com/johnlinwiz/cuesta-basketball/issues/17) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) |
 | 10 | 11 | 12 | 13<br>🏠 7pm [vs Moorpark*](https://github.com/johnlinwiz/cuesta-basketball/issues/18) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) | 14 | 15 | 16<br>🚌 3pm [@ Oxnard*](https://github.com/johnlinwiz/cuesta-basketball/issues/19) [📺](https://www.youtube.com/@occondors8165) |
 | 17 | 18 | 19 | 20 | 21 | 22 | 23<br>🚌 3pm [@ LA Pierce*](https://github.com/johnlinwiz/cuesta-basketball/issues/20) [📺](https://www.youtube.com/@brahmasportsnetwork) |

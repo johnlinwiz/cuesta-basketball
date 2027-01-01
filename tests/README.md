@@ -3,7 +3,8 @@
 ```sh
 make dev       # once: .venv with pytest + Playwright, and headless Chromium
 make test      # unit tests: offline, < 1 s
-make e2e       # browser tests of docs/index.html: ~10 s
+make e2e       # browser tests of docs/index.html: ~1.5 min
+make coverage  # both, with line coverage of scripts/ and of the page's script; fails below 99%
 ```
 
 On a Linux host with an old system Python and libraries (e.g. the cd2 cloud desktop: Python 3.7,
@@ -15,7 +16,9 @@ make test        # unit tests, as above; make build etc. also use .venv
 make e2e-docker  # browser tests in Playwright's image (pinned to requirements-dev.txt), ~1 min
 ```
 
-CI (`.github/workflows/test.yml`) runs both on every push and pull request. The daily job
+CI (`.github/workflows/test.yml`) runs both on every push and pull request, and fails below 99% line
+coverage. Left out of the count: `fetch_stats.browser_fetch` (needs the real site behind its bot check)
+and the `__main__` lines (`.coveragerc`). `scripts/pi_stats_job.sh` is tested but not measured. The daily job
 (`daily.yml`) runs the unit tests first and stops before fetching scores, commenting on issues or
 committing to the Pages site if they fail.
 

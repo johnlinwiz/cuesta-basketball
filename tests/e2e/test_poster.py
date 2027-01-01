@@ -24,7 +24,7 @@ def test_poster_is_exactly_one_page_with_every_game(frozen_root, tmp_path):
     sched, _, _, events = common.load()
     html_text = poster.build_html(sched, events, dt.date(2026, 11, 5))
     assert html_text.count('class="g') == len(events)                   # one line per game
-    assert "W 81-74" in html_text or "W" in html_text                   # results shown for played games
+    assert "W 81-74" in html_text                   # results shown for played games
     pdf = tmp_path / "out.pdf"
     poster.render(html_text, pdf, tmp_path / "out.png")
     data = pdf.read_bytes()
@@ -67,3 +67,13 @@ def test_black_and_white_poster_has_no_colour(frozen_root, tmp_path):
         b.close()
     spread, x, y, rgb = worst
     assert spread <= 24, f"colour found in the B&W poster: {rgb} at ({x},{y}), channel spread {spread}"
+
+
+def test_poster_command_writes_both_versions(frozen_root, tmp_path, monkeypatch, capsys):
+    import poster
+    real = poster.load
+    monkeypatch.setattr(poster, "load", lambda team: real())                  # the frozen data is a single team
+    (tmp_path / "docs").mkdir()
+    assert poster.main(["mbb"]) == 0 and poster.main(["mbb", "--bw", "--out", str(tmp_path / "bw.pdf")]) == 0
+    assert (tmp_path / "docs/cuesta-mbb-schedule.pdf").exists() and (tmp_path / "bw.pdf").exists()
+    assert "games, fit" in capsys.readouterr().out

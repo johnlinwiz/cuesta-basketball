@@ -11,14 +11,17 @@ All-day events (tournaments with no time yet) count as 10:00–23:59 Pacific on 
 Runs that aren't the frequent schedule (push, manual, the two morning crons) are always active:
 set EVENT_NAME / EVENT_SCHEDULE (from github.event_name / github.event.schedule).
 
-Catch-up: GitHub sometimes skips scheduled runs outright (both morning crons on 2026-11-16, so a
-2-day reminder was late). From CATCH_UP_AFTER on, a frequent run is active whenever no active run
-has completed today, i.e. while the README's "status as of <date>" (written by every active run's
-build) is older than today.
+Catch-up: every run that got everything done (issues synced, reminders posted, site built) ends with
+`gameday.py --done`, which records the date and a hash of the inputs in data/last_run.json. A frequent
+run is also active when
+  * no run has finished today (from CATCH_UP_AFTER on): GitHub sometimes skips the morning crons, and a
+    run can fail half-way;
+  * the inputs changed since: GitHub drops a waiting push run when a newer run queues up behind it.
 """
 import datetime as dt
+import hashlib
+import json
 import os
-import re
 import sys
 
 import common
@@ -30,11 +33,25 @@ FULL_RUN_CRONS = {"17 11 * * *", "47 13 * * *"}     # the daily morning runs in 
 CATCH_UP_AFTER = dt.time(4, 0)                        # Pacific; the first morning cron is ~4:17 AM PDT
 
 
-def last_full_run_date():
-    """The date in the README's "status as of Mon Nov 16, 2026" line (None if there's no README/line)."""
-    p = common.ROOT / "README.md"
-    m = re.search(r"status as of \w{3} (\w{3} \d{1,2}, \d{4})", p.read_text()) if p.exists() else None
-    return dt.datetime.strptime(m.group(1), "%b %d, %Y").date() if m else None
+def marker():
+    return common.ROOT / "data" / "last_run.json"
+
+
+def inputs_hash():
+    """What a person or the Pi pushes: schedules, venues, box scores/rosters, code (not what runs write)."""
+    root, h = common.ROOT, hashlib.sha256()
+    for pat in ("data/venues.yaml", "data/**/schedule.yaml", "data/**/stats.json", "data/**/box/*.json", "scripts/*.py"):
+        for p in sorted(root.glob(pat)):
+            h.update(p.relative_to(root).as_posix().encode() + b"\0" + p.read_bytes())
+    return h.hexdigest()
+
+
+def last_run():
+    """{"date": ..., "inputs": ...} of the last complete run ({} if unknown)."""
+    try:
+        return json.loads(marker().read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def windows(events):
@@ -62,9 +79,12 @@ def decide(now=None, event_name=None, schedule=None):
     if event_name != "schedule" or schedule in FULL_RUN_CRONS:
         return True, f"full run ({event_name or 'local'}{' ' + schedule if schedule else ''})"
     now = now or dt.datetime.now(TZ)
-    last = last_full_run_date()
-    if last and last < now.date() and now.time() >= CATCH_UP_AFTER:
-        return True, f"catch-up: no full run yet today (last {last:%a %b %-d})"
+    last = last_run()
+    if last:
+        if last.get("date", "") < now.date().isoformat() and now.time() >= CATCH_UP_AFTER:
+            return True, f"catch-up: no complete run yet today (last {last.get('date')})"
+        if last.get("inputs") != inputs_hash():
+            return True, "catch-up: schedules, stats or code changed since the last complete run"
     events = [e for key in teams() for e in load(key)[3]]
     e = active_game(now, events)
     if e:
@@ -73,6 +93,9 @@ def decide(now=None, event_name=None, schedule=None):
 
 
 def main(argv):
+    if "--done" in argv:
+        marker().write_text(json.dumps({"date": dt.datetime.now(TZ).date().isoformat(), "inputs": inputs_hash()}) + "\n")
+        return 0
     active, why = decide()
     print(f"active={'true' if active else 'false'}  # {why}")
     if "--gha" in argv and os.environ.get("GITHUB_OUTPUT"):

@@ -13,7 +13,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 echo "== $(date '+%F %T')"
-git pull -q --rebase --autostash      # a run interrupted mid-way may have left changes
+# Everything this job writes can be fetched again, so after an interrupted run or a conflict start clean
+# instead of merging (a half-merged stats.json would stop the site build).
+git rebase --abort 2>/dev/null || true
+git checkout -q -- data; git clean -fdq data
+git pull -q --rebase || { git rebase --abort 2>/dev/null || true; git fetch -q && git reset -q --hard '@{u}'; }
 # .venv has Playwright + Chromium for the athletics site's bot check (see fetch_stats.fetch)
 PY=python3; [ -x .venv/bin/python ] && PY=.venv/bin/python
 $PY scripts/fetch_stats.py
@@ -25,6 +29,6 @@ if [ "$(git rev-list --count '@{u}..HEAD')" = 0 ]; then
 fi
 for try in 1 2 3; do
   if git push -q; then echo "pushed"; exit 0; fi
-  sleep $((try * 15)); git pull -q --rebase --autostash || true      # the workflow pushed meanwhile: replay on top
+  sleep $((try * 15)); git pull -q --rebase || git rebase --abort || true      # the workflow pushed meanwhile: replay on top
 done
 echo "push failed" >&2; exit 1

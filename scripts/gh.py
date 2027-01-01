@@ -5,6 +5,15 @@ import subprocess
 from common import REPO
 
 
+TRUSTED = {"github-actions[bot]", REPO.split("/")[0]}
+
+
+def ours(item):
+    """Was this issue/comment written by the bot or the repo owner? The hidden markers that control reminders
+    only count there: anyone can comment on (or open) an issue in a public repo."""
+    return (item.get("user") or {}).get("login") in TRUSTED
+
+
 def api(path, method="GET", fields=None, paginate=False):
     """paginate=True follows every page of a list and returns one flat list."""
     cmd = ["gh", "api", "-X", method, "-H", "Accept: application/vnd.github+json"]

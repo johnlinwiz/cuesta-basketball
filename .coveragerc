@@ -1,0 +1,8 @@
+[run]
+source = scripts
+concurrency = thread,greenlet
+[report]
+exclude_also =
+    if __name__ == .__main__.:
+    # needs the real athletics site behind its bot check; its callers are tested with it faked
+    def browser_fetch

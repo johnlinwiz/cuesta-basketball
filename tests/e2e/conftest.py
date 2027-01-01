@@ -11,12 +11,15 @@ import base64
 import functools
 import http.server
 import json
+import os
 import pathlib
 import shutil
 import threading
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+
+import jscov
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
@@ -171,7 +174,7 @@ def make_page(browser, site_url, events_json, stats_json):
     that hunt for runtime errors must use frozen=False (real timers)."""
     contexts, nets = [], []
 
-    def make(mobile=True, text_size=None, hash="", frozen=True, data=None, stats=True, init_script=None, now=None):
+    def make(mobile=True, text_size=None, hash="", frozen=True, data=None, stats=True, init_script=None, now=None, games="all"):
         ctx = browser.new_context(**(MOBILE if mobile else DESKTOP), timezone_id="America/Los_Angeles",
                                   locale="en-US", service_workers="block")
         contexts.append(ctx)
@@ -179,18 +182,24 @@ def make_page(browser, site_url, events_json, stats_json):
         ctx.route("**/*", net.handle)
         if text_size is not None:
             ctx.add_init_script(f"localStorage.setItem('cuesta-mbb-textsize', {json.dumps(str(text_size))})")
+        if games:                          # most tests want every row; games=None = what a new visitor sees
+            ctx.add_init_script(f"sessionStorage.getItem('cuesta-games') || sessionStorage.setItem('cuesta-games', '{games}')")
         if init_script:
             ctx.add_init_script(init_script)
         page = ctx.new_page()
+        if os.environ.get("JS_COVERAGE"):
+            page.cov = jscov.start(page)
         page.errors = []
         page.on("pageerror", lambda exc: page.errors.append(str(exc)))
         if frozen:
             page.clock.set_fixed_time(now or FROZEN_NOW)
         page.goto(site_url + hash)
-        page.locator("#next:not(:has-text('Loading'))").wait_for()
+        page.locator("#next:not(:has-text('Loading'))").wait_for(state="attached")
         return page, net
 
     yield make
+    for page in [p for ctx in contexts for p in ctx.pages if hasattr(p, "cov")]:
+        jscov.stop(page.cov, os.environ["JS_COVERAGE"])
     for net in nets:
         assert not net.unexpected, f"page tried to reach un-faked hosts: {net.unexpected}"
     for ctx in contexts:

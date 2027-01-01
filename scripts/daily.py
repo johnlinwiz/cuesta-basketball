@@ -25,7 +25,7 @@ def leave_by(e, origin):
     return e.start - dt.timedelta(minutes=d["minutes"] + BUFFER_MIN)
 
 
-def reminder_body(e, days, mentions):
+def reminder_body(e, days, mentions, due=None):
     when = {0: "**Today!**", 1: "**Tomorrow**"}.get(days, f"**In {days} days**")
     lines = [f"🔔 {' '.join('@' + m for m in mentions)} {when} — Cuesta {e.matchup}{e.conf_star}", "",
              f"- 🕑 {e.date_label} · {e.time_label} PT",
@@ -50,7 +50,7 @@ def reminder_body(e, days, mentions):
         lines.append("- ⚠️ Home/away inferred from poster — confirm before you go")
     if any(e.drive.get(o) for o in ("pasadena", "slo")) and not e.all_day:
         lines.append(f"\n<sub>Leave-by = OSRM drive estimate + {BUFFER_MIN} min buffer; check live traffic.</sub>")
-    lines.append(f"\n<!-- reminder:{days}d -->")
+    lines.append(f"\n<!-- reminder:{days if due is None else due}d -->")
     return "\n".join(lines)
 
 
@@ -63,7 +63,7 @@ def result_body(e, games, mentions, record):
         lines.append(f"{icon} **Final{who}: Cuesta {result_label(g)}**" + (f" — {links}" if links else ""))
     head = f"🏁 {' '.join('@' + m for m in mentions)} Cuesta {e.matchup}{e.conf_star}"
     tail = [f"", f"Season record: **{record}**"] if record and e.type != "scrimmage" else []
-    return "\n".join([head, "", *lines, *tail, "", "<!-- result -->"])
+    return "\n".join([head, "", *lines, *tail, "", "<!-- result -->" + (f"<!-- games:{len(games)} -->" if len(games) > 1 else "")])
 
 
 def stat_line(l, partial=False):
@@ -90,7 +90,7 @@ def box_body(e, box, follow, mentions, team):
         lines.append("- 🏀 Top scorers: " + " · ".join(f"{l['name']} {l['pts']}" for l in top))
     links = [f"[Full box score]({box['boxscore']})"] if box.get("boxscore") else []
     links.append(f"[Season stats]({PAGES_URL}?team={team}#stats)" if team else f"[Season stats]({PAGES_URL}#stats)")
-    return "\n".join([*lines, "", " · ".join(links), "", "<!-- box -->"])
+    return "\n".join([*lines, "", " · ".join(links), "", "<!-- box:partial -->" if box["partial"] else "<!-- box -->"])
 
 
 def load_box(team, e):
@@ -127,13 +127,21 @@ def run(team):
     return failed
 
 
+def our_comments(n):
+    return [c for c in gh.api(f"issues/{n}/comments?per_page=100", paginate=True) if gh.ours(c)]
+
+
+def posted(comments, marker):
+    return any(marker in (c.get("body") or "") for c in comments)
+
+
 def handle(team, sched, e, n, events, mentions, today):
     days = (e.date - today).days
-    if days in sched["reminder_days_before"]:
-        marker = f"<!-- reminder:{days}d -->"
-        comments = gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
-        if not any(marker in (c.get("body") or "") for c in comments):
-            gh.api(f"issues/{n}/comments", "POST", {"body": reminder_body(e, days, mentions)})
+    # Each reminder has its day; if no run got through that day, it still goes out the next day.
+    due = next((d for d in sorted(sched["reminder_days_before"]) if days == d or (days == d - 1 and days > 0)), None)
+    if due is not None:
+        if not posted(our_comments(n), f"<!-- reminder:{due}d -->"):
+            gh.api(f"issues/{n}/comments", "POST", {"body": reminder_body(e, days, mentions, due)})
             print(f"#{n}: posted {days}d reminder")
     # Finished: the day has passed, or (single-day games) a final score is already in tonight.
     # Multi-day tournaments wait for the day after, so day-1 scores don't close them early.
@@ -143,15 +151,17 @@ def handle(team, sched, e, n, events, mentions, today):
         iss = gh.api(f"issues/{n}")
         comments = None
         if games:   # post the final score once (scores often land after the issue already closed)
-            comments = gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
-            if not any("<!-- result -->" in (c.get("body") or "") for c in comments):
+            comments = our_comments(n)
+            # once; a tournament again when another of its games got a score
+            if not posted(comments, "<!-- result -->") or (len(games) > 1 and not posted(comments, f"<!-- games:{len(games)} -->")):
                 gh.api(f"issues/{n}/comments", "POST", {"body": result_body(e, games, mentions, record_label(events))})
                 print(f"#{n}: posted result")
         follow = sched.get("follow") or []
         box = load_box(team, e) if follow and (today - e.end_date).days <= BOX_COMMENT_DAYS else None
         if box:     # opt-in (`follow:` in schedule.yaml): one comment with the followed players' lines
-            comments = comments if comments is not None else gh.api(f"issues/{n}/comments?per_page=100", paginate=True)
-            if not any("<!-- box -->" in (c.get("body") or "") for c in comments):
+            comments = comments if comments is not None else our_comments(n)
+            # once; once more when a points-only box score has been completed
+            if not posted(comments, "<!-- box -->") and not (box["partial"] and posted(comments, "<!-- box:partial -->")):
                 gh.api(f"issues/{n}/comments", "POST", {"body": box_body(e, box, follow, mentions, team)})
                 print(f"#{n}: posted box score")
         if iss["state"] == "open":

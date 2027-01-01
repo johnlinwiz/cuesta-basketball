@@ -54,7 +54,7 @@
   #from-status:empty { display:none }
   #from-note { flex-basis:100%; color:var(--muted); font-size:0.75rem }
   /* View jump lands just under the sticky header (its height is kept in --hdr-h by JS) */
-  #view-tbl, #view-cal, #view-map, #view-stats { scroll-margin-top:calc(var(--hdr-h, 56px) + 8px) }
+  #view-tbl, #view-cal, #view-map, #view-stats, main { scroll-margin-top:calc(var(--hdr-h, 56px) + 8px) }
   .leg { font-size:.75rem; color:var(--muted); margin-top:2px } .leg b { color:var(--ink); font-weight:600 }
   #ts-badge { position:fixed; left:50%; top:18%; transform:translateX(-50%); z-index:9999; background:#0b6e3aee; color:#fff;
     font:700 1.1rem/1 -apple-system,BlinkMacSystemFont,sans-serif; padding:10px 16px; border-radius:999px; box-shadow:0 6px 20px #0006;
@@ -66,21 +66,22 @@
   /* Fixed slots (grid), so the title's length - which changes with the team - never moves anything:
      one row on wide screens, two rows (title + ☰, then team / view / text size) up to 900px. */
   header { font-size:16px; background:var(--green); color:#fff; padding:8px 16px; display:grid; gap:6px 10px; align-items:center;
-           grid-template-columns:minmax(0, 1fr) auto auto auto auto; grid-template-areas:"title teams views ts menu";
+           grid-template-columns:minmax(0, 1fr) auto auto auto; grid-template-areas:"title teams views menu";
            position:sticky; top:0; z-index:1000 }
   header h1 { grid-area:title; min-width:0; font-size:1.05em; margin:0; letter-spacing:.2px; white-space:nowrap;
               display:flex; align-items:center; gap:6px; overflow:hidden }
   header h1 .hname { overflow:hidden; text-overflow:ellipsis; min-width:0 }
   header h1 .logo, header h1 .hseason { flex:none }
-  #teams { grid-area:teams } .views { grid-area:views } .ts { grid-area:ts } .menu { grid-area:menu; justify-self:end }
+  #teams { grid-area:teams } .views { grid-area:views } .menu { grid-area:menu; justify-self:end }
   @media (max-width:900px) {
-    /* Row 1: title (truncates) + text size + menu. Row 2: team switch + views.
-       Column 1 is plain 1fr (min = the team buttons' width), NOT minmax(0,1fr): WebKit/Safari
-       shrank it to zero and "Both" slid under the view icons. */
-    header { grid-template-columns:1fr auto auto; grid-template-areas:"title ts menu" "teams views views"; padding:6px 10px }
-    #teams { display:flex; justify-self:stretch } #teams button { flex:1 1 auto; white-space:nowrap }
-    .views { justify-self:end }
+    /* Row 1: title (truncates), team switch, menu. Row 2: the four views as full-width tabs.
+       Column 1 is plain 1fr, NOT minmax(0,1fr): WebKit/Safari once shrank it so "Both" slid under its neighbours. */
+    header { grid-template-columns:1fr auto auto; grid-template-areas:"title teams menu" "views views views"; padding:6px 10px }
+    #teams button { white-space:nowrap }
+    .views { display:flex } .views button { flex:1 1 auto; padding-top:6px; padding-bottom:6px }
   }
+  header h1 .hshort { display:none }
+  @media (max-width:360px) { .views .i { display:none } }
   header h1 .hseason { opacity:.75; font-weight:500; font-size:.9em }
   header .logo { font-size:1.2em }
   .menu { position:relative }
@@ -91,13 +92,16 @@
               border-radius:10px; box-shadow:0 10px 30px #0005; padding:6px; min-width:210px; display:flex; flex-direction:column; z-index:1001 }
   .menu-pop a { color:inherit; text-decoration:none; padding:8px 10px; border-radius:6px; font-size:.9em; white-space:nowrap }
   .menu-pop a:hover { background:#8882 }
+  .menu-pop h2 { margin:8px 10px 2px; font-size:.7em; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:var(--muted) } .menu-pop h2:first-child { margin-top:4px }
+  .menu-pop .ts { margin:2px 10px 4px } .menu-pop .ts button { background:#8882; color:inherit; min-width:44px; padding:6px 12px }
+  .modes button:focus-visible, .menu summary:focus-visible { outline:2px solid var(--gold); outline-offset:1px }
   main { max-width:1100px; margin:0 auto; padding:16px }
   a { color:var(--green) } @media (prefers-color-scheme: dark){ a { color:#6fd39b } }
 
   /* "Drive from" bar */
 
   #next { background:#8881; border-left:4px solid var(--gold); padding:10px 14px; margin-bottom:14px; border-radius:4px }
-  #next a { color:var(--gold) }
+  #next a { color:#755c00 } @media (prefers-color-scheme: dark) { #next a { color:#e3c35a } }
   .nx-rec { margin-bottom:4px } .nx-h { font-weight:700; margin-top:2px }
   .nx { padding:6px 0 4px; border-top:1px solid #8883 } .nx:first-of-type { border-top:0 }
   .nx-meta, .nx-drive { font-size:0.875rem } .nx-watch { margin-top:2px; font-weight:600 }
@@ -135,6 +139,8 @@
   .tbl tr.past td:not(.c-game) { opacity:.5 } .tbl tr.past td.c-game > button.link { opacity:.6 } .tbl tr.row-home { background:#0b6e3a0d } .tbl tr.row-tourney { background:#c9a2270d }
   .tbl td button.link { background:transparent; border:0; padding:0; color:var(--green); cursor:pointer; font:inherit; text-align:left }
   @media (prefers-color-scheme: dark) { .tbl td button.link { color:#6fd39b } }
+  .tbl.only-past tr.past td:not(.c-game), .tbl.only-past tr.past td.c-game > button.link { opacity:1 }   /* nothing to fade against */
+  .g-bar { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin:0 0 8px; font-size:0.8125rem }
   .m-only { display:none }
   @media (max-width:640px) {
     /* Phones: each table row becomes a card */
@@ -151,12 +157,14 @@
     .tbl td[data-label] > div { display:inline } .tbl td[data-label="Drive"] { flex-wrap:wrap }
     .tbl td[data-label="Drive"] > div { flex-basis:100%; margin-left:78px } .tbl td[data-label="Drive"] > div:first-of-type { margin-left:0; flex-basis:auto }
     .tbl td button.link { font-size:1rem; font-weight:600 }
+    .tbl tr.past td[data-label="Drive"] { display:none }      /* nobody drives to a played game */
+    .seg button { padding:7px 12px } .st-btn, .st-tools select { min-height:34px }
     /* Header (phones): same two-row grid, smaller type */
     header { gap:6px }
-    header h1 { font-size:.95em } header h1 .hseason { display:none }
+    header h1 { font-size:.95em } header h1 .hseason, header h1 .hname { display:none } header h1 .hshort { display:inline }
     #teams button { padding:4px 6px }
-    .views .l { display:none } #teams .ti { display:none }
-    .modes button { padding:4px 8px; font-size:0.8125em } .ts button { padding:3px 7px }
+    #teams .ti { display:none }
+    .modes button { padding:4px 8px; font-size:0.8125em }
     main { padding:10px }
     /* Phones: one row - search box + Go, ✕, ⓘ */
     .combo { flex:1 1 0 } #from-note { flex-basis:100% }
@@ -177,7 +185,7 @@
   .leaflet-popup-content ul { margin:6px 0; padding-left:16px }
   .leaflet-popup-content li.past { opacity:.55 }
   .leaflet-popup-content button { font:inherit; font-size:0.75rem; border:1px solid #8886; border-radius:5px; padding:3px 8px; background:#fff; cursor:pointer; margin:2px 4px 0 0 }
-  .leaflet-popup-content .gl { color:#0b6e3a; cursor:pointer; text-decoration:underline }
+  .leaflet-popup-content .gl { background:none; border:0; padding:0; font:inherit; text-align:left; color:#0b6e3a; cursor:pointer; text-decoration:underline }
   #route-info { margin:6px 0 0; font-size:0.8125rem; color:var(--muted) }
   @media (max-width:760px) { #view-map { grid-template-columns:1fr } #map { height:58vh } #map-side { max-height:none } }
 
@@ -201,6 +209,7 @@
   table.st th, table.st td { padding:5px 7px; border-bottom:1px solid #8883; text-align:right }
   table.st th { color:var(--muted); font-weight:600; font-size:0.6875rem; text-transform:uppercase; letter-spacing:.3px; cursor:pointer; user-select:none }
   table.st th.on { color:var(--ink) } table.st th.on::after { content:" ▾" } table.st th.on.asc::after { content:" ▴" }
+  table.st th button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-transform:inherit; letter-spacing:inherit }
   table.st .l { text-align:left } table.st .pl { position:sticky; left:0; background:var(--bg); z-index:1 }
   table.st tr.dnp td:not(.pl):not(.fv) { opacity:.45 } table.st tr.fol td { background:#c9a22722 } table.st tr.fol td.pl { background:color-mix(in srgb, #c9a227 14%, var(--bg)) }
   table.st tfoot td { font-weight:600; border-top:2px solid #8885 }
@@ -210,9 +219,10 @@
   .fv button { color:#c9a227; font-size:1rem; line-height:1 }
   .box-lines { font-size:0.75rem; color:var(--muted); margin-top:2px } .box-lines .me { color:var(--ink); font-weight:600 }
   #dlg .stw { margin:4px 0 10px }
-  .st-views { gap:6px } .st-views button { font:inherit; border:1px solid #8886; border-radius:999px; padding:3px 10px; background:var(--card); color:inherit; cursor:pointer }
-  .st-views button.on { background:var(--green); border-color:var(--green); color:#fff } .st-views button:disabled { opacity:.7; cursor:default }
-  @media (max-width:640px) { .st-views { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch } .st-views button { flex:none } }
+  .st-tools { gap:8px 10px; margin-top:0 } .st-show { display:inline-flex; gap:6px; align-items:center; color:var(--muted) }
+  .st-tools select { font:inherit; font-weight:600; color:var(--ink); background:var(--card); border:1px solid #8886; border-radius:8px; padding:5px 8px }
+  .st-btn.on { border-color:var(--green); color:var(--green); font-weight:600 } @media (prefers-color-scheme: dark) { .st-btn.on { color:#6fd39b } }
+  #view-stats button.link { background:none; border:0; padding:0; font:inherit; color:var(--green); cursor:pointer } @media (prefers-color-scheme: dark) { #view-stats button.link { color:#6fd39b } }
   .sp-best { margin:4px 0; font-size:0.8125rem } .sp-best button.link { background:none; border:0; padding:0; font:inherit; font-weight:600; color:var(--green); cursor:pointer }
   @media (prefers-color-scheme: dark) { .sp-best button.link { color:#6fd39b } }
   .st-filters label { display:inline-flex; gap:5px; align-items:center; color:var(--muted) }
@@ -238,9 +248,9 @@
   .tile small { font-size:0.625rem; color:var(--muted) }
   @media (max-width:640px) { .tiles { grid-template-columns:repeat(3, minmax(0, 1fr)) } .spots { grid-template-columns:1fr } }
   .sp-last { margin:4px 0; font-size:0.8125rem } .sp-btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px }
-  .sp-btns .star, .sp-feat { color:#8a6d00 } .sp-feat { cursor:default } .star.feat { font-size:0.875rem; cursor:default } @media (prefers-color-scheme: dark) { .sp-btns .star { color:#e3c35a } }
+  .sp-btns .star, .sp-feat { color:#8a6d00 } .sp-feat { cursor:default } .star.feat { font-size:0.875rem; cursor:default } @media (prefers-color-scheme: dark) { .sp-btns .star, .sp-feat { color:#e3c35a } }
   .pchart .bar.off { fill:#8886 } @media (prefers-color-scheme: dark) { .pchart .bar.off { fill:#8887 } }
-  .pchart line.avg { stroke:#c9a227; stroke-width:1.5; stroke-dasharray:4 3 } .pchart text.avg { fill:#8a6d00; font-weight:600 }
+  .pchart line.avg { stroke:#c9a227; stroke-width:1.5; stroke-dasharray:4 3 } .pchart text.avg { fill:#8a6d00; font-weight:600; paint-order:stroke; stroke:var(--bg); stroke-width:3px }
   @media (prefers-color-scheme: dark) { .pchart text.avg { fill:#e3c35a } }
   .pchart figcaption { font-size:0.75rem; color:var(--muted); min-height:1.2em }
   .cmp-pick { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px } .cmp-pick select { max-width:100% }
@@ -249,36 +259,41 @@
 </head>
 <body>
 <header>
-  <h1 id="h1"><span class="logo">🏀</span><span class="hname">Cuesta Basketball</span><span class="hseason"></span></h1>
+  <h1 id="h1"><span class="logo" aria-hidden="true">🏀</span><span class="hshort" aria-hidden="true">Cuesta</span><span class="hname">Cuesta Basketball</span><span class="hseason"></span></h1>
   <nav class="modes" id="teams" role="tablist" aria-label="Team" hidden></nav>
   <nav class="modes views" role="tablist" aria-label="View">
-    <button id="m-tbl" class="on" role="tab" title="Table"><span class="i">📊</span><span class="l"> Table</span></button>
-    <button id="m-cal" role="tab" title="Calendar"><span class="i">📅</span><span class="l"> Calendar</span></button>
-    <button id="m-map" role="tab" title="Map"><span class="i">🗺️</span><span class="l"> Map</span></button>
-    <button id="m-stats" role="tab" title="Player stats"><span class="i">📈</span><span class="l"> Stats</span></button>
+    <button id="m-tbl" class="on" role="tab" aria-selected="true" aria-controls="view-tbl"><span class="i" aria-hidden="true">🏀 </span>Games</button>
+    <button id="m-cal" role="tab" aria-selected="false" aria-controls="view-cal"><span class="i" aria-hidden="true">📅 </span>Calendar</button>
+    <button id="m-map" role="tab" aria-selected="false" aria-controls="view-map"><span class="i" aria-hidden="true">🗺️ </span>Map</button>
+    <button id="m-stats" role="tab" aria-selected="false" aria-controls="view-stats"><span class="i" aria-hidden="true">📈 </span>Stats</button>
   </nav>
-  <span class="ts" role="group" aria-label="Text size">
-    <button id="ts-down" class="ts-a1" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
-    <button id="ts-up" class="ts-a2" type="button" aria-label="Larger text" title="Larger text">A+</button>
-  </span>
   <details class="menu" id="menu">
-    <summary aria-label="More" title="More">☰</summary>
+    <summary aria-label="Menu" title="Menu">☰</summary>
     <div class="menu-pop">
-      <a id="l-ics" href="cuesta-mbb.ics">➕ Subscribe (.ics)</a>
-      <a id="l-pdf" href="#">🖨️ Printable PDF (colour)</a>
-      <a id="l-pdf-bw" href="#">🖨️ Printable PDF (black &amp; white)</a>
-      <a id="l-issues" href="#">🔔 Reminders</a>
-      <a id="l-readme" href="#">📄 README &amp; tables</a>
+      <h2>Keep up with the games</h2>
+      <a id="l-ics" href="cuesta-mbb.ics">📅 Add to my calendar</a>
+      <a id="l-issues" href="#">🔔 Game reminders (GitHub)</a>
       <span id="l-ig"></span>
+      <h2 id="l-print">Print the schedule</h2>
+      <a id="l-pdf" href="#">🖨️ Colour PDF</a>
+      <a id="l-pdf-bw" href="#">🖨️ Black &amp; white PDF</a>
+      <h2>Text size</h2>
+      <span class="ts" role="group" aria-label="Text size">
+        <button id="ts-down" class="ts-a1" type="button" aria-label="Smaller text">A−</button>
+        <button id="ts-up" class="ts-a2" type="button" aria-label="Larger text">A+</button>
+      </span>
+      <h2>About</h2>
+      <a id="l-readme" href="#">📄 About this site &amp; its data</a>
     </div>
   </details>
 </header>
 <main>
+  <div id="next">Loading…</div>
   <section id="from">
     <form id="f-addr" class="combo" autocomplete="off">
       <span class="combo-ico" aria-hidden="true">🚗</span>
       <input id="i-addr" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list"
-             placeholder="Drive from… gym or address" aria-label="Drive from">
+             placeholder="Driving from? City, address or gym" aria-label="Drive from">
       <button id="b-go" title="Use this">Go</button>
       <ul id="from-list" role="listbox" hidden></ul>
     </form>
@@ -287,8 +302,7 @@
     <span id="from-status" aria-live="polite"></span>
     <small id="from-note" hidden>Your starting point stays in this browser. It's sent only to OpenStreetMap (address lookup) and OSRM (routing) to estimate drive times without traffic.</small>
   </section>
-  <div id="next">Loading…</div>
-  <p class="legend"><span style="background:#0b6e3a"></span>Home <span style="background:#5b6670"></span>Away <span style="background:#c9a227"></span>Tournament &nbsp;·&nbsp; * = WSC conference · times Pacific</p>
+  <p class="legend" id="legend"><span style="background:#0b6e3a"></span>Home <span style="background:#5b6670"></span>Away <span style="background:#c9a227"></span>Tournament &nbsp;·&nbsp; * = WSC conference · times Pacific</p>
   <section id="view-cal" hidden>
     <div id="cal"></div>
     <section id="trips" class="tbl" hidden><h2 id="trips-h"></h2><table><thead><tr>
@@ -296,12 +310,14 @@
       <p class="muted">Leave-by = drive estimate + 30 min buffer. Drive links open live Google Maps directions with traffic.</p></section>
   </section>
   <section id="view-tbl" class="tbl">
-    <h2>All games — <span id="tbl-origin">Pasadena &amp; SLO</span> <span class="muted">· click a row for details</span></h2>
+    <div class="g-bar"><span class="seg" role="group" aria-label="Which games">
+      <button type="button" data-g="next">Upcoming</button><button type="button" data-g="past">Played</button><button type="button" data-g="all">All</button></span>
+      <span class="muted d-only">Click a game for details</span></div>
     <table><thead><tr>
       <th>Date</th><th>Time</th><th>Game</th><th>H/A</th>
       <th>Venue</th><th id="tbl-th-drive">🚗 Pasadena · SLO</th>
       <th>Watch</th></tr></thead><tbody id="tbl-b"></tbody></table>
-    <p class="muted">Drive times without traffic (OSRM); run a bit long vs Google. Click a time for live directions. Set <b>Drive from</b> above to replace the Pasadena/SLO columns with your own location.</p>
+    <p class="muted">Drive times without traffic (OSRM); run a bit long vs Google. Click a time for live directions. Enter where you're driving from above to replace Pasadena/SLO with your own location.</p>
   </section>
   <section id="view-map" hidden>
     <div><div id="map"></div><p id="route-info"></p></div>
@@ -309,21 +325,22 @@
       <p class="muted">🟢 home · ⚫ away · 🟡 tournament/neutral. Marker size = number of games. Click a venue for games, drive time and route.</p></aside>
   </section>
   <section id="view-stats" hidden>
-    <div class="st-bar st-views" id="st-views" role="group" aria-label="Stat views"></div>
-    <div class="st-bar">
+    <div class="st-bar st-tools">
+      <label class="st-show">Show <select id="st-view"></select></label>
       <span class="seg" role="group" aria-label="Per game or totals"><button type="button" data-st-mode="avg">Per game</button><button type="button" data-st-mode="tot">Totals</button></span>
-      <span class="seg" role="group" aria-label="Columns"><button type="button" data-st-cols="basic">Basic</button><button type="button" data-st-cols="shoot">Shooting</button><button type="button" data-st-cols="reb">Rebounds</button><button type="button" data-st-cols="adv">Advanced</button></span>
-      <button type="button" class="st-btn" id="st-compare">⇄ Compare</button><button type="button" class="st-btn" id="st-csv" title="Download this table as CSV">⬇ CSV</button>
+      <button type="button" class="st-btn" id="st-more" aria-expanded="false" aria-controls="st-filters">Filters</button>
+      <button type="button" class="st-btn" id="st-compare">⇄ Compare</button>
     </div>
-    <div class="st-bar st-filters">
+    <div class="st-bar st-filters" id="st-filters" hidden>
       <label>Games <select id="st-games"><option value="all">All</option><option value="conf">Conference</option><option value="nonconf">Non-conference</option></select></label>
-      <label>Site <select id="st-site"><option value="all">All</option><option value="home">Home</option><option value="away">Away &amp; neutral</option></select></label>
-      <label>Span <select id="st-span"><option value="0">Season</option><option value="5">Last 5</option><option value="3">Last 3</option></select></label>
-      <label>Role <select id="st-role"><option value="all">All</option><option value="starter">As starter</option><option value="bench">Off the bench</option></select></label>
-      <button type="button" class="st-btn" id="st-reset" hidden>✕ Reset filters</button>
+      <label>Where <select id="st-site"><option value="all">Anywhere</option><option value="home">Home</option><option value="away">Away &amp; neutral</option></select></label>
+      <label>When <select id="st-span"><option value="0">Whole season</option><option value="5">Last 5 games</option><option value="3">Last 3 games</option></select></label>
+      <label>Role <select id="st-role"><option value="all">Any</option><option value="starter">As starter</option><option value="bench">Off the bench</option></select></label>
+      <button type="button" class="st-btn" id="st-reset" hidden>✕ Clear filters</button>
     </div>
-    <p class="muted st-help">☆ follow a player (saved on this device) · tap a name for highs, chart and game log · tap a column to sort (again to reverse)</p>
     <div id="st-body"></div>
+    <p class="muted st-help">Tap a name for highs, chart and game log · tap a column to sort (again to reverse) · ☆ follow a player (saved on this device)
+      · <button type="button" class="link" id="st-csv">Download this table (CSV)</button></p>
     <p class="muted">From the official box scores (scrimmages not counted), usually posted the night of or the day after each game. MIN and per-40 stats count only games where minutes were recorded. Shooting % needs 1 attempt per game (3 in all) to rank; smaller samples are faded and sort last. Leaders need half the games.</p>
   </section>
 </main>
@@ -373,7 +390,7 @@ function wireStars(el, after) {
 async function loadStats(dir) {
   try {
     const r = await fetch(`${dir}stats.json`);
-    if (!r.ok) return;
+    if (!r.ok) { STATS.failed = r.status !== 404; return; }
     const d = await r.json(), teams = (d.teams || [d]).map(t => ({ ...t, key: t.key || "" }));   // "" = legacy single team
     const byEvent = {};
     for (const t of teams) {
@@ -385,7 +402,7 @@ async function loadStats(dir) {
       const names = [...(t.roster || []).map(r => r.name), ...(t.games || []).flatMap(g => g.lines.map(l => l.name))];
       for (const f of t.featured || []) FEATURED.add(fkey(t.key, names.find(n => n.toLowerCase() === f.toLowerCase()) || f));
     }
-  } catch { /* stats are optional: the schedule works without them */ }
+  } catch { STATS.failed = true; /* stats are optional: the schedule works without them */ }
 }
 // A box score with points but no rebounds/assists at all is points-only (the crew fills the rest in later):
 // its rebounds, assists, ... are unknown (null), not 0 - like minutes that weren't recorded.
@@ -434,11 +451,12 @@ const ST_ALLOWED = { mode: ["avg", "tot"], cols: ["basic", "shoot", "reb", "adv"
                      site: ["all", "home", "away"], span: ["0", "5", "3"], role: ["all", "starter", "bench"], dir: ["-1", "1"] };
 const ST_DEFAULT = { view: "auto", mode: "avg", cols: "basic", games: "all", site: "all", span: "0", role: "all", sort: "pts", dir: "-1" };
 let ST = { ...ST_DEFAULT };
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);      // not `in`: "constructor" is `in` every object
 function stFromHash() {
   const q = new URLSearchParams(location.hash.split("/")[1] || ""), st = { ...ST_DEFAULT };
   for (const k in ST_DEFAULT) {
     const v = q.get(k);
-    const ok = k === "sort" ? (v in C || v in STR) : k === "cols" ? v in GROUPS : k === "view" ? (v in VIEWS || v === "auto" || v === "custom")
+    const ok = k === "sort" ? (has(C, v) || has(STR, v)) : k === "cols" ? has(GROUPS, v) : k === "view" ? (has(VIEWS, v) || v === "auto" || v === "custom")
              : ST_ALLOWED[k].includes(v);
     if (v != null && ok) st[k] = v;
   }
@@ -457,7 +475,7 @@ const isConf = ev => /conference/i.test(ev.extendedProps.type || "") && !/non-co
 function stGames(t, st = ST) {
   let gs = (t.games || []).map(g => ({ g, ev: evOf(g.event) })).filter(x => x.ev && !isScrim(x.ev));
   if (st.games !== "all") gs = gs.filter(x => isConf(x.ev) === (st.games === "conf"));
-  if (st.site !== "all") gs = gs.filter(x => (x.ev.extendedProps.site === "Home") === (st.site === "home"));
+  if (st.site !== "all") gs = gs.filter(x => (x.ev.extendedProps.site.startsWith("Home")) === (st.site === "home"));
   gs.sort((a, b) => a.g.date.localeCompare(b.g.date));
   return +st.span ? gs.slice(-st.span) : gs;
 }
@@ -653,17 +671,17 @@ function renderStats() {
   const teams = viewTeams();
   const shown = teams[0] ? stFor(teams[0]) : ST;           // the controls show the (first) table's state
   const feat = teams.map(featuredName).filter(Boolean);
-  $("st-views").innerHTML = (feat.length ? `<button type="button" data-st-view="auto" title="The view where the featured player ranks highest on the team">⭐ Best for ${esc(feat.map(n => n.split(" ")[0]).join(" & "))}</button>` : "") +
-    Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-st-view="${k}">${v.i} ${v.h}</button>`).join("") +
-    (ST.view === "custom" ? `<button type="button" data-st-view="custom" disabled>✎ Custom</button>` : "");
-  $("st-views").querySelectorAll("[data-st-view]").forEach(b => {
-    b.classList.toggle("on", b.dataset.stView === ST.view || (ST.view === "auto" && !feat.length && b.dataset.stView === "overview"));
-    b.onclick = () => { if (b.dataset.stView === "auto") ST = { ...ST_DEFAULT, mode: ST.mode }; else if (VIEWS[b.dataset.stView]) ST = viewState(b.dataset.stView); renderStats(); };
-  });
-  for (const k of ["mode", "cols"]) document.querySelectorAll(`[data-st-${k}]`).forEach(b => b.classList.toggle("on", b.dataset[`st${k[0].toUpperCase() + k.slice(1)}`] === shown[k]));
+  const opt = (v, t) => `<option value="${v}">${t}</option>`;
+  $("st-view").innerHTML = (feat.length ? opt("auto", `⭐ Best for ${esc(feat.map(n => n.split(" ")[0]).join(" & "))}`) : "") +
+    Object.entries(VIEWS).map(([k, v]) => opt(k, `${v.i} ${v.h}`)).join("") + (ST.view === "custom" ? opt("custom", "✎ Custom") : "");
+  $("st-view").value = ST.view === "auto" && !feat.length ? "overview" : ST.view;
+  const nf = withST(shown, () => ["games", "site", "span", "role"].filter(k => ST[k] !== ST_DEFAULT[k]).length);
+  $("st-more").textContent = nf ? `Filters · ${nf}` : "Filters"; $("st-more").classList.toggle("on", nf > 0);
+  document.querySelectorAll("[data-st-mode]").forEach(b => { b.classList.toggle("on", b.dataset.stMode === shown.mode); b.setAttribute("aria-pressed", String(b.dataset.stMode === shown.mode)); });
   for (const k of ["games", "site", "span", "role"]) $(`st-${k}`).value = shown[k];
   $("st-reset").hidden = !withST(shown, stFiltered);
   if (!teams.some(t => (t.games || []).length)) {
+    if (STATS.failed) { el.innerHTML = `<p class="muted">Player stats couldn't load. Reload the page to try again.</p>`; return; }
     el.innerHTML = `<p class="muted">No box scores yet — player stats appear after the first game's box score is posted.</p>`; return;
   }
   el.innerHTML = teams.map(t => withST(stFor(t), () => {
@@ -677,7 +695,7 @@ function renderStats() {
     const th = c => {
       const d = C[c] || STR[c], on = ST.sort === c;
       return `<th data-col="${c}" title="${esc(d.t || "Sort by " + d.h)}" class="${c === "name" ? "l pl " : c === "pos" ? "l " : ""}${on ? "on" + (+ST.dir > 0 ? " asc" : "") : ""}"
-        aria-sort="${on ? (+ST.dir > 0 ? "ascending" : "descending") : "none"}">${d.h}</th>`;
+        aria-sort="${on ? (+ST.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button">${d.h}</button></th>`;
     };
     const body = sortRows(rows).map(r => `<tr class="${r.gp ? "" : "dnp"} ${isFollowed(t.key, r.name) ? "fol" : ""}">
       <td class="fv">${starBtn(t.key, r.name)}</td>
@@ -696,6 +714,8 @@ function renderStats() {
     const c = th.dataset.col, first = STR[c] ? "1" : "-1";
     const t = STATS.teams.find(x => x.key === th.closest("table").dataset.team) || teams[0];
     const cur = stFor(t);
+    const refocus = th.contains(document.activeElement) ? `table.season[data-team="${CSS.escape(t.key)}"] th[data-col="${c}"] button` : null;
+    queueMicrotask(() => refocus && document.querySelector(refocus)?.focus());
     ST = { ...cur, view: "custom", sort: c, dir: cur.sort === c ? String(-cur.dir) : first };
     delete ST.auto;
     renderStats();
@@ -706,7 +726,7 @@ function renderStats() {
   el.querySelectorAll("[data-sp-cmp]").forEach(b => b.onclick = () => openCompare([fkey(b.closest("[data-team]")?.dataset.team ?? "", b.dataset.spCmp)]));
   wireStars(el); wireCharts(el);
 }
-// Changing columns or filters by hand turns the view into "Custom" (starting from what's on screen);
+// Changing the sort or filters by hand turns the view into "Custom" (starting from what's on screen);
 // Per game / Totals keeps the current view.
 function customize() {
   const t = viewTeams()[0];
@@ -714,13 +734,12 @@ function customize() {
 }
 function wireStatsControls() {
   document.querySelectorAll("[data-st-mode]").forEach(b => b.onclick = () => { ST.mode = b.dataset.stMode; renderStats(); });
-  document.querySelectorAll("[data-st-cols]").forEach(b => b.onclick = () => {
-    customize();
-    ST.cols = b.dataset.stCols;
-    const g = GROUPS[ST.cols];        // sorted by a column this group doesn't show: fall back to its headline stat
-    if (C[ST.sort] && !g.includes(ST.sort)) ST = { ...ST, sort: g.find(c => c === "pts") || g.find(c => c !== "gp" && c !== "min"), dir: "-1" };
+  $("st-view").onchange = ev => {
+    const v = ev.target.value;
+    if (v === "auto") ST = { ...ST_DEFAULT, mode: ST.mode }; else if (VIEWS[v]) ST = viewState(v);
     renderStats();
-  });
+  };
+  $("st-more").onclick = () => { const open = $("st-filters").hidden; $("st-filters").hidden = !open; $("st-more").setAttribute("aria-expanded", String(open)); };
   for (const k of ["games", "site", "span", "role"]) $(`st-${k}`).onchange = ev => { customize(); ST[k] = ev.target.value; renderStats(); };
   $("st-reset").onclick = () => { customize(); for (const k of ["games", "site", "span", "role"]) ST[k] = ST_DEFAULT[k]; renderStats(); };
   $("st-compare").onclick = () => openCompare();
@@ -757,7 +776,7 @@ function statChart(log, viewKey) {
     const dnp = played(l) && l[k] == null ? `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">n/a</text>`
               : played(l) ? (h === 0 && on ? `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">0</text>` : "")
                           : `<text class="t" x="${bx + bw / 2}" y="${base - 3}" text-anchor="middle">DNP</text>`;
-    const tick = n <= 12 || i % Math.ceil(n / 12) === 0 ? `<text class="t" x="${bx + bw / 2}" y="${base + 14}" text-anchor="middle">${esc(g.date.slice(5).replace("-", "/").replace(/^0/, ""))}</text>` : "";
+    const tick = (n - 1 - i) % Math.ceil(n / 8) === 0 ? `<text class="t" x="${bx + bw / 2}" y="${base + 14}" text-anchor="middle">${esc(g.date.slice(5).replace("-", "/").replace(/^0/, ""))}</text>` : "";
     const why = !played(l) ? "did not play" : l[k] == null ? "not entered in the box score yet"
               : `${val} ${val === 1 ? one : many}${on ? "" : v.role === "bench" ? " (started — not in Bench view)" : " (not in this view)"}`;
     const say = `${p?.dateLabel || g.date} · ${p?.matchup || g.opponent}: ${why}`;
@@ -904,6 +923,7 @@ async function setOrigin(o, { save = true } = {}) {
   $("b-clear").hidden = false;
   syncFromPicker(o);
   renderAll();
+  refreshPopup();
 }
 
 function clearOrigin() {
@@ -911,6 +931,7 @@ function clearOrigin() {
   $("from-status").textContent = ""; $("b-clear").hidden = true; $("i-addr").value = "";
   syncFromPicker(null);
   renderAll();
+  refreshPopup();
 }
 
 function renderAll() { renderNext(); renderTrips(); renderSeasonTable(); renderMap(); }
@@ -991,14 +1012,21 @@ function driveHtml(ev) {
 // "Now" = from 15 min before tip-off to the expected end; all-day (tournament) events count for the whole day.
 const LIVE_EARLY_MS = 15 * 60000;
 const ptDay = d => new Date(d).toLocaleDateString("en-CA", { timeZone: TZ });
+// A bare date (all-day event; `end` is exclusive) means midnight Pacific. new Date() would read it as UTC: 4 PM the day before.
+function at(x) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return new Date(x);
+  const pdt = new Date(`${x}T07:00:00Z`);
+  return ptDay(pdt) === x ? pdt : new Date(`${x}T08:00:00Z`);
+}
+const startOf = e => at(e.start), endOf = e => at(e.end);
 function gameState(e, now = new Date()) {
-  const s = new Date(e.start), end = new Date(e.end);
-  if (e.allDay) return ptDay(now) >= e.start.slice(0, 10) && now < end ? "now" : now < s ? "soon" : "past";
+  const s = startOf(e), end = endOf(e);
+  if (e.allDay) return now < s ? "soon" : now < end ? "now" : "past";
   if (now >= s - LIVE_EARLY_MS && now <= end) return "now";
   return now < s ? "soon" : "past";
 }
 function whenLabel(e, now = new Date()) {
-  const days = Math.round((Date.parse(ptDay(e.start)) - Date.parse(ptDay(now))) / 864e5);
+  const days = Math.round((Date.parse(ptDay(startOf(e))) - Date.parse(ptDay(now))) / 864e5);
   return days === 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`;
 }
 function watchLinks(p) {
@@ -1009,19 +1037,21 @@ function watchLinks(p) {
 }
 function nextLine(e, state) {
   const p = e.extendedProps, rc = resultChips(p, { links: false }), dh = driveHtml(e), w = watchLinks(p);
-  const badge = state === "now" ? `<span class="nx-live">🔴 Now</span>` : state === "final" ? `<span class="nx-tag">Final</span>`
+  const badge = state === "now" ? `<span class="nx-live">🔴 Now</span>` : state === "final" ? `<span class="nx-tag">${rc ? "Final" : "Waiting for the final score"}</span>`
               : `<span class="nx-tag">${whenLabel(e)}</span>`;
   return `<div class="nx" data-id="${esc(e.id)}">${badge} <b>${esc(e.title)}</b> ${rc}
     <div class="nx-meta">${esc(p.dateLabel)} · ${esc(p.time)} · <a href="${url(p.map)}" target="_blank" rel="noopener">${esc(p.venue)}</a>, ${esc(p.city)}${p.notes ? ` · ${esc(p.notes)}` : ""}</div>
     ${w ? `<div class="nx-watch">${w}</div>` : ""}${dh && state !== "final" ? `<div class="nx-drive">${dh}</div>` : ""}${boxLinesHtml(e)}
-    <div class="nx-btns"><button type="button" data-nx="open">Details</button><button type="button" data-nx="jump">Show in table</button></div></div>`;
+    <div class="nx-btns"><button type="button" data-nx="open">Details</button><button type="button" data-nx="jump">Show in list</button></div></div>`;
 }
+let nextHtml = "";
 function renderNext() {
   const now = new Date(), today = ptDay(now);
   const rec = DATA.record ? `<div class="nx-rec"><b>Record:</b> ${esc(DATA.record)}</div>` : "";
   const live = DATA.events.filter(e => gameState(e, now) === "now");
   // tonight's finals stay up until midnight; then the next game(s) — every team's first upcoming one
-  const finals = DATA.events.filter(e => gameState(e, now) === "past" && ptDay(e.start) === today && (e.extendedProps.results || []).length);
+  const finals = DATA.events.filter(e => gameState(e, now) === "past" && ptDay(startOf(e)) === today
+                                     && ((e.extendedProps.results || []).length || !isScrim(e)));
   const upcoming = [], seenTeam = new Set();
   for (const e of DATA.events) {
     if (gameState(e, now) !== "soon") continue;
@@ -1030,9 +1060,11 @@ function renderNext() {
     seenTeam.add(t); upcoming.push(e);
   }
   const busyTeams = new Set(live.map(e => e.extendedProps.teamShort || ""));
-  const next = upcoming.filter(e => !busyTeams.has(e.extendedProps.teamShort || "") || ptDay(e.start) === today);
+  const next = upcoming.filter(e => !busyTeams.has(e.extendedProps.teamShort || "") || ptDay(startOf(e)) === today);
   const parts = [...live.map(e => nextLine(e, "now")), ...finals.map(e => nextLine(e, "final")), ...next.map(e => nextLine(e, "soon"))];
-  $("next").innerHTML = rec + (parts.length ? `<div class="nx-h">${live.length ? "Now &amp; next" : "Next up"}</div>${parts.join("")}` : "Season complete.");
+  const html = rec + (parts.length ? `<div class="nx-h">${live.length ? "Now &amp; next" : "Next up"}</div>${parts.join("")}` : "Season complete.");
+  if (html === nextHtml) return;                     // redrawing would throw keyboard focus out of the panel every minute
+  $("next").innerHTML = nextHtml = html;
   $("next").querySelectorAll(".nx").forEach(div => {
     const ev = DATA.events.find(e => e.id === div.dataset.id);
     div.querySelector('[data-nx="open"]').onclick = () => openEvent(ev);
@@ -1044,7 +1076,7 @@ let jumpToEvent = () => {};     // set once the view switcher exists (boot)
 function renderTrips() {
   if (!origin) { $("trips").hidden = true; return; }
   const now = new Date();
-  const rows = DATA.events.filter(e => new Date(e.end) >= now).map(e => {
+  const rows = DATA.events.filter(e => endOf(e) >= now).map(e => {
     const p = e.extendedProps, d = driveFor(p);
     const drive = d === null ? "no route" : d ? `<a href="${dirUrl(origin, p.address)}" target="_blank">${fmtDur(d.min)}</a> <span class="sub">${d.mi} mi</span>` : "—";
     return `<tr><td class="num c-head">${esc(p.dateLabel)} <span class="sub">${esc(p.time)}</span></td>
@@ -1069,17 +1101,33 @@ function fixedDriveCell(e, origin) {
   return `<a href="${url}" target="_blank">${fmtDur(d.minutes)}</a> <span class="sub">· ${d.miles} mi</span>`;
 }
 
+// Which games the list shows. Opens on what's ahead; the choice lasts for this visit (also across the team switch).
+const GAMES_STORE = "cuesta-games";
+let GAMES = (() => { try { return sessionStorage.getItem(GAMES_STORE); } catch { return null; } })() || "next";
+function setGames(g) {
+  GAMES = g;
+  try { sessionStorage.setItem(GAMES_STORE, g); } catch { /* private mode: just for now */ }
+  renderSeasonTable();
+}
 function renderSeasonTable() {
-  const now = new Date(), past = e => new Date(e.end) < now;
+  const now = new Date(), past = e => endOf(e) < now;
+  const played = DATA.events.filter(past), ahead = DATA.events.filter(e => !past(e));
+  const which = GAMES === "next" && !ahead.length ? "past" : GAMES === "past" && !played.length ? "next" : GAMES;   // never an empty list
+  const shown = which === "next" ? ahead : which === "past" ? [...played].reverse() : DATA.events;                  // played: latest first
+  const n = { next: ahead.length, past: played.length, all: DATA.events.length }, name = { next: "Upcoming", past: "Played", all: "All" };
+  document.querySelectorAll("[data-g]").forEach(b => {
+    b.textContent = `${name[b.dataset.g]} ${n[b.dataset.g]}`; b.classList.toggle("on", b.dataset.g === which); b.setAttribute("aria-pressed", String(b.dataset.g === which));
+    b.onclick = () => setGames(b.dataset.g);
+  });
+  $("view-tbl").classList.toggle("only-past", which === "past");
   const originSet = !!origin;
   const presets = Object.entries(DATA.origins).map(([k, o]) => ({ key: k, label: o.label, gq: `${o.lat},${o.lon}` }));
   // Column header reflects current state
   $("tbl-th-drive").innerHTML = originSet
     ? `🚗 From ${esc(origin.label)}`
     : `🚗 ${presets.map(p => esc(p.label)).join(" · ")}`;
-  $("tbl-origin").innerHTML = originSet ? esc(origin.label) : presets.map(p => esc(p.label)).join(" &amp; ");
 
-  const rows = DATA.events.map(e => {
+  const rows = shown.map(e => {
     const p = e.extendedProps;
     const row = past(e) ? "past" : (e.classNames.includes("home") ? "row-home"
                                  : e.classNames.includes("tourney") ? "row-tourney" : "");
@@ -1098,9 +1146,9 @@ function renderSeasonTable() {
     const r0 = (p.results || []).find(r => r.boxscore || r.recap);
     const watch = past(e) ? [r0?.boxscore && `<a href="${url(r0.boxscore)}" target="_blank">box</a>`, r0?.recap && `<a href="${url(r0.recap)}" target="_blank">recap</a>`].filter(Boolean).join(" ") :
                   [p.video && (p.videoUncertain
-                     ? `<a href="${url(p.video)}" target="_blank" title="${esc(p.videoLabel)}">📺?</a>`
-                     : `<a href="${url(p.video)}" target="_blank">📺</a>`),
-                   p.stats ? `<a href="${url(p.stats)}" target="_blank">📊</a>` : p.liveStats ? "📊" : ""]
+                     ? `<a href="${url(p.video)}" target="_blank" title="${esc(p.videoLabel)}">📺?<span class="m-only"> May be streamed</span></a>`
+                     : `<a href="${url(p.video)}" target="_blank" title="Watch">📺<span class="m-only"> Watch</span></a>`),
+                   p.stats ? `<a href="${url(p.stats)}" target="_blank" title="Live stats">📊<span class="m-only"> Live stats</span></a>` : p.liveStats ? "📊" : ""]
                   .filter(Boolean).join(" ");
     return `<tr class="${row}" data-id="${esc(e.id)}"><td class="num c-head">${esc(p.dateLabel)}<span class="m-only"> · ${esc(p.time)} · ${esc(p.site)}</span></td>
       <td class="num d-only">${esc(p.time)}</td><td class="c-game">${game}</td><td class="d-only">${esc(p.site)}</td>
@@ -1164,7 +1212,7 @@ function venuePopup(key) {
   const games = venueGames(key).map(e => {
     const p = e.extendedProps;
     const rc = resultChips(p, { links: false });
-    return `<li class="${new Date(e.end) < now ? "past" : ""}"><span class="gl" data-id="${esc(e.id)}">${esc(p.dateLabel)} · ${esc(p.time)} · ${esc(e.title)}</span>${rc ? " " + rc : ""}</li>`;
+    return `<li class="${endOf(e) < now ? "past" : ""}"><button type="button" class="gl" data-id="${esc(e.id)}">${esc(p.dateLabel)} · ${esc(p.time)} · ${esc(e.title)}</button>${rc ? " " + rc : ""}</li>`;
   }).join("");
   let drive;
   if (origin) {
@@ -1232,8 +1280,9 @@ function showMap() {
       const m = L.circleMarker([v.lat, v.lon], {
         radius: 7 + Math.min(n, 11) * 1.1, color: "#fff", weight: 2, fillColor: COLOR[kind], fillOpacity: .95,
       }).addTo(MAP).bindTooltip(`${v.name} (${n})`);
-      m.bindPopup(() => venuePopup(key), { maxWidth: 320 });
-      m.on("popupopen", e => { wirePopup(key, e.popup.getElement()); highlightSide(key); });
+      // Leaflet redraws an open pop-up without a "popupopen" event, so the buttons are wired with the content.
+      m.bindPopup(() => { const el = document.createElement("div"); el.innerHTML = venuePopup(key); wirePopup(key, el); return el; }, { maxWidth: 320 });
+      m.on("popupopen", () => highlightSide(key));
       markers[key] = m;
     }
     renderMap();
@@ -1241,6 +1290,9 @@ function showMap() {
   }
   setTimeout(() => MAP.invalidateSize(), 0);   // container was hidden until now
 }
+
+/** An open pop-up shows drive times from the old starting point until it is redrawn. */
+function refreshPopup() { Object.values(markers).find(m => m.isPopupOpen())?.getPopup().update(); }
 
 function highlightSide(key) {
   document.querySelectorAll("#map-list .v").forEach(d => d.classList.toggle("on", d.dataset.key === key));
@@ -1251,7 +1303,7 @@ function renderMap() {
   // side list (always kept fresh; cheap)
   const now = new Date();
   const rows = Object.keys(DATA.venues).map(key => {
-    const v = DATA.venues[key], g = venueGames(key), up = g.filter(e => new Date(e.end) >= now);
+    const v = DATA.venues[key], g = venueGames(key), up = g.filter(e => endOf(e) >= now);
     let drive = "";
     if (origin) { const d = drives[key]; drive = d ? `${fmtDur(d.min)} · ${d.mi} mi` : d === null ? "no route" : ""; }
     else {
@@ -1259,7 +1311,7 @@ function renderMap() {
               .filter(Boolean).join(" · ");
     }
     const nextG = up[0]?.extendedProps;
-    return { key, first: (up[0] || g[0]).start, html: `<div class="v" data-key="${esc(key)}">
+    return { key, first: (up[0] || g[0]).start, html: `<div class="v" role="button" tabindex="0" data-key="${esc(key)}">
       <span class="dot" style="background:${COLOR[venueKind(key)]}"></span><b>${esc(v.name)}</b>
       <div class="sub">${g.length} game${g.length > 1 ? "s" : ""}${nextG ? ` · next ${esc(nextG.dateLabel)}` : " · done"}</div>
       <div class="sub">🚗 ${esc(drive)}</div></div>` };
@@ -1269,6 +1321,7 @@ function renderMap() {
     if (!MAP) return;
     const m = markers[d.dataset.key]; MAP.setView(m.getLatLng(), Math.max(MAP.getZoom(), 9)); m.openPopup();
   });
+  $("map-list").querySelectorAll(".v").forEach(d => d.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); d.click(); } });
   if (!MAP) return;
   // origin marker
   if (originMarker) { originMarker.remove(); originMarker = null; }
@@ -1365,6 +1418,7 @@ function fillFromPicker() {
       comboActive = (comboActive + (ev.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
       items.forEach((li, i) => li.setAttribute("aria-selected", String(i === comboActive)));
       items[comboActive]?.scrollIntoView({ block: "nearest" });
+      box.setAttribute("aria-activedescendant", items[comboActive]?.id || "");
     } else if (ev.key === "Escape") { closeCombo(); syncFromPicker(origin); }
   });
   document.addEventListener("click", ev => { if (!$("f-addr").contains(ev.target)) closeCombo(); });
@@ -1380,12 +1434,14 @@ function openCombo(q) {
   }
   if (shown) html += `<li role="option" class="lookup" data-v="lookup" aria-selected="false">🔎 Look up “${esc($("i-addr").value.trim())}”</li>`;
   $("from-list").innerHTML = html;
+  $("from-list").querySelectorAll("li[role=option]").forEach((li, i) => li.id = `from-opt-${i}`);
+  $("i-addr").removeAttribute("aria-activedescendant");
   $("from-list").hidden = !html;
   $("i-addr").setAttribute("aria-expanded", String(!!html));
   comboActive = -1;
   $("from-list").querySelectorAll("li[role=option]").forEach(li => li.onmousedown = ev => { ev.preventDefault(); chooseFrom(li.dataset.v); });
 }
-function closeCombo() { $("from-list").hidden = true; $("i-addr").setAttribute("aria-expanded", "false"); comboActive = -1; }
+function closeCombo() { $("from-list").hidden = true; $("i-addr").removeAttribute("aria-activedescendant"); $("i-addr").setAttribute("aria-expanded", "false"); comboActive = -1; }
 function chooseFrom(v) {
   closeCombo();
   if (v === "lookup") return lookupAddress($("i-addr").value.trim());
@@ -1422,23 +1478,44 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty("--hdr-h"
 // Only a plain team key may become part of the path: "//host" or "../" would load someone else's data.
 const askedTeam = new URLSearchParams(location.search).get("team") || "";
 const wantedTeam = /^[a-z0-9-]{1,20}$/.test(askedTeam) ? askedTeam : "mbb";
+let DATA_DIR = "", DATA_TEXT = "", loadedAt = 0;
 async function loadTeamData() {
   for (const dir of [`${wantedTeam}/`, "mbb/", ""]) {
     const r = await fetch(`${dir}events.json`);
-    if (r.ok) { const data = await r.json(); await loadStats(dir); return data; }
+    if (r.ok) { DATA_DIR = dir; DATA_TEXT = await r.text(); loadedAt = Date.now(); await loadStats(dir); return JSON.parse(DATA_TEXT); }
   }
   throw new Error("no schedule data found");
 }
+// An open page picks up finals by itself: every few minutes while a game's score is due, or when you come back to the tab.
+async function refreshData() {
+  const now = Date.now(), age = now - loadedAt;
+  const due = DATA.events.some(e => !(e.extendedProps.results || []).length && now > startOf(e) && now < +endOf(e) + 6 * 36e5);
+  if (document.hidden || age < (due ? 3 : 15) * 60000) return;
+  loadedAt = now;
+  try {
+    const r = await fetch(`${DATA_DIR}events.json`, { cache: "no-cache" }), text = r.ok ? await r.text() : DATA_TEXT;
+    if (text === DATA_TEXT) return;
+    DATA = JSON.parse(DATA_TEXT = text);
+    await loadStats(DATA_DIR);
+    renderAll(); renderStats(); CAL?.setOption("events", calEvents(DATA.events));
+  } catch { /* offline: try again later */ }
+}
+const EV_COLOR = { home: ["#0b6e3a", "#ffffff"], away: ["#5b6670", "#ffffff"], tourney: ["#c9a227", "#1d2421"], neutral: ["#5b6670", "#ffffff"] };
+const calEvents = events => events.map(e => {
+  const rs = e.extendedProps.results || [];
+  const [color, contrastColor] = EV_COLOR[e.classNames[0]] || EV_COLOR.away;
+  return { ...e, color, contrastColor, className: e.classNames.join(" "),
+           title: rs.length ? `${e.title} · ${rs.map(r => r.label).join(", ")}` : e.title };
+});
 // The calendar is built last and guarded: if its library is blocked, the rest of the site still works.
 function initCalendar(events) {
   // Season range = first of the first game's month .. first of the month after the last game
-  const first = events[0].start.slice(0, 7), lastD = new Date(events.at(-1).end);
+  const first = events[0].start.slice(0, 7), lastD = endOf(events.at(-1));
   const range = { start: `${first}-01`,
                   end: new Date(Date.UTC(lastD.getUTCFullYear(), lastD.getUTCMonth() + 1, 1)).toISOString().slice(0, 10) };
-  const next = events.find(e => new Date(e.end) >= new Date());
+  const next = events.find(e => endOf(e) >= new Date());
   const mobile = window.matchMedia("(max-width: 640px)").matches;
   const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
-  const EV_COLOR = { home: ["#0b6e3a", "#ffffff"], away: ["#5b6670", "#ffffff"], tourney: ["#c9a227", "#1d2421"], neutral: ["#5b6670", "#ffffff"] };
   CAL = new FullCalendar.Calendar($("cal"), {
     colorScheme: darkMq.matches ? "dark" : "light",
     eventClass: "cmbb-ev",
@@ -1450,12 +1527,7 @@ function initCalendar(events) {
     validRange: range,
     height: "auto",
     eventTimeFormat: { hour: "numeric", minute: "2-digit", meridiem: "short" },
-    events: events.map(e => {
-      const rs = e.extendedProps.results || [];
-      const [color, contrastColor] = EV_COLOR[e.classNames[0]] || EV_COLOR.away;
-      return { ...e, color, contrastColor, className: e.classNames.join(" "),
-               title: rs.length ? `${e.title} · ${rs.map(r => r.label).join(", ")}` : e.title };
-    }),
+    events: calEvents(events),
     eventClick(info) { info.jsEvent.preventDefault(); openEvent(info.event); },
   });
   CAL.render();
@@ -1471,7 +1543,7 @@ loadTeamData().then(data => {
   if (data.teamKey && data.teamKey !== "all") {
     $("l-pdf").href = `cuesta-${data.teamKey}-schedule.pdf`;
     $("l-pdf-bw").href = `cuesta-${data.teamKey}-schedule-bw.pdf`;
-  } else { $("l-pdf").hidden = true; $("l-pdf-bw").hidden = true; }
+  } else { $("l-pdf").hidden = true; $("l-pdf-bw").hidden = true; $("l-print").hidden = true; }
   $("l-ics").href = data.ics;
   $("l-readme").href = `${gh}#readme`;
   $("l-ig").outerHTML = (data.teams || []).filter(t => t.instagram && (data.teamKey === "all" || t.key === data.teamKey))
@@ -1485,7 +1557,7 @@ loadTeamData().then(data => {
     const LBL = { MBB: ["👨", "Men"], WBB: ["👩", "Women"], ALL: ["👥", "Both"] };
     const label = t => LBL[t.short] ? `<span class="ti">${LBL[t.short][0]} </span><span class="tl">${LBL[t.short][1]}</span>` : esc(t.short);
     $("teams").innerHTML = data.teams.map(t =>
-      `<button type="button" role="tab" data-team="${esc(t.key)}" class="${t.key === data.teamKey ? "on" : ""}" title="${esc(t.team)}">${label(t)}</button>`).join("");
+      `<button type="button" role="tab" aria-selected="${t.key === data.teamKey}" data-team="${esc(t.key)}" class="${t.key === data.teamKey ? "on" : ""}" title="${esc(t.team)}">${label(t)}</button>`).join("");
     $("teams").hidden = false;
     $("teams").querySelectorAll("button").forEach(b => b.onclick = () => {
       if (b.dataset.team === data.teamKey) return;
@@ -1501,7 +1573,9 @@ loadTeamData().then(data => {
   const BTN = { cal: "m-cal", table: "m-tbl", map: "m-map", stats: "m-stats" };
   const modeFromHash = () => ({ "#calendar": "cal", "#cal": "cal", "#table": "table", "#map": "map", "#stats": "stats" })[location.hash.split("/")[0]] || "table";
   const setMode = (m, { jump = false } = {}) => {
-    for (const k in MODES) { $(MODES[k]).hidden = k !== m; $(BTN[k]).classList.toggle("on", k === m); }
+    for (const k in MODES) { $(MODES[k]).hidden = k !== m; $(BTN[k]).classList.toggle("on", k === m); $(BTN[k]).setAttribute("aria-selected", String(k === m)); }
+    $("next").hidden = m === "map" || m === "stats";         // each view keeps only what it uses
+    $("from").hidden = m === "stats"; $("legend").hidden = m !== "table" && m !== "cal";
     history.replaceState(null, "", location.pathname + location.search + (m === "table" ? "" : m === "stats" ? stHash() : `#${m === "cal" ? "calendar" : m}`));
     if (m === "map") {
       try { showMap(); } catch (err) { console.warn(err); $("map").textContent = "The map couldn't load (its library may be blocked on this network)."; }
@@ -1510,7 +1584,7 @@ loadTeamData().then(data => {
     if (jump) {
       // Jump now, and again once the newly shown view has laid out (the calendar/map render
       // asynchronously, so at first the page may be too short to scroll to it).
-      const el = $(MODES[m]), smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const el = m === "table" || m === "cal" ? $(MODES[m]) : document.querySelector("main"), smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       const go = () => el.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
       requestAnimationFrame(go);
       setTimeout(() => {
@@ -1522,13 +1596,16 @@ loadTeamData().then(data => {
   for (const k in BTN) $(BTN[k]).onclick = () => setMode(k, { jump: true });
   jumpToEvent = id => {
     setMode("table");
-    const tr = $("tbl-b").querySelector(`tr[data-id="${CSS.escape(id)}"]`);
+    const row = () => $("tbl-b").querySelector(`tr[data-id="${CSS.escape(id)}"]`);
+    if (!row()) setGames("all");
+    const tr = row();
     if (!tr) return;
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => tr.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" }));
     tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
   };
-  setInterval(renderNext, 60000);   // Now -> Final -> Next up without a reload   // taps jump; page load / hash don't
+  setInterval(() => { renderNext(); refreshData(); }, 60000);   // Now -> Final -> Next up without a reload
+  document.addEventListener("visibilitychange", refreshData);
   ST = stFromHash();
   setMode(modeFromHash());
   addEventListener("hashchange", () => { ST = stFromHash(); setMode(modeFromHash()); renderStats(); });

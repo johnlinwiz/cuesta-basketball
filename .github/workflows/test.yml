@@ -19,8 +19,14 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - name: Unit tests (saved 2025-26 pages and feeds, no network)
-        run: python -m pytest tests/unit -q
+        run: python -m pytest tests/unit -q --cov --cov-report=
       - name: Install headless Chromium + WebKit (Safari engine, for the iPhone header test)
         run: python -m playwright install --with-deps chromium webkit
       - name: Browser tests (docs/index.html; CDN, OpenStreetMap and OSRM faked)
-        run: python -m pytest tests/e2e -q
+        env:
+          JS_COVERAGE: ${{ runner.temp }}/jscov
+        run: mkdir -p "$JS_COVERAGE" && python -m pytest tests/e2e -q --cov --cov-append --cov-report=
+      - name: Line coverage (fails below 99%)
+        run: |
+          python -m coverage report --show-missing --skip-covered --fail-under=99
+          python tests/e2e/jscov.py "$RUNNER_TEMP/jscov" 99

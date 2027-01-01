@@ -8,7 +8,7 @@ PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PW_IMAGE ?= mcr.microsoft.com/playwright/python:v$(shell sed -n 's/^playwright==//p' requirements-dev.txt)-noble
 PYBOOT ?= $(shell command -v python3.12 || command -v python3.13 || command -v python3.14 || echo python3)
 
-.PHONY: build drive issues feed results poster daily serve all dev dev-uv test e2e e2e-docker test-all
+.PHONY: build drive issues feed results poster daily serve all dev dev-uv test e2e e2e-docker test-all coverage
 build:            ## regenerate README, CALENDAR.md, venues.geojson, docs/
 	$(PY) scripts/build.py
 drive:            ## recompute drive times (OSRM) after editing venues
@@ -38,3 +38,6 @@ e2e-docker:       ## browser tests in Playwright's Docker image (hosts whose lib
 	docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -e PIP_DISABLE_PIP_VERSION_CHECK=1 -v "$(CURDIR)":/w -w /w $(PW_IMAGE) \
 	  sh -c 'pip install -q --user --no-warn-script-location -r requirements-dev.txt && python -m pytest tests/e2e -q -p no:cacheprovider'
 test-all: test e2e
+coverage:         ## both suites with line coverage of scripts/ and of the page's own script (lists what is missed)
+	d=$$(mktemp -d) && JS_COVERAGE=$$d $(PY) -m pytest tests -q --cov --cov-report=term-missing:skip-covered --cov-fail-under=99 && \
+	  $(PY) tests/e2e/jscov.py $$d 99

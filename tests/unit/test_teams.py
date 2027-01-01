@@ -94,9 +94,9 @@ def test_sync_never_touches_the_other_teams_issues(two_teams, monkeypatch):
     monkeypatch.setattr(sync_issues, "today_pt", lambda: dt.date(2000, 1, 1))     # every fixture game is "future"
     mbb_id = common.load("mbb")[3][0].id                                # a real game on the fixture schedule
     wbb_id = "wbb-" + mbb_id                                            # the same game on the WBB schedule
-    fake.issues[7] = {"number": 7, "state": "open", "title": "old",
+    fake.issues[7] = {"number": 7, "state": "open", "title": "old", "user": {"login": "github-actions[bot]"},
                       "body": f"<!-- event-id: {wbb_id} -->\n<!-- team: wbb -->"}
-    fake.issues[8] = {"number": 8, "state": "open", "title": "old",   # pre-multi-team issue: no team marker
+    fake.issues[8] = {"number": 8, "state": "open", "title": "old", "user": {"login": "github-actions[bot]"},   # pre-multi-team issue: no team marker
                       "body": f"<!-- event-id: {mbb_id} -->"}
     sync_issues.main()
     mbb = json.loads((two_teams / "data/teams/mbb/issues.json").read_text())

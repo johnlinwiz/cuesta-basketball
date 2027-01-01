@@ -1,4 +1,5 @@
 """docs/index.html in a real (headless Chromium) browser, against faked network services."""
+import copy
 import hashlib
 import base64
 import json
@@ -12,6 +13,13 @@ from pagetools import fmt_dur, horizontal_overflow, pinch, text_size
 
 VIEWS = {"table": "#view-tbl", "cal": "#view-cal", "map": "#view-map", "stats": "#view-stats"}
 BUTTONS = {"table": "#m-tbl", "cal": "#m-cal", "map": "#m-map", "stats": "#m-stats"}
+
+
+def text_button(page, which):
+    """Text size lives in the ☰ menu."""
+    if not page.locator(f"#ts-{which}").is_visible():
+        page.click("#menu summary")
+    page.click(f"#ts-{which}")
 
 
 def choose_from(page, value):
@@ -101,23 +109,23 @@ def test_details_dialog_fits_on_a_phone(make_page):
 def test_text_size_buttons(make_page):
     page, _ = make_page(mobile=True)
     assert text_size(page) == ["", None]
-    page.click("#ts-up")
+    text_button(page, "up")
     assert text_size(page) == ["115%", "115"]
     expect(page.locator("#ts-badge")).to_have_text("Text 115%")
-    page.click("#ts-up")
+    text_button(page, "up")
     assert text_size(page) == ["130%", "130"]
     expect(page.locator("#ts-up")).to_be_disabled()
     for _ in range(3):                                      # 130 -> 115 -> 100 -> 90
-        page.click("#ts-down")
+        text_button(page, "down")
     assert text_size(page) == ["90%", "90"]
     expect(page.locator("#ts-down")).to_be_disabled()
-    page.click("#ts-up")
+    text_button(page, "up")
     assert text_size(page) == ["", "100"]                   # 100% clears the inline style
 
 
 def test_text_size_survives_reload(make_page):
     page, _ = make_page(mobile=True)
-    page.click("#ts-up")
+    text_button(page, "up")
     page.reload()
     page.wait_for_selector("#tbl-b tr")
     assert text_size(page) == ["115%", "115"]
@@ -149,7 +157,7 @@ def test_pinch_in_and_clamping(make_page):
     assert text_size(page) == ["80%", "80"]
     pinch(page, "#next", [100, 400])                      # way out -> clamped at 160%
     assert text_size(page) == ["160%", "160"]
-    page.click("#ts-down")                                # buttons step from wherever the pinch left it
+    text_button(page, "down")                                # buttons step from wherever the pinch left it
     assert text_size(page) == ["130%", "130"]
 
 
@@ -391,7 +399,7 @@ def test_header_does_not_move_when_the_team_title_changes(make_page, events_json
         page.set_viewport_size({"width": width, "height": 800})
         page.wait_for_timeout(100)
         geo.append(page.evaluate("""() => [document.querySelector('header').getBoundingClientRect().height,
-            ...['#teams', '.views', '.ts', '#menu'].map(s => { const r = document.querySelector(s).getBoundingClientRect();
+            ...['#teams', '.views', '#menu'].map(s => { const r = document.querySelector(s).getBoundingClientRect();
                 return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; })]"""))
         assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert geo[0] == geo[1] == geo[2], geo
@@ -463,6 +471,9 @@ def test_view_buttons_jump_to_the_view(make_page, mobile):
                 if (now - t > 600 || now - t0 > 10000) { clearInterval(id); done(); } }, 50); })""")
         m = page.evaluate(f"""() => ({{ top: document.querySelector('{view}').getBoundingClientRect().top, y: scrollY,
             atBottom: document.documentElement.scrollHeight - innerHeight - scrollY < 2 }})""")
+        if btn == "#m-map":                 # nothing but the drive box above the map: already in view
+            assert m["top"] < hdr + 90, m
+            continue
         assert m["y"] > 0 or m["atBottom"], f"{btn}: page did not scroll ({m})"   # (or it already fits on screen)
         assert m["atBottom"] or hdr - 1 <= m["top"] <= hdr + 20, f"{btn}: {view} top {m['top']:.0f}px, header {hdr:.0f}px ({m})"
 
@@ -502,7 +513,7 @@ def test_final_stays_up_tonight_then_next_game(make_page):
 
 
 def test_next_up_buttons(make_page):
-    page, _ = make_page(mobile=False, hash="#map")
+    page, _ = make_page(mobile=False, hash="#calendar")
     page.click("#next [data-nx=open]")
     expect(page.locator("#dlg #d-title")).to_contain_text("Diablo Valley")
     page.keyboard.press("Escape")
@@ -512,3 +523,201 @@ def test_next_up_buttons(make_page):
     expect(row).to_have_count(1)
     expect(row).to_contain_text("Diablo Valley")
     expect(row).to_be_in_viewport()
+
+
+# ---------------------------------------------------------------- menus
+def rows(page):
+    return page.locator("#tbl-b tr button.link").all_inner_texts()
+
+
+def test_games_open_on_what_is_next(make_page):
+    page, _ = make_page(mobile=True, games=None)                           # a new visitor, Nov 5
+    assert "Diablo Valley" in rows(page)[0]                                # not October's first scrimmage
+    on = page.locator("[data-g].on")
+    expect(on).to_contain_text("Upcoming")
+    page.click("[data-g=past]")
+    assert "Monterey Peninsula" in rows(page)[0]                           # latest result first
+    expect(page.locator("#tbl-b tr:not(.past)")).to_have_count(0)
+    page.reload()
+    expect(on).to_contain_text("Played")                                   # kept for this visit
+    page.click("[data-g=all]")
+    n = [int(t.split()[-1]) for t in page.locator("[data-g]").all_inner_texts()]
+    assert n[0] + n[1] == n[2] == len(rows(page))
+
+
+def test_season_over_shows_results(make_page):
+    page, _ = make_page(mobile=True, games=None, now="2027-06-01T12:00:00-07:00")
+    expect(page.locator("[data-g].on")).to_contain_text("Played")
+    assert rows(page)
+
+
+def test_show_in_list_finds_a_filtered_out_game(make_page):
+    page, _ = make_page(mobile=False, games="past")
+    page.click("#next [data-nx=jump]")
+    expect(page.locator("#tbl-b tr.flash")).to_contain_text("Diablo Valley")
+
+
+@pytest.mark.parametrize("button, shown", [("#m-tbl", {"next", "from", "legend"}), ("#m-cal", {"next", "from", "legend"}),
+                                           ("#m-map", {"from"}), ("#m-stats", set())])
+def test_each_view_shows_only_what_it_uses(make_page, button, shown):
+    page, _ = make_page(mobile=True)
+    page.click(button)
+    assert {i for i in ("next", "from", "legend") if page.locator(f"#{i}").is_visible()} == shown
+    assert page.eval_on_selector_all(".views [aria-selected=true]", "els => els.map(e => '#' + e.id)") == [button]
+
+
+def test_phone_tabs_have_words(make_page):
+    page, _ = make_page(mobile=True)
+    assert [t.split()[-1] for t in page.locator(".views button").all_inner_texts()] == ["Games", "Calendar", "Map", "Stats"]
+
+
+def test_menu_closes_by_itself(make_page):
+    page, _ = make_page(mobile=True)
+    page.click("#menu summary"); expect(page.locator("#l-ics")).to_be_visible()
+    page.keyboard.press("Escape"); expect(page.locator("#l-ics")).to_be_hidden()
+    page.click("#menu summary"); page.mouse.click(20, 600); expect(page.locator("#l-ics")).to_be_hidden()
+
+
+# ---------------------------------------------------------------- all-day events, fresh scores, keyboard
+@pytest.mark.parametrize("now, tag", [("2026-12-16T12:00", "In 2 days"), ("2026-12-17T12:00", "Tomorrow"), ("2026-12-17T18:00", "Tomorrow"),
+                                      ("2026-12-18T00:30", "🔴 Now"), ("2026-12-20T20:00", "🔴 Now"), ("2026-12-21T00:30", None)])
+def test_tournament_days_are_pacific_days(make_page, now, tag):
+    """A bare date parsed as UTC starts (and ends) at 4 PM the day before."""
+    page, _ = make_page(mobile=False, now=now + ":00-08:00")
+    nx = page.locator("#next .nx", has_text="Delta Tournament")
+    if tag:
+        expect(nx).to_contain_text(tag)
+        expect(page.locator("#tbl-b tr.past", has_text="Delta Tournament")).to_have_count(0)
+    else:
+        expect(nx).to_have_count(0)
+        expect(page.locator("#tbl-b tr.past", has_text="Delta Tournament")).to_have_count(1)
+
+
+def test_open_page_picks_up_the_final(make_page, events_json):
+    data = json.loads(json.dumps(events_json))
+    page, net = make_page(mobile=False, hash="#calendar", now="2026-11-07T17:30:00-08:00", data=data)    # 3 PM game, just over
+    expect(page.locator("#next .nx").first).to_contain_text("Waiting for the final score")
+    fresh = json.loads(json.dumps(data))
+    next(e for e in fresh["events"] if "Diablo" in e["title"])["extendedProps"]["results"] = [
+        {"label": "W 72-65", "outcome": "W", "opponent": None, "boxscore": None, "recap": None}]
+    net.events_json = fresh
+    page.evaluate("loadedAt = 0; refreshData()")
+    expect(page.locator("#next .nx").first).to_contain_text("W 72-65")
+    expect(page.locator("#cal")).to_contain_text("W 72-65")
+    n = len([r for r in net.requests if "events.json" in r])
+    page.evaluate("refreshData()")                                         # just loaded: no extra request
+    page.wait_for_timeout(100)
+    assert len([r for r in net.requests if "events.json" in r]) == n
+
+
+def test_keyboard_focus_survives_the_minute_tick(make_page):
+    page, _ = make_page(mobile=False)
+    page.focus("#next [data-nx=open]")
+    page.evaluate("renderNext()")
+    assert page.evaluate("document.activeElement.dataset.nx") == "open"
+
+
+def test_drive_from_suggestions_are_announced(make_page):
+    page, _ = make_page(mobile=False)
+    page.focus("#i-addr"); page.keyboard.press("ArrowDown")
+    active = page.get_attribute("#i-addr", "aria-activedescendant")
+    assert page.get_attribute(f"#{active}", "aria-selected") == "true"
+    page.keyboard.press("Escape")
+    assert page.get_attribute("#i-addr", "aria-activedescendant") is None
+
+
+def test_map_works_from_the_keyboard(make_page):
+    page, _ = make_page(mobile=False, hash="#map")
+    page.focus("#map-list .v >> nth=0"); page.keyboard.press("Enter")
+    page.locator(".leaflet-popup button.gl").first.click()
+    expect(page.locator("#dlg")).to_be_visible()
+
+
+def test_team_tabs_say_which_is_selected(make_page, events_json):
+    page, _ = make_page(mobile=False, data=two_team(events_json, "wbb"))
+    assert page.eval_on_selector_all("#teams [aria-selected=true]", "els => els.map(e => e.dataset.team)") == ["wbb"]
+
+
+# ---------------------------------------------------------------- location, routes, failures
+def test_my_location(make_page):
+    page, _ = make_page(mobile=True)
+    page.context.grant_permissions(["geolocation"]); page.context.set_geolocation({"latitude": 34.1, "longitude": -118.1})
+    choose_from(page, "geo")
+    expect(page.locator("#from-status")).to_have_text("From Testville")       # the fake reverse lookup's city
+    expect(page.locator("#i-addr")).to_have_value("📍 Testville")
+
+
+def test_my_location_refused_or_missing(make_page):
+    page, _ = make_page(mobile=True)
+    page.evaluate("() => { navigator.geolocation.getCurrentPosition = (ok, no) => no({ message: 'denied' }); }")
+    choose_from(page, "geo")
+    expect(page.locator("#from-status")).to_contain_text("Location blocked (denied)")
+    page.evaluate("Object.defineProperty(navigator, 'geolocation', { value: undefined, configurable: true })")
+    choose_from(page, "geo")
+    expect(page.locator("#from-status")).to_contain_text("isn't available")
+
+
+def test_route_on_the_map(make_page):
+    page, _ = make_page(mobile=False, hash="#map")
+    page.locator("#map-list .v").first.click()
+    page.locator(".leaflet-popup button[data-route]").first.click()           # from Pasadena / SLO
+    expect(page.locator("#route-info")).to_contain_text("1h 30m")
+    choose_from(page, "o:slo")                                                # the pop-up is still open: it follows
+    expect(page.locator(".leaflet-popup button[data-route=me]")).to_be_visible()
+    expect(page.locator("#route-info")).to_have_text("")                      # the old line no longer applies
+    page.locator("#map-list .v").first.click()                                # same gym again: redrawn, buttons still work
+    page.click(".leaflet-popup button[data-route=me]")                        # from the chosen place; replaces the first line
+    expect(page.locator("#route-info")).to_contain_text("live Google directions")
+    page.click("#clear-route")
+    expect(page.locator("#clear-route")).to_have_count(0)
+
+
+def test_routing_service_down(make_page):
+    page, _ = make_page(mobile=False, hash="#map")
+    page.evaluate("const f = fetch; window.fetch = (u, ...a) => String(u).includes('osrm') ? Promise.reject(new Error('down')) : f(u, ...a)")
+    choose_from(page, "o:slo")
+    expect(page.locator("#from-status")).to_contain_text("Couldn't compute routes (down)")
+    page.locator("#map-list .v").first.click()
+    page.locator(".leaflet-popup button[data-route]").first.click()
+    expect(page.locator("#route-info")).to_contain_text("Route failed (down)")
+
+
+def test_schedule_that_cannot_load_says_so(make_page):
+    page, _ = make_page(mobile=True, init_script="const f = fetch; window.fetch = (u, ...a) => String(u).includes('events.json') ? Promise.resolve(new Response('', { status: 404 })) : f(u, ...a)")
+    expect(page.locator("#next")).to_contain_text("couldn't load")
+
+
+def test_refresh_survives_being_offline(make_page):
+    page, _ = make_page(mobile=True)
+    before = page.locator("#next").inner_text()
+    page.evaluate("window.fetch = () => Promise.reject(new Error('offline')); loadedAt = 0; refreshData()")
+    page.wait_for_timeout(100)
+    assert page.locator("#next").inner_text() == before
+
+
+def test_switching_team_keeps_the_view(make_page, events_json):
+    page, _ = make_page(mobile=True, hash="#stats/sort=reb", data=two_team(events_json, "mbb"))
+    page.click("#teams [data-team=mbb]")                                      # already there: nothing happens
+    assert "team=mbb" in page.url and "sort=reb" in page.url
+    page.click("#teams [data-team=wbb]")
+    page.wait_for_url(re.compile(r"\?team=wbb#stats$"))
+
+
+def test_team_switch_goes_to_the_other_teams_page(make_page, events_json):
+    """Like the test above, but the page is kept (navigation refused), so the script's own steps are seen."""
+    page, _ = make_page(mobile=True, hash="#map", data=two_team(events_json, "mbb"))
+    asked = []
+    page.route("**/?team=wbb*", lambda r: (asked.append(r.request.url), r.fulfill(status=204)))
+    page.click("#teams [data-team=mbb]")
+    assert not asked
+    page.evaluate("document.querySelector('#teams [data-team=wbb]').click()")  # page.click would wait for the refused page
+    page.wait_for_timeout(300)
+    assert len(asked) == 1
+
+
+def test_stream_that_may_not_happen_is_marked(make_page, events_json):
+    data = copy.deepcopy(events_json)
+    for e in data["events"]:
+        e["extendedProps"].update(video="https://v.example/c", videoUncertain=True, videoLabel="Host channel (may not be streamed)")
+    page, _ = make_page(mobile=True, data=data)
+    expect(page.locator("#tbl-b a", has_text="May be streamed").first).to_be_visible()

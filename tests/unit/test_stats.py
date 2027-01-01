@@ -14,6 +14,7 @@ import gh
 from fetch_stats import box_is_complete, normalize_game, parse_box, parse_roster, season_totals
 from test_issues import FakeGitHub
 
+PARTIAL_BOX = lambda lines: [{**l, **{k: 0 for k in fetch_stats.PARTIAL_KEYS}} for l in lines]   # points-only box
 FIX = pathlib.Path(__file__).resolve().parents[1] / "fixtures" / "stats"
 page = lambda name: (FIX / name).read_text()
 

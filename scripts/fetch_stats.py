@@ -29,6 +29,7 @@ SPLIT = {"fg": ("fgm", "fga"), "fg3": ("fg3m", "fg3a"), "ft": ("ftm", "fta")}
 TOTALS = ["min", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "to", "pf", "pts"]
 ROSTER_MAX_AGE = dt.timedelta(hours=24)
 MIN_ROSTER = 5
+SETTLED_DAYS = dt.timedelta(days=3)
 SCRIMMAGE_RETRY_DAYS = dt.timedelta(days=7)   # rarely scored: don't keep asking
 RETRY_DAYS = dt.timedelta(days=21)      # tournament hosts can take weeks to enter a box score (Dec 2026)
 
@@ -145,7 +146,7 @@ def parse_roster(page):
     return uniq
 
 
-def box_is_complete(lines, e, over=True):
+def box_is_complete(lines, e, over=True, settled=False):
     """Only cache a box score once it is final: players' points must add up to Cuesta's score.
 
     Presto sometimes publishes a box score before the stats are entered (all zeros, or template
@@ -158,7 +159,8 @@ def box_is_complete(lines, e, over=True):
     pts = sum(l.get("pts", 0) for l in lines)
     us = (e.result or {}).get("us") if e.result and "outcome" in e.result else None
     if us is not None and not (e.result or {}).get("forfeit"):
-        return (pts == us, f"player points {pts} vs final score {us}")
+        # days later a point or two that no player got credit for is how the book stands, not work in progress
+        return (pts == us or (settled and 0 < pts and abs(pts - us) <= 3), f"player points {pts} vs final score {us}")
     if not over:
         return False, f"player points {pts}, no final score yet"
     return (pts > 0, f"player points {pts}")
@@ -224,7 +226,9 @@ def run(team, force=False):
     on_disk = stats_path.read_text() if stats_path.exists() else ""
     prev = json.loads(on_disk) if on_disk else {}
     today = today_pt()
-    finished = [e for e in events if e.end_date <= today]
+    # (A multi-day event has no box score of its own: "Redwoods Tournament" must not grab the day-1 Redwoods game.)
+    finished = [e for e in events if e.end_date <= today and e.end_date == e.date]
+    settled = lambda e: today - e.end_date >= SETTLED_DAYS
     # Fetched until complete: missing, saved without minutes, or partial (points only - the stat crew often
     # finishes the box later: rebounds, assists, minutes). Left alone RETRY_DAYS after the game (--force re-reads).
     def retrying(e):
@@ -236,7 +240,7 @@ def run(team, force=False):
         if not f.exists():
             return True
         g = normalize_game(json.loads(f.read_text()))
-        return not g["minutes"] or g["partial"] or not box_is_complete(g["lines"], e)[0]   # or the final disagrees
+        return not g["minutes"] or g["partial"] or not box_is_complete(g["lines"], e, settled=settled(e))[0]   # or the final disagrees
     missing = [e for e in finished if force or (retrying(e) and provisional(e))]
     stamp = roster_stamp(team)
     roster_age = dt.datetime.now(TZ) - dt.datetime.fromisoformat(stamp.read_text().strip()) if stamp.exists() else None
@@ -255,7 +259,7 @@ def run(team, force=False):
             except Exception as err:                  # one bad page never blocks the other games or the roster
                 print(f"::warning::{team}: box score {e.id} skipped: {err}")
                 continue
-            ok, why = box_is_complete(lines, e, over=e.end_date < today)
+            ok, why = box_is_complete(lines, e, over=e.end_date < today, settled=settled(e))
             if not ok:
                 print(f"{team}: box score {e.id} not final yet ({why}); will retry")
                 continue
@@ -279,7 +283,9 @@ def run(team, force=False):
             except Exception as err:
                 print(f"::warning::{team} roster skipped: {err}")
 
-    games = sorted((normalize_game(json.loads(p.read_text())) for p in box_dir.glob("*.json")), key=lambda g: g["date"])
+    current = {e.id for e in events}                  # a renamed/moved game's old file would count it twice
+    games = sorted((normalize_game(json.loads(p.read_text())) for p in box_dir.glob("*.json")
+                    if p.stem in current), key=lambda g: g["date"])
     exclude = {e.id for e in events if e.type == "scrimmage"}
     out = {"roster": prev.get("roster", []), "games": games, "season": season_totals(games, exclude)}
     new = json.dumps(out, indent=1) + "\n"

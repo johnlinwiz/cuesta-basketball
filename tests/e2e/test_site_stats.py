@@ -25,6 +25,16 @@ def cell(page, name, col):
     return row.locator("td").nth(COL[col])
 
 
+def view(page):
+    """The stat view picked in "Show"."""
+    return page.eval_on_selector("#st-view", "s => s.selectedOptions[0].textContent")
+
+
+def filters(page):
+    if page.locator("#st-filters").is_hidden():
+        page.click("#st-more")
+
+
 def stats_url(page):
     return page.evaluate("location.hash")
 
@@ -77,6 +87,7 @@ def test_filters_and_shareable_url(make_page):
     expect(page.locator("#st-site")).to_have_value("home")
     expect(page.locator("#st-body h2")).to_contain_text("1 game")
     assert season_names(page)[0] == "Cy Guard" and cell(page, "Ann Star", "pts").inner_text() == "30.0"
+    filters(page)
     expect(page.locator("#st-reset")).to_be_visible()
     page.select_option("#st-site", "all")
     page.select_option("#st-role", "starter")
@@ -89,16 +100,30 @@ def test_filters_and_shareable_url(make_page):
     expect(page.locator("#st-body")).to_contain_text("No games match these filters.")
 
 
-def test_column_groups(make_page):
+def test_each_view_brings_its_columns(make_page):
     page, _ = make_page(mobile=False, hash="#stats")
-    page.click("[data-st-cols=shoot]")
-    expect(page.locator("table.season thead")).to_contain_text("eFG%")
+    page.select_option("#st-view", "scoring")
     expect(page.locator("table.season thead")).to_contain_text("FTM-A")
-    page.click("[data-st-cols=adv]")                                   # no Pts column: re-sorts by Pts/40
+    page.select_option("#st-view", "efficiency")
+    expect(page.locator("table.season thead")).to_contain_text("eFG%")
+    page.select_option("#st-view", "per40")
     expect(page.locator("table.season th.on")).to_have_text("Pts/40")
-    assert "cols=adv" in stats_url(page) and "sort=pts40" in stats_url(page)
-    page.click("[data-st-cols=reb]")
-    expect(page.locator("table.season thead")).to_contain_text("OReb")
+    assert "view=per40" in stats_url(page)
+
+
+def test_filters_fold_away_but_say_when_active(make_page):
+    page, _ = make_page(mobile=True, hash="#stats")
+    expect(page.locator("#st-filters")).to_be_hidden()
+    expect(page.locator("#st-more")).to_have_text("Filters")
+    filters(page)
+    expect(page.locator("#st-more")).to_have_attribute("aria-expanded", "true")
+    page.select_option("#st-site", "home"); page.select_option("#st-role", "starter")
+    expect(page.locator("#st-more")).to_have_text("Filters · 2")
+    page.click("#st-more")
+    expect(page.locator("#st-filters")).to_be_hidden()
+    expect(page.locator("#st-more")).to_have_text("Filters · 2")
+    top = page.locator("#st-body").bounding_box()["y"]
+    assert top < 260, f"stats start {top:.0f}px down a phone screen"
 
 
 def test_leaders(make_page):
@@ -176,7 +201,7 @@ def test_follow_a_player(make_page):
     seq = page.locator("#tbl-b tr", has=page.locator("button.link", has_text="Sequoias"))
     expect(seq.locator(".box-lines .me")).to_have_text("⭐ Cy Guard: 5 pts · 9 reb · 0 ast")   # no minutes recorded
     page.reload()                                                        # remembered on this device
-    page.locator("#next:not(:has-text('Loading'))").wait_for()
+    page.locator("#next:not(:has-text('Loading'))").wait_for(state="attached")
     expect(page.locator("#tbl-b .box-lines .me").first).to_contain_text("Cy Guard")
     page.click("#tbl-b button.link:has-text('Gavilan')")                 # unfollow from the game pop-up
     expect(page.locator("#dlg table.box tr.fol")).to_contain_text("Cy Guard")
@@ -271,31 +296,30 @@ def test_own_follows_add_to_featured(make_page, stats_json):
     page.click(".spot:has-text('Ann Star') button.star")
     expect(page.locator(".spot")).to_have_count(1)
     page.reload()
-    page.locator("#next:not(:has-text('Loading'))").wait_for()
+    page.locator("#next:not(:has-text('Loading'))").wait_for(state="attached")
     expect(page.locator(".spot")).to_contain_text("Cy Guard")
     expect(page.locator(".spot")).to_have_count(1)
 
 def test_stat_views(make_page):
     page, _ = make_page(mobile=False, hash="#stats")
-    chips = page.locator("#st-views button")
-    expect(chips.first).to_have_text("📋 Overview")                          # no featured player: no "Best for"
-    expect(page.locator("#st-views button.on")).to_have_text("📋 Overview")
-    page.click("#st-views [data-st-view=rebounding]")
+    expect(page.locator("#st-view option").first).to_have_text("📋 Overview")                          # no featured player: no "Best for"
+    assert view(page) == "📋 Overview"
+    page.select_option("#st-view", "rebounding")
     assert stats_url(page).startswith("#stats/view=rebounding")
     expect(page.locator("table.season th.on")).to_have_text("Reb")
     expect(page.locator("table.season thead")).to_contain_text("OReb")
     expect(page.locator("#st-body h2")).to_contain_text("💪 Rebounding")
     assert season_names(page)[0] == "Cy Guard"
-    page.click("#st-views [data-st-view=bench]")                           # a filter preset
+    page.select_option("#st-view", "bench")                           # a filter preset
     expect(page.locator("#st-role")).to_have_value("bench")
     expect(page.locator("#st-body h2")).to_contain_text("only games off the bench")
     page.click("[data-st-mode=tot]")                                       # mode keeps the view
-    expect(page.locator("#st-views button.on")).to_have_text("🪑 Bench")
+    assert view(page) == "🪑 Bench"
     page.click("table.season th[data-col=ast]")                            # a manual change -> Custom
-    expect(page.locator("#st-views button.on")).to_have_text("✎ Custom")
+    assert view(page) == "✎ Custom"
     expect(page.locator("#st-role")).to_have_value("bench")                # ...starting from what was shown
     page.reload()
-    page.locator("#next:not(:has-text('Loading'))").wait_for()
+    page.locator("#next:not(:has-text('Loading'))").wait_for(state="attached")
     expect(page.locator("table.season th.on")).to_have_text("Ast")         # the link reopens it
 
 
@@ -310,16 +334,14 @@ def with_extra(stats_json, **kw):
 def test_featured_player_gets_their_best_view(make_page, stats_json):
     """Bo Bench never played; Cy Guard: 2nd of 2 in points, 1st in rebounds -> Rebounding."""
     page, _ = make_page(mobile=False, hash="#stats", stats=with_extra(stats_json, featured=["Cy Guard"]))
-    best = page.locator("#st-views [data-st-view=auto]")
-    expect(best).to_have_text("⭐ Best for Cy")
-    expect(best).to_have_class("on")
+    assert view(page) == "⭐ Best for Cy"
     expect(page.locator("#st-body h2")).to_contain_text("💪 Rebounding — best for Cy Guard: 1st of 3 in Reb")
     expect(page.locator(".spot .sp-best")).to_contain_text("Best view: 💪 Rebounding")
     assert stats_url(page) == "#stats"                                     # auto isn't written into the link
-    page.click("#st-views [data-st-view=overview]")
+    page.select_option("#st-view", "overview")
     expect(page.locator("#st-body h2")).to_contain_text("📋 Overview")
     page.click(".spot .sp-best button")                                    # back to the player's best view
-    expect(page.locator("#st-views button.on")).to_have_text("💪 Rebounding")
+    assert view(page) == "💪 Rebounding"
 
 
 def test_best_view_needs_half_the_players_games(make_page, stats_json):
@@ -337,12 +359,12 @@ def test_team_switch_opens_stats_on_the_default_view(make_page, events_json, sta
     from test_site import two_team
     page, net = make_page(mobile=False, hash="#stats/view=defense", data=two_team(events_json, "mbb"),
                           stats={**stats_json, "featured": ["Cy Guard"]})
-    expect(page.locator("#st-views button.on")).to_have_text("🛡️ Defense")
+    assert view(page) == "🛡️ Defense"
     net.events_json = two_team(events_json, "wbb")
     page.locator("#teams button").nth(1).click()
     page.wait_for_url(re.compile(r"\?team=wbb#stats$"))
-    page.locator("#next:not(:has-text('Loading'))").wait_for()
-    expect(page.locator("#st-views button.on")).to_have_text("⭐ Best for Cy")
+    page.locator("#next:not(:has-text('Loading'))").wait_for(state="attached")
+    assert view(page) == "⭐ Best for Cy"
 
 
 
@@ -381,3 +403,31 @@ def test_points_only_box_score(make_page, stats_json):
     page.click("#tbl-b button.link:has-text('Sequoias')")
     expect(page.locator("#dlg")).to_contain_text("only points and shooting have been entered")
     expect(page.locator("#dlg table.box tbody tr").first.locator("td").nth(4)).to_have_text("—")
+
+
+def test_columns_sort_from_the_keyboard(make_page):
+    page, _ = make_page(mobile=False, hash="#stats")
+    page.focus("th[data-col=reb] button"); page.keyboard.press("Enter")
+    expect(page.locator("table.season th[data-col=reb]")).to_have_attribute("aria-sort", "descending")
+    assert page.evaluate("document.activeElement.closest('th')?.dataset.col") == "reb"      # still there: Enter again reverses
+    page.keyboard.press("Enter")
+    expect(page.locator("table.season th[data-col=reb]")).to_have_attribute("aria-sort", "ascending")
+
+
+@pytest.mark.parametrize("bad", ["sort=constructor", "cols=constructor", "view=toString"])
+def test_mistyped_stats_link_still_opens(make_page, bad):
+    page, _ = make_page(mobile=False, hash=f"#stats/{bad}")
+    assert season_names(page)[0] == "Ann Star"
+    page.click("#m-cal"); expect(page.locator("#cal .cmbb-ev").first).to_be_visible()
+
+
+def test_unconfirmed_home_game_counts_as_home(make_page, events_json):
+    data = json.loads(json.dumps(events_json))
+    next(e for e in data["events"] if "Sequoias" in e["title"])["extendedProps"]["site"] = "Home?"
+    page, _ = make_page(mobile=False, hash="#stats/site=home", data=data)
+    assert cell(page, "Ann Star", "pts").inner_text() == "30.0"
+
+
+def test_stats_that_fail_to_load_say_so(make_page):
+    page, _ = make_page(mobile=False, hash="#stats", stats={"broken": True, "games": 5})
+    expect(page.locator("#st-body")).to_contain_text("couldn't load")

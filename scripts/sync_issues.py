@@ -130,7 +130,7 @@ def sync_team(key, all_issues, default_team):
     existing, current = {}, {}
     for iss in all_issues:
         body = iss.get("body") or ""
-        if "<!-- event-id: " in body and "pull_request" not in iss:
+        if "<!-- event-id: " in body and "pull_request" not in iss and gh.ours(iss):
             if key and team_of(body, default_team) != key:
                 continue                              # another team's issue: never touch it
             eid = body.split("<!-- event-id: ", 1)[1].split(" -->", 1)[0]
@@ -146,6 +146,9 @@ def sync_team(key, all_issues, default_team):
             if not up_to_date(current[n], payload):    # runs on every active job: only touch what changed
                 gh.api(f"issues/{n}", "PATCH", payload)
                 print(f"updated #{n} {payload['title']}")
+            if current[n].get("state") == "closed" and e.end_date > today_pt():
+                gh.api(f"issues/{n}", "PATCH", {"state": "open"})      # removed earlier, back on the schedule
+                print(f"reopened #{n}")
         elif e.end_date < today_pt():
             continue                       # already played when first imported: no reminder issue to open+close
         else:

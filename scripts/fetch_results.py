@@ -237,12 +237,20 @@ def run(team):
                     results[e.id] = {"games": games}
             elif (r := by_key.get((e.date, norm(e.opponent, aliases)))) and (res := to_result(r)):
                 results[e.id] = res
-    # Never lose a recorded score because a source came back short: keep it for games already over
+    # A tournament's games are collected one by one: keep earlier days the source no longer lists.
+    for eid, new in results.items():
+        old = prev.get(eid, {})
+        if "games" in new and "games" in old:
+            key = lambda g: (g["date"], norm(g["opponent"], aliases))
+            have = {key(g) for g in new["games"]}
+            new["games"] = sorted(new["games"] + [g for g in old["games"] if key(g) not in have], key=lambda g: g["date"])
+
+    # Never lose a recorded score because a source came back short: keep it for games up to today
     # (all of them if there was no usable source at all).
     today, none = today_pt(), not results
     for e in events:
         old = prev.get(e.id)
-        if old and not old.get("manual") and e.id not in results and (none or e.end_date < today):
+        if old and not old.get("manual") and e.id not in results and (none or e.end_date <= today):
             results[e.id] = old
             if rows is not None:
                 print(f"::warning::{e.id}: no score in the source any more; keeping the recorded one")

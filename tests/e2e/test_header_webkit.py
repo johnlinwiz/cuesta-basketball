@@ -12,7 +12,7 @@ from conftest import FROZEN_NOW, Net
 from test_site import two_team
 
 HEADER_CHECK = """() => { const R = e => e.getBoundingClientRect(), hdr = R(document.querySelector('header'));
-  const boxes = [...document.querySelectorAll('#teams button, .views button, .ts button, #menu summary')]
+  const boxes = [...document.querySelectorAll('#teams button, .views button, #menu summary')]
     .map(e => ({t: e.textContent.trim(), r: R(e)}));
   const out = boxes.filter(b => b.r.right > hdr.right - 1 || b.r.left < hdr.left).map(b => b.t);
   const over = [];

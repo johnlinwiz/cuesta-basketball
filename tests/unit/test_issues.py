@@ -19,7 +19,8 @@ class FakeGitHub:
         self.next_number = 100
 
     def add_issue(self, number, body, state="open", title="old", pull_request=False):
-        iss = {"number": number, "title": title, "body": body, "state": state}
+        iss = {"number": number, "title": title, "body": body, "state": state,
+               "user": {"login": "github-actions[bot]"}}
         if pull_request:
             iss["pull_request"] = {"url": "x"}
         self.issues[number] = iss
@@ -46,7 +47,7 @@ class FakeGitHub:
         if m.group(2):
             if method == "POST":
                 self.comments.setdefault(n, []).append(fields["body"]); return {}
-            return [{"body": b} for b in self.comments.get(n, [])]
+            return [b if isinstance(b, dict) else {"body": b, "user": {"login": "github-actions[bot]"}} for b in self.comments.get(n, [])]
         if method == "PATCH":
             self.issues[n].update(fields); return self.issues[n]
         return self.issues[n]
@@ -149,8 +150,11 @@ def test_full_sync_creates_updates_and_closes(fake_gh, schedule, season_root, mo
     assert sb["milestone"] == 3
 
 
-def test_sync_is_idempotent(fake_gh, schedule):
+def test_sync_is_idempotent(fake_gh, schedule, monkeypatch):
+    import datetime as dt
+    monkeypatch.setattr(sync_issues, "today_pt", lambda: dt.date(2026, 10, 1))   # before every game, whenever this runs
     sync_issues.main()
+    assert len(fake_gh.issues) == 4
     before = dict(fake_gh.issues)
     fake_gh.calls.clear()
     sync_issues.main()

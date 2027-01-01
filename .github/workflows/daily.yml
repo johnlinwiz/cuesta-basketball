@@ -51,6 +51,7 @@ jobs:
         if: steps.gate.outputs.active == 'true'
         run: python -m pytest tests/unit -q
       - name: Sync issues with the schedules
+        id: sync
         # Every active run, not only pushes: a push run waiting in the concurrency group is dropped when
         # another run queues up behind it. Only issues that differ are touched.
         if: steps.gate.outputs.active == 'true'
@@ -68,6 +69,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python scripts/check_feed.py --issue
       - name: Post reminders / results, close finished games
+        id: reminders
         if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python scripts/daily.py
@@ -90,6 +92,9 @@ jobs:
           cd scripts
           for t in $(ls ../data/teams); do python poster.py "$t" && python poster.py "$t" --bw || exit 1; done
           echo "$sum" > ../data/poster_inputs.sha256
+      - name: Record a complete run (otherwise the next 15-min run tries again)
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.reminders.outcome == 'success' && steps.build.outcome == 'success' }}
+        run: python scripts/gameday.py --done
       - name: Commit if changed
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:

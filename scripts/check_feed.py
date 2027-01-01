@@ -70,7 +70,7 @@ def parse_feed(text, team="Cuesta", sport="Men's Basketball"):
             d, t = local.date(), local.strftime("%H:%M")
         status = field("STATUS").upper()
         desc = field("DESCRIPTION").replace("\\,", ",").replace("\\n", " ")
-        off = re.search(r"\b(postponed|cancel+ed)\b", desc, re.I)
+        off = re.search(r"(?:^|, )(postponed|cancel+ed)\b", desc, re.I)   # its own note, not "…, was postponed from Jan 9"
         if off and status not in ("CANCELLED", "POSTPONED"):   # the league often leaves STATUS at CONFIRMED/TENTATIVE
             status = "POSTPONED" if off.group(1).lower() == "postponed" else "CANCELLED"
         row = {"date": d, "time": t, "opponent": opp, "site": site, "status": status, "title": title}
@@ -114,6 +114,8 @@ def diff(sched, events, feed, today):
         e = ours.get(k)
         when = f"{f['date']:%a %b %-d}" + (f" {dt.datetime.strptime(f['time'], '%H:%M'):%-I:%M %p}" if f["time"] else "")
         if f["status"] in ("CANCELLED", "POSTPONED"):
+            if not e and k not in covered:
+                continue                      # already taken off our schedule
             rows.append(f"❌ **{f['status'].title()} in feed:** {when} — {f['title']}")
         elif not e and k in covered:
             continue  # a later day of a tracked multi-day tournament
@@ -195,6 +197,9 @@ def run(team):
         feed = parse_feed(fetch_feed(url), sport=sched.get("feed_sport", "Men's Basketball"))
     except Exception as err:  # never fail the daily job because the feed is down
         print(f"::warning::schedule feed check skipped ({team or 'team'}): {err}")
+        return
+    if not feed and any(e.end_date >= today_pt() for e in events):
+        print(f"::warning::schedule feed check skipped ({team or 'team'}): the feed lists no games for this team")
         return
     rows = diff(sched, events, feed, today_pt())
     print(f"{len(feed)} feed games, {len(rows)} difference(s)")

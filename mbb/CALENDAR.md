@@ -38,7 +38,7 @@
 
 | Sun | Mon | Tue | Wed | Thu | Fri | Sat |
 |---|---|---|---|---|---|---|
-|   |   |   |   |   | **1** | 2 |
+|   |   |   |   |   | 1 | **2** |
 | 3 | 4 | 5 | 6<br>🚌 7pm [@ Ventura*](https://github.com/johnlinwiz/cuesta-basketball/issues/16) [📺](https://www.youtube.com/watch?v=tJxXeSN3fwE) | 7 | 8 | 9<br>🏠 3pm [vs Santa Barbara*](https://github.com/johnlinwiz/cuesta-basketball/issues/17) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) |
 | 10 | 11 | 12 | 13<br>🏠 7pm [vs Moorpark*](https://github.com/johnlinwiz/cuesta-basketball/issues/18) [📺](https://www.youtube.com/channel/UCJ5AEH02wtWXIUFAgVMspnQ) | 14 | 15 | 16<br>🚌 3pm [@ Oxnard*](https://github.com/johnlinwiz/cuesta-basketball/issues/19) [📺](https://www.youtube.com/@occondors8165) |
 | 17 | 18 | 19 | 20 | 21 | 22 | 23<br>🚌 3pm [@ LA Pierce*](https://github.com/johnlinwiz/cuesta-basketball/issues/20) [📺](https://www.youtube.com/@brahmasportsnetwork) |
